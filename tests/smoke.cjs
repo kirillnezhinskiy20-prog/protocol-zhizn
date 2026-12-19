@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const Three=require('../dist/vendor/three.min.js');class Render{constructor(){this.domElement={};this.shadowMap={}}setPixelRatio(){}setSize(){}render(){}dispose(){}}
+const Three=require('../dist/vendor/three.min.js');class Render{constructor(){this.domElement={};this.shadowMap={}}setPixelRatio(ratio){this.ratio=ratio;}setSize(){}render(){}dispose(){}}
 const el=()=>{let html='';return {textContent:'',style:{setProperty(){}},dataset:{},attrs:{},setAttribute(k,v){this.attrs[k]=v},handlers:{},value:'',children:[],focus(){},remove(){if(this.parent)this.parent.children=this.parent.children.filter(e=>e!==this)},append(...elements){for(const node of elements)node.parent=this;this.children.push(...elements)},get innerHTML(){return html},set innerHTML(x){html=x;this.children=[]},getContext(){return new Proxy({},{get:(o,k)=>o[k]??((k==='createLinearGradient'||k==='createRadialGradient')?()=>({addColorStop(){}}):k==='measureText'?()=>({width:100}):()=>{})})},appendChild(o){o.parent=this;this.children.push(o)},addEventListener(k,f){this.handlers[k]=f},getBoundingClientRect(){return {left:0,top:0,width:116,height:116}},setPointerCapture(){},hasPointerCapture(){return false}}};
 let ids={};const inputEvents={};const d={documentElement:{dataset:{}},getElementById(id){return ids[id]??=el()},createElement:el,body:el(),addEventListener(n,f){inputEvents[n]=f},exitPointerLock(){}};
 const muted=process.argv.includes('--mute');
@@ -42,6 +42,32 @@ for(const end of route010.path){
 assert.equal(ctx.waypointReading([0,24,'Закрытая лаборатория']).meters,null,'closed bulkhead has no through-wall route');
 ids.routeGuide.checked=false;ids.routeGuide.onchange();assert(ids.wayArrow.hidden);
 ids.routeGuide.checked=true;ids.routeGuide.onchange();
+
+// Run the actual settings handlers using the same game initialization and mock GPU as smoke.
+if(process.argv.includes('--graphics-only')){
+ ids.quality.value='medium';ids.quality.onchange();
+ ids.adaptiveGraphics.checked=false;ids.adaptiveGraphics.onchange();
+ const renderer=ctx.inspect().renderer, full=renderer.ratio;
+ assert(full>0,'renderer has a physical pixel ratio');
+ ids.scenePct.value='65';ids.scenePct.onchange();
+ assert(Math.abs(renderer.ratio-full*.65)<1e-8,'3D resolution decreases independently of controls');
+ ids.scenePct.value='100';ids.scenePct.onchange();
+ assert(Math.abs(renderer.ratio-full)<1e-8,'3D resolution returns to original');
+ ids.typePct.value='120';ids.typePct.onchange();
+ ids.hudContrast.checked=true;ids.hudContrast.onchange();
+ assert.equal(ids.typePctValue.textContent,'120%');
+ assert.equal(d.documentElement.dataset.edenContrast,'true');
+ ids.contactOnly.checked=true;ids.contactOnly.onchange();
+ assert.equal(renderer.shadowMap.enabled,false);
+ ids.lessDust.checked=true;ids.lessDust.onchange();
+ ids.simpleMirror.checked=true;ids.simpleMirror.onchange();
+ assert.match(ids.edenGraphicsDetail.textContent,/Упрощённые отражения/);
+ const prefs=JSON.parse(storage['eden-accessibility-v1']);
+ for(const k of ['hudContrast','contactOnly','lessDust','simpleMirror'])assert.equal(prefs[k],true,k+' persists');
+ assert.equal(prefs.scenePct,100);assert.equal(prefs.typePct,120);
+ console.log('PASS graphics resolution, HUD contrast and size, effect limits and persistent settings.');
+ process.exit(0);
+}
 
 if(process.argv.includes('--crouch')){
  const camera=ctx.inspect().camera,startHeight=camera.position.y;

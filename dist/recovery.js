@@ -1339,7 +1339,11 @@ function build(T,scene,camera,{still=false}={}){
  let chosen='graphite';
  const applyFinish=()=>{
   const worn=optionState.wear;
-  ceramicGuard.map=worn?scuffedShell:paintedShell;
+  // The added ceramic plates share the selected suit pigment and camouflage.
+  // Retain a slightly darker ceramic finish without forcing olive on every color.
+  ceramicGuard.color.copy(suit.color).multiplyScalar(.82);
+  ceramicGuard.emissive.copy(suit.emissive).multiplyScalar(.32);
+  ceramicGuard.map=chosen==='camo'?camoMap:worn?scuffedShell:paintedShell;
   ceramicGuard.roughness=worn?.68:.53;ceramicGuard.needsUpdate=true;
   suit.bumpMap=finishMap;suit.bumpScale=worn?.008:.002;
   const [rough,metal,coat]=finishByColor[chosen];
