@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#201a33"><title>По ту сторону · ПРОТОКОЛ: ЖИЗНЬ</title><link rel="stylesheet" href="engineering.css?v=150"><link rel="stylesheet" href="night-city.css?v=156"><link rel="stylesheet" href="genesis-archive.css?v=164"><link rel="stylesheet" href="other-world.css?v=165"></head>
+<body>
+<canvas id="view" aria-label="Долина, чужое небо и парящие острова"></canvas>
+<main id="heads" hidden>
+ <section id="status" aria-label="Задача"><small id="room">НЕИЗВЕСТНЫЙ МИР</small><div id="objective">Найди следы жизни</div><small id="progress"></small></section>
+ <div id="compass"><canvas id="map" width="228" height="228" aria-label="Карта долины"></canvas><button type="button" id="pause" aria-label="Пауза">Ⅱ</button></div>
+ <div id="cross" aria-hidden="true">+</div><button type="button" id="use" hidden></button>
+ <div id="scan" hidden><label for="scanBar">ДАТЧИК СРЕДЫ</label><progress id="scanBar" value="0" max="1"></progress><p id="scanText"></p></div>
+ <div id="touch"><div id="stick" aria-label="Джойстик перемещения"><div id="nub"></div></div><div id="toolset"><button id="sprint">БЕГ</button><button id="jump">ПРЫЖОК</button></div></div>
+ <button type="button" id="log">СКАНЕР И ЖУРНАЛ</button>
+ <div id="subtitle" role="status" hidden></div>
+</main>
+<div id="veil"></div>
+<dialog id="menu" open><header><span>ПРОТОКОЛ: ЖИЗНЬ / ГЛАВА 7</span><h1 id="pageTitle">По ту сторону</h1></header>
+<p id="menuText">Портал меняет сигнал. Установи датчики и начни исследование.</p>
+<div id="menuButtons"><button id="start" type="button">ВЫЙТИ В ДОЛИНУ</button><a class="button" href="genesis-archive.html?return=1">К АРХИВУ</a></div>
+<p class="keys">WASD · мышь · E действие · пробел прыжок</p></dialog>
+<dialog id="cityLog" aria-labelledby="logTitle"><header><span>ЭВА / ПОЛЕВОЙ СКАНЕР</span><h2 id="logTitle"></h2></header><section id="logBody"></section><button id="closeLog" type="button">ВЕРНУТЬСЯ</button></dialog>
+<script src="vendor/three.min.js"></script><script src="player-motion.js?v=223"></script><script src="deck-controls.js?v=223"></script><script src="voice.js?v=165"></script>
+<script src="other-world-route.js?v=165"></script><script src="other-world-state.js?v=165"></script><script src="other-world-art.js?v=165"></script><script src="other-world.js?v=183"></script>
+</body></html>

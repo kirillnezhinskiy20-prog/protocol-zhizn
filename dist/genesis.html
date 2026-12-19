@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru" data-deck="genesis">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#141c2c">
+<title>Подземный комплекс «Генезис» · ПРОТОКОЛ: ЖИЗНЬ</title>
+<link rel="stylesheet" href="engineering.css?v=150"><link rel="stylesheet" href="night-city.css?v=156"><link rel="stylesheet" href="genesis.css?v=163"></head>
+<body>
+<canvas id="view" aria-label="Транспорт и исследовательский комплекс «Генезис»"></canvas>
+<main id="heads" hidden>
+ <div id="status"><small id="room">ЗЕМЛЯ / «ГЕНЕЗИС»</small><div id="objective"></div><small id="progress"></small><div class="meters" id="combatMeters" hidden>ЗДОРОВЬЕ <b id="hp"></b> ЭНЕРГИЯ <b id="battery"></b></div></div>
+ <div id="compass"><canvas id="map" width="228" height="228" aria-label="Карта комплекса"></canvas><button type="button" id="pause" aria-label="Пауза">Ⅱ</button></div>
+ <div id="cross" aria-hidden="true">+</div><div id="danger" hidden></div><button type="button" id="use" hidden></button>
+ <div id="touch"><div id="stick" aria-label="Джойстик перемещения"><div id="nub"></div></div><div id="toolset"><button id="sprint">БЕГ</button><button id="jump">ПРЫЖОК</button><button id="focus" hidden>ПРИЦЕЛ</button><button id="fire" hidden>ИМПУЛЬС</button></div></div>
+ <button type="button" id="scanner" aria-pressed="false">СКАНЕР</button><button type="button" id="weapon" hidden>ИЗЛУЧАТЕЛЬ</button><button type="button" id="log">ЖУРНАЛ</button>
+</main>
+<section id="ride" hidden aria-label="Поездка в комплекс">
+ <div id="rideHud"><small>БАЗА «МАЯК» / ТЯЖЁЛЫЙ МОДУЛЬ</small><b id="rideStatus">К ПОДЗЕМНОМУ КОМПЛЕКСУ</b><div id="rideTrack" role="progressbar" aria-label="Поездка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="rideBar"></i></div></div>
+ <div id="rideActions"><button id="pauseRide" type="button">ПАУЗА</button><button id="skipRide" type="button">ПРОПУСТИТЬ ПОЕЗДКУ</button></div>
+</section>
+<div id="damage" aria-hidden="true"></div><div id="messages"><div id="subtitle" role="status" hidden></div></div>
+<div id="veil"></div>
+<dialog id="menu" open><header><span>ПРОТОКОЛ: ЖИЗНЬ / ГЛАВА 6</span><h1 id="pageTitle">Комплекс «Генезис»</h1></header>
+<p id="menuText">Координаты стоят в навигаторе. До входа в комплекс с тобой едут Вектор и АТЛАС-09.</p>
+<div id="menuButtons"><button id="start" type="button">ОТПРАВИТЬСЯ</button><a class="button" href="mayak-base.html">НА БАЗУ «МАЯК»</a></div>
+<p class="controls">WASD · мышь · E действие · Q сканер</p></dialog>
+<dialog id="cityLog" aria-labelledby="logTitle"><header><span>ЭВА / ЭКСПЕДИЦИОННЫЙ ЖУРНАЛ</span><h2 id="logTitle">Данные комплекса</h2></header><section id="logBody"></section><button id="closeLog" type="button">ЗАКРЫТЬ</button></dialog>
+<script src="story-mode.js?v=182"></script><script src="vendor/three.min.js"></script><script src="player-motion.js?v=223"></script><script src="deck-controls.js?v=223"></script><script src="voice.js?v=163"></script>
+<script src="atlas-09.js"></script><script src="mayak-vector-art.js?v=162"></script>
+<script src="genesis-route.js?v=163"></script><script src="genesis-state.js?v=163"></script><script src="genesis-organics.js?v=162"></script>
+<script src="genesis-complex-art.js?v=163"></script><script src="genesis-research-art.js?v=163"></script>
+<script src="breach-cue.js"></script><script src="creatures.js"></script><script src="night-city-nav.js?v=156"></script><script src="night-city-hostile.js?v=156"></script><script src="night-city-fauna.js?v=156"></script><script src="night-square-arena.js?v=182"></script>
+<script src="genesis-infected.js?v=163"></script><script src="night-square-units.js?v=163"></script><script src="mayak-defence-visual.js?v=161"></script>
+<script src="genesis-research-state.js?v=163"></script><script src="genesis-research-panel.js?v=163"></script><script src="genesis-research-arena.js?v=182"></script><script src="genesis-transit-art.js?v=162"></script><script src="genesis.js?v=197"></script>
+</body></html>

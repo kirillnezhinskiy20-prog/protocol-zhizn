@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {radialDeadzone,movementXZ,readGamepad} from './eden-upgrade.mjs';
+assert.deepEqual(radialDeadzone(.05,.07),[0,0]);
+assert.deepEqual(radialDeadzone(1,0),[1,0]);
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
+let v=movementXZ(0,1,0,5,1);near(v[0],0);near(v[1],-5);
+v=movementXZ(0,1,Math.PI/2,5,1);near(v[0],-5);near(v[1],0);
+v=movementXZ(1,0,Math.PI/2,5,1);near(v[0],0);near(v[1],-5);
+v=movementXZ(1,1,0,5,1);near(Math.hypot(...v),5);
+assert.equal(readGamepad(null),null);assert.equal(readGamepad({axes:[0,-1,0,0]}).forward,1);
+assert.equal(readGamepad({axes:[0,0,1,0]}).lookX,1);
+console.log('PASS: deadzone, camera-relative movement, diagonal speed, gamepad axes');

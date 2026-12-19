@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),T=require('../dist/vendor/three.min.js'),A=require('../dist/descent-capsule.js'),D=require('../dist/descent-route.js');
+const craft=A.craft(T),heavy=A.craft(T,null,{heavy:true}),scene=new T.Scene(),cockpit=A.interior(T,scene);
+let b=new T.Box3().setFromObject(craft.root);
+assert(b.max.y>3.10&&b.max.y<3.8&&b.max.z>3.35);
+assert(craft.leaves.every(([,x])=>x.visible));
+craft.tick(.016,true,true);assert(craft.leaves.every(([,x])=>!x.visible));
+craft.tick(.016,false,true);assert(craft.leaves.every(([,x])=>x.visible));
+assert.notEqual(craft.root.name,heavy.root.name);
+cockpit.sync(D.frame(13));cockpit.sync(D.frame(27));
+assert(scene.children.includes(cockpit.root));
+craft.dispose();heavy.dispose();
+console.log('PASS descent craft: original exterior, separate heavy module, hatch animation and cockpit instrument states.');

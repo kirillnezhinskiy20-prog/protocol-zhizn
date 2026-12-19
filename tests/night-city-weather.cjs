@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),T=require('../dist/vendor/three.min.js'),R=require('../dist/night-city-route.js'),W=require('../dist/night-city-weather.js');
+const scene=new T.Scene(),v=W.mount(T,scene,R,null,{low:true});
+assert(v.decals>30&&v.count<=96);
+const py=v.rain.geometry.attributes.position.array[1];
+v.tick(.04,{x:11,z:1,y:1.68},4,false);assert(v.rain.visible);
+assert.notEqual(v.rain.geometry.attributes.position.array[1],py);
+v.tick(.04,{x:-20,z:-34,y:1.68},4,true);assert(!v.rain.visible);
+v.dispose();assert.equal(scene.children.length,0);
+const k=W.mount(T,scene,R,null,{reduced:true});k.tick(.1,{x:0,z:0,y:1.68});assert(!k.rain.visible);k.dispose();
+console.log('PASS night city weather: rain draw bounds, indoor suppression, static reduced-motion decals and cleanup.');

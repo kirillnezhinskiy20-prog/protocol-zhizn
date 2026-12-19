@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const T=require('../dist/vendor/three.min.js'),D=require('../dist/engineering-deck.js'),A=require('../dist/engineering-art.js');
+const {scene,sync,dispose,counts,doors}=A.build(T,D);
+assert.equal(counts.lights,5);
+assert.equal(counts.rotors,2);
+assert(counts.batches<130);
+const shown=()=>scene.children.filter(n=>n.isInstancedMesh&&n.visible).length;
+sync({phase:'arrival'},.016,{x:0,z:2,low:true,instant:true});
+assert(shown()>0&&shown()<counts.batches);
+assert(doors.every(d=>d.halves.every(([,h])=>h.visible)));
+sync({phase:'relay'},.016,{x:0,z:-45,instant:true});
+assert(!doors[0].halves[0][1].visible&&doors[1].halves[0][1].visible);
+sync({phase:'repaired'},.016,{x:0,z:-64,instant:true,reduced:true});
+assert(doors.every(d=>d.halves.every(([,h])=>!h.visible)));
+assert(scene.children.filter(n=>n.isPointLight&&n.visible).length<=5);
+dispose();
+console.log('PASS engineering art: '+JSON.stringify(counts)+', room culling and gated geometry');

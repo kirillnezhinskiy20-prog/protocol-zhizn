@@ -1,0 +1,34 @@
+/* Companion selection inherits the suit UI's frame, lighting and typography. */
+.epm .epm-deck{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;overflow:visible}
+.epm .epm-card{min-width:0;min-height:44px;padding:.45rem .22rem;border-top:3px solid var(--pet-tone);font-size:clamp(.65rem,1.75vw,.85rem);white-space:normal}
+.epm .epm-bar{display:flex;gap:.55rem;align-items:center;justify-content:center;margin:.35rem 0 .7rem}
+.epm .epm-bar button{min-width:44px;min-height:44px;border:1px solid #6f96a9;background:#112630;color:#ddf6ff;font-size:1.55rem}
+.epm .epm-position{font-variant-numeric:tabular-nums;min-width:3rem;text-align:center;color:#add2dd}
+.epm .epm-note{min-height:2.5em;color:#bedbe6;font-size:.92em}
+.epm button:focus-visible{outline:2px solid #c8ffff;outline-offset:3px}
+#lab .epm .epm-card{min-height:48px;border-top:3px solid var(--pet-tone);align-content:center}
+#lab .epm .epm-bar button{min-width:44px;min-height:44px;font-family:system-ui}
+#petCaption{position:absolute;z-index:4;bottom:clamp(108px,22vh,180px);left:50%;transform:translateX(-50%);max-width:min(520px,68vw);padding:.36rem .68rem;background:#081921ed;border:1px solid #8cbec4;color:#e3fcff;font:650 .95rem/1.35 system-ui;text-align:center;pointer-events:none}
+#petCaption[hidden]{display:none}
+#lab .epm-volume{display:grid;gap:.25rem;color:#cadbe1;font-size:.83rem}
+#lab .epm-volume input{box-sizing:border-box;width:100%;min-height:33px;margin:0;accent-color:#ffa263}
+
+.epm canvas.esm-preview{touch-action:pan-y;cursor:grab}.epm canvas.esm-preview:active{cursor:grabbing}
+
+#lab .epm .epm-card{justify-items:start;gap:.22rem;padding:.58rem .45rem;text-align:left;overflow-wrap:anywhere;line-height:1.2}
+.epm-card-name{font:750 clamp(.75rem,1.65vw,.95rem)/1.2 system-ui}
+.epm-card-tag{font:550 .72rem/1.26 system-ui;color:#bcd3de}
+@media(max-width:760px){#lab .epm{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}#lab .epm-gallery{grid-column:1/-1;grid-row:2}}
+@media(max-width:500px){#lab .epm .epm-deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem}}
+@media(max-width:335px){#lab .epm .esm-hero{min-height:145px}#lab .epm .esm-controls{padding:.52rem}.epm-card-tag{font-size:.70rem}}
+
+#lab .epm-custom{margin:.45rem 0;color:#d9ecf4}
+#lab .epm-custom summary{padding:.68rem .1rem;cursor:pointer;font-size:.81rem}
+#lab .epm-custom label{display:grid;gap:.22rem;margin:.5rem 0;font-size:.80rem}
+#lab .epm-custom :is(input,select){min-width:0;width:100%;box-sizing:border-box;min-height:44px;background:#10232c;color:#ecf8ff;border:1px solid #5b7c8e;border-radius:4px;padding:.3rem .44rem;font:inherit}
+
+#lab.suit-open:has(.epm){max-width:calc(100vw - max(10px,env(safe-area-inset-left)) - max(10px,env(safe-area-inset-right)));max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));overscroll-behavior:contain}
+#lab .epm :is(input,summary,select):focus-visible{outline:2px solid #c8ffff;outline-offset:2px}
+#lab .epm-custom :is(input,select){font-size:16px}
+#lab .epm :is(.esm-wear,.esm-back,.esm-toggle){min-height:44px}
+@media(max-height:460px){#lab.suit-open:has(.epm){padding:10px 12px}.epm .esm-preview{max-height:172px}.epm .esm-hero{min-height:170px}.epm .epm-note{min-height:0}}

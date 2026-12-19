@@ -1,0 +1,167 @@
+/* Mobile readouts sit at the rim. Only the background uses the opacity preference. */
+:root{--mh-opacity:.70;--mh-scale:1}
+.hud-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:7px;min-width:0;margin:8px 0;padding:5px 9px 8px;border:1px solid #6f9fa575;border-radius:6px}
+.hud-settings legend{color:#c5f7ef;padding:0 4px;font:700 12px system-ui}
+.hud-settings label,.hud-settings p{font:500 12px/1.35 system-ui;color:#d9eeef}
+.hud-settings label{display:grid;grid-template-columns:1fr auto;align-content:start;gap:3px 5px}
+.hud-settings input{grid-column:1/-1;width:100%;margin:1px 0 0;min-height:32px;accent-color:#7be6d4}
+.hud-settings output{color:#b4f4e9;font-variant-numeric:tabular-nums}
+.hud-settings button{justify-self:start;align-self:end;font:650 12px system-ui;padding:5px 9px;min-height:44px;margin:0}
+.hud-settings p{grid-column:1/-1;margin:0}
+
+:is(html[data-controls=touch],html[data-scheme=touch]) #hud{
+ --mh-left:max(8px,env(safe-area-inset-left));--mh-right:max(8px,env(safe-area-inset-right));
+ --mh-top:max(7px,env(safe-area-inset-top));--mh-bottom:max(8px,env(safe-area-inset-bottom));
+ --mh-nav-w:58px;--mh-nav-gap:5px;--mh-nav-x:calc(var(--mh-right) + var(--mh-nav-w) + var(--mh-nav-gap));
+ --mh-rim:calc(2 * var(--mh-nav-w) + var(--mh-nav-gap));
+ --mh-nav-h:44px;--mh-nav-row:calc(var(--mh-top) + var(--mh-nav-h) + var(--mh-nav-gap));
+ --mh-card:rgba(7,22,30,var(--mh-opacity));--mh-type:clamp(11px,calc(12px * var(--mh-scale)),15px);
+ --mh-note:clamp(10px,calc(11px * var(--mh-scale)),14px);
+}
+:is(html[data-controls=touch],html[data-scheme=touch]) #hud :is(#stats,#vitals,#objective,#log,#map,#mini){
+ background:var(--mh-card);backdrop-filter:none;box-shadow:none;
+}
+:is(html[data-controls=touch],html[data-scheme=touch]) #hud :is(#stats,#vitals,#objective){
+ padding:4px 7px;border-radius:5px;font:600 var(--mh-type)/1.20 system-ui;color:#f0fffc;text-shadow:0 1px 2px #031218,0 0 3px #031218;
+}
+:is(html[data-controls=touch],html[data-scheme=touch]) #hud :is(#wayfinder,#guidance){
+ margin-top:3px;gap:4px;font-size:var(--mh-note);line-height:1.15;
+}
+:is(html[data-controls=touch],html[data-scheme=touch]) #hud :is(#wayArrow,#guideArrow){width:17px;height:17px;font-size:12px}
+:is(html[data-controls=touch],html[data-scheme=touch]) #hud :is(#pauseBtn,#mapBtn,#studyBtn,#evaHelpAsk,#actions button){
+ min-height:44px;height:var(--mh-nav-h);min-width:44px;width:var(--mh-nav-w);padding:3px 4px;margin:0;
+ font:700 10px/1.15 system-ui;letter-spacing:0;border-radius:5px;
+}
+:is(html[data-controls=touch],html[data-scheme=touch]) #hud :is(#map,#mini){
+ --mh-mini-size:clamp(46px,calc(63px * var(--mh-scale)),76px);
+ top:calc(var(--mh-nav-row) + var(--mh-nav-h) + 4px);right:var(--mh-right);width:var(--mh-mini-size);height:var(--mh-mini-size);border-radius:4px;
+}
+html[data-controls=touch] #hud #top{
+ top:var(--mh-top);left:var(--mh-left);right:calc(var(--mh-right) + var(--mh-rim) + 9px);
+ display:flex;justify-content:flex-start;align-items:flex-start;gap:5px;
+}
+html[data-controls=touch] #hud #stats{width:max-content;margin:0;min-width:0}
+html[data-controls=touch] #hud #objective{min-width:0;max-width:min(47vw,320px);margin:0;overflow-wrap:anywhere}
+html[data-controls=touch] #hud #mapBtn{right:var(--mh-right);top:var(--mh-top)}
+html[data-controls=touch] #hud #pauseBtn{right:var(--mh-nav-x);top:var(--mh-top)}
+html[data-controls=touch] #hud #studyBtn{right:var(--mh-right);top:var(--mh-nav-row)}
+:is(html[data-controls=touch],html[data-scheme=touch]) #hud #evaHelpAsk{right:var(--mh-nav-x);top:var(--mh-nav-row)}
+
+html[data-scheme=touch] #hud #vitals{top:var(--mh-top);left:var(--mh-left)}
+html[data-scheme=touch] #hud #objective{
+ top:var(--mh-top);left:calc(var(--mh-left) + 117px);right:auto;max-width:min(48vw,365px);
+}
+html[data-scheme=touch] #hud #actions{top:var(--mh-top);right:var(--mh-right);display:grid;grid-template-columns:repeat(2,var(--mh-nav-w));gap:var(--mh-nav-gap)}
+html[data-scheme=touch] #actions #journal{grid-column:2}
+html[data-scheme=touch] #sector,html[data-scheme=touch] #distance{font-size:var(--mh-note);overflow-wrap:anywhere}
+
+:is(html[data-controls=touch],html[data-scheme=touch]) #hud .touch-dock{
+ position:absolute;z-index:2;right:var(--mh-right);bottom:var(--mh-bottom);display:grid;
+ grid-template-columns:repeat(2,minmax(0,var(--mh-key,64px)));gap:6px;pointer-events:none;
+}
+html[data-controls=touch] #hud .touch-dock{--mh-key:calc(65px * var(--touch-size,1))}
+html[data-scheme=touch] #hud .touch-dock{--mh-key:clamp(58px,var(--pulse-dia),74px)}
+:is(html[data-controls=touch],html[data-scheme=touch]) #hud .touch-dock>button{
+ position:static;transform:none;width:100%;min-width:44px;height:auto;min-height:max(44px,var(--action-h,44px));margin:0;padding:4px 5px;border-radius:8px;
+ font:750 10px/1.15 system-ui;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;pointer-events:auto;
+}
+:is(html[data-controls=touch],html[data-scheme=touch]) #hud .touch-dock>button[hidden]{display:none}
+html[data-controls=touch] #hud .touch-dock #fire,html[data-scheme=touch] #hud .touch-dock #fire{background:#193840;border-color:#94bcbc}
+html[data-controls=touch] #hud .touch-dock #fire[aria-pressed=true]{background:#602e27;border-color:#ffca9b}
+html[data-controls=touch] #hud .touch-dock #tapTarget,html[data-scheme=touch] #hud .touch-dock #use{
+ grid-column:1/-1;background:rgba(12,48,57,.90);border-color:#8ae8dc;font-size:11px;
+}
+html[data-controls=touch] #hud .touch-dock #tapTarget::after{display:none}
+html[data-controls=touch] #hud .touch-dock #tapTarget{max-width:none}
+html[data-scheme=touch][data-touch-hand=left] #hud .touch-dock{right:auto;left:var(--mh-left)}
+html[data-scheme=touch] #hud #prompt{display:none}
+:is(html[data-controls=touch],html[data-scheme=touch]) #hud #stick{bottom:var(--mh-bottom)}
+html[data-controls=touch] #hud #stick{left:var(--mh-left);width:clamp(76px,16vmin,98px);height:clamp(76px,16vmin,98px)}
+html[data-controls=touch] #hud #sprintBtn{left:var(--mh-left);bottom:calc(var(--mh-bottom) + clamp(76px,16vmin,98px) + 7px);transform:none;padding:4px 8px}
+html[data-scheme=touch] #hud #run{bottom:calc(var(--mh-bottom) + var(--pad-dia) + 7px)}
+html[data-controls=touch] #hud #mobile #use{display:none}
+html[data-controls=touch] #hud #log{
+ left:calc(var(--mh-left) + 112px);bottom:var(--mh-bottom);max-width:45vw;width:min(330px,calc(100vw - 280px));padding:4px 7px;
+ font:600 var(--mh-note)/1.23 system-ui;max-height:3em;overflow:auto;pointer-events:none;
+}
+:is(html[data-controls=touch],html[data-scheme=touch]) #hud :is(#visualCue,#missionRecap){
+ left:var(--mh-left);transform:none;top:clamp(96px,29vh,180px);width:min(190px,32vw);
+}
+:is(html[data-controls=touch],html[data-scheme=touch]) #hud #evaHelpPanel{bottom:calc(var(--mh-bottom) + 100px)}
+html[data-controls=touch] #hud #moveCoach{top:calc(var(--mh-top) + 88px);width:min(170px,33vw);padding:4px 6px}
+html[data-controls=touch] #hud #recoveryAction{min-height:44px}
+html[data-controls=touch] #lab.lab-workbench{
+ background:rgba(7,24,33,max(.72,var(--mh-opacity)));border-left-width:2px;box-shadow:none;
+}
+html[data-controls=touch] #lab.lab-workbench #closeLab{width:44px;height:44px}
+html[data-controls=touch] #lab.lab-workbench h2{margin-right:35px}
+html[data-controls=touch] #hud:has(#lab[style*="display: block"]) :is(#mobile,#mapBtn,#pauseBtn,#studyBtn,#evaHelpAsk,#tapTarget){
+ visibility:hidden;
+}
+html[data-controls=touch] #hud:has(#lab.lab-workbench) #objective{visibility:visible}
+html[data-scheme=touch] #hud:has(#dialog:not([hidden])) :is(#touch,#actions,#evaHelpAsk){
+ visibility:hidden;
+}
+@media (orientation:portrait){
+ :is(html[data-controls=touch],html[data-scheme=touch]) #hud{--mh-nav-w:58px;--mh-nav-gap:4px}
+ html[data-controls=touch] #hud #top{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+ html[data-controls=touch] #hud #objective{max-width:none}
+ html[data-scheme=touch] #hud #objective{top:calc(var(--mh-top) + 53px);left:var(--mh-left);right:calc(var(--mh-right) + var(--mh-rim) + 7px);max-width:none}
+ html[data-scheme=touch] #hud #vitals:has(#fieldKit:not([hidden]))~#objective{top:calc(var(--mh-top) + 98px)}
+ html[data-controls=touch] #hud #log{left:var(--mh-left);bottom:calc(var(--mh-bottom) + 135px);width:min(146px,43vw);max-width:none}
+ html[data-controls=touch] #hud #moveCoach{top:calc(var(--mh-top) + 140px);width:min(180px,49vw)}
+ :is(html[data-controls=touch],html[data-scheme=touch]) #hud :is(#visualCue,#missionRecap){top:25%;width:min(180px,50vw)}
+ html[data-controls=touch] #lab.lab-workbench{top:calc(max(7px,env(safe-area-inset-top)) + 132px);width:clamp(148px,42vw,194px)}
+}
+@media (orientation:landscape) and (max-height:390px){
+ :is(html[data-controls=touch],html[data-scheme=touch]) #hud :is(#map,#mini){top:calc(var(--mh-nav-row) + 1px);right:calc(var(--mh-right) + var(--mh-rim) + 5px)}
+ :is(html[data-controls=touch],html[data-scheme=touch]) #hud :is(#missionRecap,#visualCue){top:clamp(67px,25vh,96px)}
+}
+@media (max-height:305px) and (orientation:landscape){
+ :is(html[data-controls=touch],html[data-scheme=touch]) #hud :is(#map,#mini){visibility:hidden}
+}
+html[data-controls=touch] #hud:has(#fullMap[style*="display: block"]) :is(#mobile,#mapBtn,#pauseBtn,#studyBtn,#evaHelpAsk){visibility:hidden}
+html[data-scheme=touch] #hud:has(#mapPanel:not([hidden])) :is(#touch,#actions,#evaHelpAsk){visibility:hidden}
+html[data-scheme=touch] #hud #run{min-width:44px}
+html[data-scheme=touch] #hud .touch-dock #jumpBtn{grid-column:1;grid-row:2}
+html[data-scheme=touch] #hud .touch-dock #aim{grid-column:1;grid-row:3}
+html[data-scheme=touch] #hud .touch-dock #fire{grid-column:2;grid-row:2 / span 2}
+@media (orientation:landscape) and (max-height:305px) and (min-width:560px){
+ html[data-controls=touch] #hud .touch-dock{grid-template-columns:repeat(3,minmax(0,min(var(--mh-key),68px)))}
+}
+:is(html[data-controls=touch],html[data-scheme=touch]) #hud:has(#visualCue:not([hidden])) :is(#moveCoach,#missionRecap){visibility:hidden}
+html[data-controls=touch] #hud #lab.lab-workbench{top:max(clamp(62px,19dvh,128px),calc(var(--mh-top) + var(--mh-info-height,64px) + 7px))}
+@media (orientation:portrait){
+ html[data-controls=touch] #hud #lab.lab-workbench{top:calc(var(--mh-top) + var(--mh-info-height,131px) + 7px)}
+ html[data-controls=touch] #hud #moveCoach{top:calc(var(--mh-top) + var(--mh-info-height,131px) + 9px)}
+ html[data-controls=touch] #hud:not(.waking) :is(#visualCue,#missionRecap){top:max(25%,calc(var(--mh-top) + var(--mh-info-height,100px) + 8px))}
+}
+
+html[data-controls=touch] #hud.waking #visualCue{top:var(--mh-top)}
+
+/* Eden touch layout: leave the aiming centre, subtitles and top navigation fixed. */
+html[data-controls=touch] #hud{--eden-touch-lift:0px}
+html[data-controls=touch][data-eden-touch-level=raised] #hud{--eden-touch-lift:clamp(0px,calc((100dvh - 284px) / 5),24px)}
+html[data-controls=touch] #hud :is(.touch-dock,#stick){bottom:calc(var(--mh-bottom) + var(--eden-touch-lift))}
+html[data-controls=touch] #hud #sprintBtn{bottom:calc(var(--mh-bottom) + var(--eden-touch-lift) + clamp(76px,16vmin,98px) + 7px)}
+html[data-controls=touch][data-eden-touch-hand=left] #hud .touch-dock{right:auto;left:var(--mh-left);direction:rtl}
+html[data-controls=touch][data-eden-touch-hand=left] #hud .touch-dock button{direction:ltr}
+html[data-controls=touch][data-eden-touch-hand=left] #hud :is(#stick,#sprintBtn){left:auto;right:var(--mh-right)}
+html[data-controls=touch][data-eden-touch-hand=left] #hud[data-touch-coach=look] #look::after{right:auto;left:13%}
+@media (orientation:portrait){
+ html[data-controls=touch][data-eden-touch-hand=left] #hud #log{left:auto;right:var(--mh-right);bottom:calc(var(--mh-bottom) + var(--eden-touch-lift) + 135px)}
+}
+
+/* Per-action options stay in the side dock, outside the aiming centre. */
+html[data-controls=touch] #hud .touch-dock>#fire{min-height:var(--eden-fire-height,44px)}
+html[data-controls=touch] #hud .touch-dock>#jumpBtn{min-height:var(--eden-jump-height,44px)}
+html[data-controls=touch]:is([data-eden-primary-buttons=fire-left],[data-eden-primary-buttons=fire-right]) #hud .touch-dock{direction:ltr}
+html[data-controls=touch]:is([data-eden-primary-buttons=fire-left],[data-eden-primary-buttons=fire-right]) #hud .touch-dock>#tapTarget{order:-4}
+html[data-controls=touch][data-eden-primary-buttons=fire-left] #hud .touch-dock>#fire,
+html[data-controls=touch][data-eden-primary-buttons=fire-right] #hud .touch-dock>#jumpBtn{order:-3}
+html[data-controls=touch][data-eden-primary-buttons=fire-left] #hud .touch-dock>#jumpBtn,
+html[data-controls=touch][data-eden-primary-buttons=fire-right] #hud .touch-dock>#fire{order:-2}
+@media (orientation:landscape) and (max-height:350px){
+ html[data-controls=touch] #hud .touch-dock>#fire{min-height:min(var(--eden-fire-height,44px),48px)}
+ html[data-controls=touch] #hud .touch-dock>#jumpBtn{min-height:min(var(--eden-jump-height,44px),48px)}
+}

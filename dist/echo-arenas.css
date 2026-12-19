@@ -1,0 +1,17 @@
+#room,#progress{color:#c6cdeb}
+#status,#compass{border-color:#9c9bc3;background:#1a2138e8}
+#cross{color:#c6eeee}
+#cross.dangerous{color:#efb6c4}
+#danger{text-align:center;background:#20182ce8;border-color:#976e91;max-width:min(65vw,420px)}
+#cityLog #logBody{display:grid;gap:.44rem}
+#cityLog #logBody p{margin:.45rem 0}
+#messages{left:max(5vw,var(--safe-x));transform:none;right:auto;width:min(60vw,595px);bottom:calc(var(--safe-b) + 60px)}
+#subtitle{width:100%;margin:0}
+#map{image-rendering:auto}
+#weapon{right:calc(var(--safe-r) + 8px)}
+@media (pointer:coarse){#messages{left:50%;transform:translateX(-50%);width:67vw;bottom:calc(var(--safe-b) + 155px)}#weapon{right:calc(var(--safe-r) + 112px);bottom:calc(var(--safe-b) + 74px)}}
+@media (pointer:coarse) and (max-height:440px){#messages{width:49vw;bottom:calc(var(--safe-b) + 7px)}}
+.echo-spectrum{display:flex;align-items:center;gap:14px;padding:12px 14px;background:#1a203a;border:1px solid #736082}
+.echo-spectrum i{display:block;width:40px;height:53px;flex-shrink:0;background:#514966;clip-path:polygon(25% 0,68% 0,100% 38%,74% 100%,24% 100%,0 42%);transition:background .22s}
+.echo-spectrum i.on{background:#e2c3ff}
+.echo-labpair{display:flex;flex-wrap:wrap;gap:5px}

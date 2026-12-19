@@ -1,0 +1,7 @@
+Owner-supplied source media; use permission confirmed in the project's chat.
+Jordan main scene is the uninterrupted original 19.7-second audio extract: speech
+and the music that follows are from the same file. The 27.6-second dance reference
+is used only to trace movement; none of its audio is included.
+The Sanasa, Gold, Fashion TV in 3D, Profile and scream cues are excerpts from the
+corresponding supplied clips. Both greetings are the complete separate recordings supplied by the owner: Jordan → Yo, Chico (1), Chico → Yo, Jordan (2). They are not recut from the full screen recording. No AI voice clones or synthetic humanoid lines.
+Cat cue is synthesized by pet-audio.js.

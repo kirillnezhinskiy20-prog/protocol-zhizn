@@ -1,0 +1,26 @@
+:root{--accent:#b9d1f6}
+#status,#compass,#scan{background:#131935e8;border:1px solid #8799cf;box-shadow:0 .4rem 1.8rem #090c23a0}
+#veil{background:#1b1945;z-index:18}
+#menu{background:linear-gradient(139deg,#20264af2,#191525f5)}
+#scan{position:fixed;left:50%;bottom:max(15vh,95px);transform:translateX(-50%);width:min(380px,65vw);padding:.68rem .85rem;color:#c5d6ef;pointer-events:none}
+#scan label{font-weight:750;font-size:.73rem;letter-spacing:.13em}
+#scan p{margin:.35rem 0 0;font-size:.77rem}
+#scan progress{display:block;width:100%;height:.55rem;margin-top:.4rem;accent-color:#c3a9ed}
+#cityLog #logBody{display:grid;gap:.70rem;max-height:min(65vh,590px);overflow:auto;padding-right:.3rem}
+#cityLog #logBody>*{margin:0}
+.scan-topic{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:14px}
+.scan-topic span{color:#d5dcfa;opacity:.81;font-size:.78rem}
+.obs{padding:.49rem .66rem;border-left:2px solid #5ec5c8;background:#1f2c46}
+.obs b,.science b{display:block;margin-bottom:.24rem}
+.obs meter{display:block;width:95%;height:.35rem;margin-top:.45rem;accent-color:#54bab7}
+.choice-row{display:flex;flex-wrap:wrap;gap:.4rem}
+.choice-row button{font-size:.77rem}
+.choice-row button.on{background:#3a4675;border-color:#c5bdff}
+.choice-row button:disabled{opacity:.52}
+.science{display:grid;gap:.67rem;padding:.53rem .70rem;background:#1a293e;border:1px solid #555e81}
+.science p{margin:0;font-size:.86rem}
+.answer-state{color:#ead3aa;min-height:1em;font-size:.84rem}
+@media (max-width:570px){#scan{bottom:max(19vh,82px);width:min(270px,67vw)}#log{font-size:.66rem}#cityLog #logBody{max-height:54vh}}
+#subtitle{position:absolute;top:auto;bottom:calc(var(--safe-b) + 60px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(580px,72vw);padding:.56rem .72rem;z-index:5;pointer-events:none}
+@media (pointer:coarse){#subtitle{bottom:calc(var(--safe-b) + 158px);font-size:.77rem;max-width:67vw}}
+@media (pointer:coarse) and (max-height:469px){#subtitle{bottom:calc(var(--safe-b) + 14px);max-width:49vw}}

@@ -1,0 +1,20 @@
+.mission-log{border:1px solid #47717e;border-radius:7px;overflow:hidden;background:#0e1e28;color:#d9ecee;margin:8px 0 16px}
+.mission-now,.mission-history{padding:10px 12px}
+.mission-now{border-bottom:1px solid #42606d;border-left:3px solid #92eee0;background:#112b35}
+.mission-log h3{margin:0 0 6px;color:#92eee0;font:700 12px/1.3 system-ui;letter-spacing:.045em}
+.mission-log strong{display:block;color:#f1fffe;font:700 clamp(15px,3.8vw,19px)/1.2 system-ui}
+.mission-log p,.mission-log ul{margin:5px 0;color:#d9ecee;font:500 13px/1.45 system-ui}
+.mission-log ul{padding-inline-start:20px;margin-block-end:12px}
+.mission-log li+li{margin-block-start:3px}
+.mission-place{color:#ffdc9b;font:600 12px/1.3 system-ui}
+#missionRecap{position:absolute;z-index:5;pointer-events:none;left:max(12px,env(safe-area-inset-left));top:28%;width:min(310px,38vw);box-sizing:border-box;padding:8px 10px;background:#0b1c28f5;border:1px solid #58858f;border-left:3px solid #92eee0;border-radius:5px;color:#eef8fa;font:500 clamp(11px,2.55vmin,14px)/1.25 system-ui}
+#missionRecap[hidden]{display:none}
+#missionRecap small{display:block;color:#92eee0;font:700 .88em/1.25 system-ui;letter-spacing:.04em}
+#missionRecap p{margin:4px 0}
+#missionRecap strong{color:#ffdc9b}
+@media (orientation:portrait){#missionRecap{top:29%;width:min(310px,72vw)}}
+@media (max-height:430px) and (orientation:landscape){#missionRecap{top:24%;width:min(260px,35vw)}}
+.field-panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0 9px}
+.field-panes button{margin:0;min-height:44px;padding:4px 6px;font-size:12px}
+.field-panes button[aria-pressed=true]{color:#e2fff7;background:#20554f;border-color:#9dd6cc}
+.field-pane[hidden]{display:none}

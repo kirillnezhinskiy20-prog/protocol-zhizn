@@ -1,0 +1,107 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const T=require('../dist/vendor/three.min.js');
+let cam,animate;
+function makeNode(){
+ const ev={};
+ return {style:{},dataset:{},children:[],classList:{toggle(){}},addEventListener(e,fn){(ev[e]??=[]).push(fn)},emit(e,p){for(const fn of ev[e]??[])fn(p)},append(el){this.children.push(el)},replaceChildren(){this.children=[]},setAttribute(){},getBoundingClientRect(){return {width:91,height:91,left:14,top:650}},getContext(){return new Proxy({},{get:(o,k)=>o[k]??((/Gradient$/.test(k))?()=>({addColorStop(){}}):()=>{})})}};
+}
+const doc=makeNode(),nodes={};
+doc.getElementById=id=>nodes[id]??=makeNode();doc.documentElement={dataset:{}};doc.createElement=makeNode;
+const saved=new Map(),host=makeNode();Object.assign(host,{localStorage:{getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v)},document:doc,navigator:{},innerWidth:390,innerHeight:754,THREE:{...T,WebGLRenderer:class {
+ constructor(){this.domElement=makeNode()}setPixelRatio(){}setSize(){}render(_,c){cam=c}
+}},performance,matchMedia:()=>({matches:true}),requestAnimationFrame:f=>animate=f,setTimeout(){},clearTimeout(){},console});
+host.window=host;
+for(const f of ['checkpoints.js','expedition-world.js','player-motion.js','expedition.js'])vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../dist',f),'utf8'),host);
+host.document.getElementById('play').onclick();
+const pt=(type,ev,id,x,y)=>nodes[type].emit(ev,{pointerId:id,clientX:x,clientY:y,pointerType:'touch'});
+const advance=()=>{now+=50;animate(now);};
+let now=0;advance();
+const initial=cam.position.clone();
+pt('stick','pointerdown',1,27,685);advance();
+assert(cam.position.equals(initial),'touch at an off-center pad point must not move until dragged');
+pt('stick','pointermove',1,27,647);advance();assert(cam.position.z<initial.z);
+const before=cam.position.clone();
+pt('look','pointerdown',2,170,330);
+pt('look','pointermove',2,438,330); // 268 px = close to a quarter turn.
+pt('look','pointerup',2,438,330);advance();
+assert(Math.abs(cam.rotation.y+Math.PI/2)<.01,'one large first movement turns almost exactly 90 degrees');
+assert(cam.position.x>before.x&&Math.abs(cam.position.z-before.z)<.01,'held forward follows the camera after turning');
+pt('stick','lostpointercapture',1,27,647);
+const stopped=cam.position.clone();advance();advance();assert(cam.position.equals(stopped),'lost capture cannot leave a walk or strafe held');
+const heading=cam.rotation.y;
+pt('look','pointerdown',4,220,330);pt('look','pointerup',4,218,329);advance();assert.equal(cam.rotation.y,heading,'tap jitter does not turn');
+pt('look','pointerdown',5,220,330);pt('look','pointerup',5,250,330);advance();assert(cam.rotation.y<heading-.13,'fast release without intermediate event still turns instead of interacting');
+pt('stick','pointerdown',9,27,685);pt('stick','pointermove',9,27,646);advance();
+const atRotate=cam.position.clone();
+host.innerWidth=754;host.innerHeight=390;host.emit('resize');advance();assert(cam.position.equals(atRotate),'screen rotation cancels held input');
+pt('stick','pointerdown',10,27,685);pt('stick','pointermove',10,27,646);advance();assert(cam.position.x>atRotate.x,'can move again after rotation');
+pt('stick','pointercancel',10,27,646);const afterCancel=cam.position.clone();advance();assert(cam.position.equals(afterCancel));
+console.log('PASS touch: off-center start, simultaneous move + look, one-event quarter-turn, correct new heading, no drift, cancel, rotation.');
+
+const checkLook=(id,x,y)=>{
+ const yaw=cam.rotation.y,pitch=cam.rotation.x;
+ pt('look','pointerdown',id,185,300);pt('look','pointermove',id,185+x,300+y);pt('look','pointerup',id,185+x,300+y);advance();
+ return [cam.rotation.y-yaw,cam.rotation.x-pitch];
+};
+nodes.pause.onclick();
+nodes.lookSpeed.value='150';nodes.lookSpeed.oninput();nodes.lookInvert.checked=true;nodes.lookInvert.onchange();
+assert.equal(nodes.lookSpeedValue.textContent,'150%');assert.equal(saved.get('eden-exp-look-speed'),'150');assert.equal(saved.get('eden-exp-look-invert'),'on');
+nodes.play.onclick();const faster=checkLook(20,30,30);assert(faster[1]>0,'vertical inversion applies to touch');
+nodes.pause.onclick();nodes.lookReset.onclick();assert.equal(nodes.lookSpeedValue.textContent,'100%');assert.equal(saved.get('eden-exp-look-invert'),'off');
+nodes.play.onclick();const normal=checkLook(21,30,30);assert(normal[1]<0&&Math.abs(faster[0]/normal[0]-1.5)<.00001);
+console.log('PASS camera: live touch sensitivity, inversion, persistence, reset and pause/resume.');
+nodes.pause.onclick();
+nodes.touchHand.value='left';nodes.touchHand.onchange();
+nodes.touchSize.value='large';nodes.touchSize.onchange();
+nodes.touchOpacity.value='solid';nodes.touchOpacity.onchange();
+assert.deepEqual([doc.documentElement.dataset.touchHand,doc.documentElement.dataset.touchSize,doc.documentElement.dataset.touchOpacity],['left','large','solid']);
+assert.equal(saved.get('eden-exp-touch-hand'),'left');
+nodes.play.onclick();
+const fromFire=cam.rotation.y;
+pt('fire','pointerdown',51,325,614);pt('fire','pointermove',51,365,614);advance();
+assert(cam.rotation.y<fromFire-.16,'dragging on the pulse button rotates with the same pointer');
+pt('look','pointerdown',52,171,305);
+const dualYaw=cam.rotation.y;pt('fire','pointermove',51,373,614);advance();
+assert.equal(cam.rotation.y,dualYaw,'a second, active camera pointer prevents doubled motion');
+pt('look','pointercancel',52,171,305);pt('fire','pointercancel',51,373,614);
+const stoppedFire=cam.rotation.y;pt('fire','pointermove',51,399,614);advance();assert.equal(cam.rotation.y,stoppedFire,'release cannot keep a fire drag');
+nodes.pause.onclick();nodes.touchReset.onclick();
+assert.deepEqual([doc.documentElement.dataset.touchHand,doc.documentElement.dataset.touchSize,doc.documentElement.dataset.touchOpacity],['right','normal','standard']);
+assert.equal(saved.get('eden-exp-touch-hand'),'right');
+nodes.scheme.value='pc';nodes.scheme.onchange();assert(nodes.touchSettings.hidden);
+nodes.scheme.value='touch';nodes.scheme.onchange();assert(!nodes.touchSettings.hidden);
+console.log('PASS touch layout: mirrored, saved presets, original reset, scheme visibility and drag while holding impulse.');
+nodes.play.onclick();advance();
+const jumpBase=cam.position.clone(),jumpBtn=nodes.jumpBtn;
+let pdef=0,jumpEvent={pointerType:'touch',preventDefault(){pdef++}};
+jumpBtn.emit('pointerdown',jumpEvent);advance();
+assert.equal(pdef,1);assert(cam.position.y>jumpBase.y+.1,'touch on jump raises camera');
+assert.equal(cam.position.x,jumpBase.x);assert.equal(cam.position.z,jumpBase.z);
+jumpBtn.emit('pointerdown',jumpEvent);for(let n=0;n<16;n++)advance();
+assert.equal(cam.position.y,jumpBase.y,'returns to the same floor');
+let canceled=0;
+const gesture=(x,can=true)=>({changedTouches:[{clientX:x}],cancelable:can,preventDefault(){canceled++;}});
+nodes.look.emit('touchstart',gesture(6));assert.equal(canceled,1);
+nodes.look.emit('touchstart',gesture(150));assert.equal(canceled,1,'a regular tap is not canceled');
+nodes.look.emit('touchmove',gesture(150));assert.equal(canceled,2);
+nodes.look.emit('touchstart',gesture(8,false));assert.equal(canceled,2,'native uncancelable gestures remain reserved');
+nodes.pause.onclick();nodes.look.emit('touchstart',gesture(6));assert.equal(canceled,2,'pause/settings don’t affect default gestures');
+nodes.play.onclick();const space={code:'Space',repeat:false,preventDefault(){canceled++;}};doc.emit('keydown',space);advance();assert(cam.position.y>jumpBase.y+.1);
+const J=host.EdenMotion.jumping();assert(!J.active);assert(J.launch());assert(!J.launch());J.tick(.31);assert(Math.abs(J.offset-.76)<.00001);
+assert(J.tick(.31));assert.equal(J.offset,0);assert(!J.active);assert(J.launch());J.reset();assert(!J.active);
+console.log('PASS edge swipe prevention only in active game, and touch/keyboard jump with finite grounded arc.');
+
+// Check the actual expedition's gamepad path, not a second implementation.
+for(let n=0;n<16;n++)advance();
+const pad={connected:true,axes:[.08,-.09,.06,.02],buttons:[]};
+host.navigator.getGamepads=()=>[pad];
+const beforePad=cam.position.clone(),padHeading=cam.rotation.y;
+advance();assert(cam.position.equals(beforePad));assert.equal(cam.rotation.y,padHeading);
+pad.axes=[1,-1,0,0];advance();
+const expected=new T.Vector3(1,0,-1).normalize().multiplyScalar(.05*4.7).applyAxisAngle(new T.Vector3(0,1,0),padHeading);
+assert(cam.position.clone().sub(beforePad).distanceTo(expected)<1e-8,'diagonal walk follows camera and cannot outrun forward walking');
+pad.axes=[0,0,1,0];pad.buttons[6]={pressed:true};advance();
+assert(Math.abs(cam.rotation.y-padHeading+.062)<1e-8,'aim immediately slows gamepad look');
+pad.connected=false;const unplugged=cam.position.clone(),unpluggedHeading=cam.rotation.y;
+pad.axes=[0,-1,1,0];advance();assert(cam.position.equals(unplugged));assert.equal(cam.rotation.y,unpluggedHeading);
+console.log('PASS expedition gamepad: radial dead zone, camera-relative diagonal speed, aim sensitivity and unplugging.');

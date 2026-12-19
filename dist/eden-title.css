@@ -1,0 +1,182 @@
+/* The title shares one quiet left margin with the ship ID and the install action. */
+#menu{
+ --edge:max(env(safe-area-inset-left),clamp(22px,6.6vw,124px));
+ --top:max(env(safe-area-inset-top),clamp(15px,5.3vh,70px));
+ --foot:max(env(safe-area-inset-bottom),clamp(14px,4.7vh,65px));
+ --aqua:#9de6ed;
+ isolation:isolate;overflow:hidden;padding:0;align-items:center;justify-content:flex-start;background:#050b10;
+ font-family:system-ui,-apple-system,Arial,sans-serif;color:#eef8fc;touch-action:manipulation
+}
+#menu::before,#menu::after{display:none}
+#menu [hidden]{display:none!important}
+.titleArt,.titleArt::after,#edenRain,.titleArt img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.titleArt{z-index:-1;overflow:hidden}
+.titleArt img{object-fit:cover;object-position:69% 50%;animation:slowDrift 24s ease-in-out infinite alternate;transform-origin:72% 54%}
+.titleArt::after{content:'';background:linear-gradient(90deg,rgba(1,8,15,.71),rgba(4,11,18,.38) 37%,transparent 73%),linear-gradient(0deg,#020810d9,transparent 30%,transparent 74%,#01081170)}
+@keyframes slowDrift{to{transform:scale(1.055)}}
+.titleBar,.titleFoot{position:absolute;left:var(--edge);right:max(var(--edge),env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center}
+.titleBar{top:var(--top)}
+.shipMark,.titleTools,.shipMark small,.signal,#menu #installGame,.titleTools button{display:flex;align-items:center}
+.shipMark span{font-size:clamp(14px,1.3vw,20px);font-weight:750;letter-spacing:.23em}
+.shipMark svg{width:clamp(35px,3.2vw,52px);height:auto;color:var(--aqua);margin:0 10px 0 -4px}
+.shipMark i{height:16px;width:1px;background:#b9d1da68;margin:0 17px}
+.shipMark small,.titleBar time,.signal span,#menu #menuBuild{color:#bfced7;letter-spacing:.17em;font:600 clamp(10px,.8vw,13px)/1.35 ui-monospace,Menlo,monospace;text-shadow:0 1px 5px #000}
+.titleBar time{letter-spacing:.17em;font-size:clamp(12px,.95vw,16px)}
+#menu>.menuBox{
+ width:min(47vw,610px);max-height:calc(100dvh - var(--top) - var(--foot) - 98px);
+ background:none;padding:6px 6px 4px;margin:2.4vh 0 0 calc(var(--edge) - 6px);border:0;box-shadow:none;
+ backdrop-filter:none;scrollbar-width:thin;scrollbar-color:#658491 transparent;animation:openTitle .65s ease-out both;touch-action:pan-y
+}
+@keyframes openTitle{from{opacity:0;transform:translateY(12px)}}
+#menu .menuBox h1{width:min(95%,66vh);font-size:min(3.64vw,47px,5.36vh);line-height:1;text-shadow:none;color:#eef5f7;letter-spacing:normal}
+.gameWord{display:block;font-weight:500;letter-spacing:.422em;line-height:1.04;margin-bottom:.39em}
+.gameWord span{color:var(--aqua);letter-spacing:0}
+.titleWord{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 8px #0004)}
+.srTitle{clip-path:inset(100%);position:absolute;height:1px;width:1px;overflow:hidden}
+#menu>.menuBox>.sub{
+ display:flex;align-items:center;gap:14px;letter-spacing:.015em;font:400 clamp(14px,1.32vw,20px)/1.45 system-ui;
+ color:#cedbe3;margin:clamp(15px,2.7vh,32px) 0 clamp(32px,6.2vh,74px);text-shadow:0 1px 4px #000
+}
+#menu .sub>span{width:32px;height:2px;background:#86cdd9;box-shadow:0 0 12px #9df9ff70}
+#menu .chapter-actions{display:block;margin:0}
+#menu #start{
+ position:relative;flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(14px,1.5vw,25px);
+ min-height:0;margin:0;padding:clamp(14px,2.05vh,25px) clamp(20px,2.1vw,36px);
+ background:linear-gradient(107deg,#b9f4f3,#88d8e6 85%,#77c5d6);border:0;color:#061b28;
+ width:fit-content;max-width:100%;padding-right:clamp(45px,5.1vw,87px);
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
+ transition:filter .25s,transform .25s;box-shadow:inset 0 1px 0 #f0ffffaa
+}
+#menu #start::after{content:'';width:22px;height:14px;position:absolute;right:11px;bottom:9px;transform:skew(-32deg);background:repeating-linear-gradient(90deg,#153f4c55 0 2px,transparent 2px 6px)}
+#menu #start span{display:grid;gap:4px;color:inherit}
+#menu #start svg{width:clamp(20px,1.9vw,30px);height:auto;flex-shrink:0}
+#menu #start b{letter-spacing:-.02em;font-weight:730;font-size:clamp(18px,1.73vw,27px);line-height:1.18}
+#menu #start small{color:#235464;letter-spacing:.16em;font-size:clamp(9px,.73vw,12px);line-height:1.4}
+#menu #start:is(:hover,:focus-visible){filter:brightness(1.17);transform:translateX(5px)}
+#menu #start:active{transform:scale(.98)}
+#menu #start:focus-visible{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px #145060}
+#menu .chapter-tools{gap:7px;max-width:510px}
+#menu .chapter-tools button{margin:10px 0 0;font:650 12px/1.35 system-ui;color:#e5f6ff;letter-spacing:.05em;padding:12px 13px;background:#101e2bf0;border-color:#587581}
+#menu .chapter-tools button:hover,#menu .chapter-tools button:focus-visible{background:#154052}
+#menu .chapter-tools :is(#resume,#campaignResume){border-color:#9ee6ea;color:#b8f5fa}
+#menu #saveNotice{letter-spacing:normal;margin-bottom:0;font:14px/1.4 system-ui}
+.titleTools{gap:clamp(14px,2.5vw,44px);margin-top:clamp(12px,2.8vh,38px);flex-wrap:wrap}
+#menu .titleTools button,#menu #installGame{
+ margin:0;padding:0;min-height:44px;background:transparent;border:0;color:#e2eef2;gap:9px;
+ font:500 clamp(13px,1.05vw,17px)/1.2 system-ui;letter-spacing:.01em;text-shadow:0 1px 5px #000;transition:color .18s
+}
+#menu .titleTools button:is(:hover,:focus-visible),#menu #installGame:is(:hover,:focus-visible){color:#94eff8}
+#menu :focus-visible{outline:2px solid #aff6ff;outline-offset:3px}
+#menu :is(.titleTools,#installGame) svg{flex-shrink:0;width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;color:#a6c8d6}
+.titleFoot{bottom:var(--foot)}
+#menu #installGame{font-size:clamp(12px,.95vw,15px);color:#bfccd5}
+#menu #menuBuild{position:static;font-weight:400;letter-spacing:.06em;opacity:.8}
+.signal{position:absolute;bottom:calc(var(--foot) + 60px);right:max(var(--edge),env(safe-area-inset-right));display:grid;grid-template-columns:1fr auto;column-gap:15px;justify-items:end;pointer-events:none}
+.signal svg{width:clamp(82px,8vw,150px);height:auto;grid-row:1/3;stroke:#fea571;fill:none;stroke-width:1.65;filter:drop-shadow(0 0 5px #ff8e5c70);animation:lastPulse 3.17s ease infinite}
+.signal span{font-size:clamp(9px,.75vw,13px);letter-spacing:.13em}
+.signal b{font:500 clamp(23px,2.3vw,37px)/1.15 ui-monospace,Menlo,monospace;letter-spacing:.05em;color:#ffbd93}
+@keyframes lastPulse{0%,95%,100%{opacity:.55}20%,39%{opacity:1}28%{opacity:.72}}
+#menu #installHelp{position:absolute;z-index:5;left:var(--edge);bottom:calc(var(--foot) + 52px);padding:16px;width:min(410px,84vw);font:14px/1.6 system-ui;box-shadow:0 10px 48px #000b}
+#menu .edenSheet{width:min(620px,92vw);max-width:100%;max-height:88dvh;overflow:hidden;color:#e4edf0;background:linear-gradient(125deg,#0f2330,#09121b 70%);border:1px solid #3c5869;border-top:2px solid #94d8e2;box-shadow:0 35px 120px #0009;padding:0;touch-action:pan-y}
+.edenSheet[open]{display:flex;flex-direction:column;animation:openTitle .22s ease-out}
+.edenSheet::backdrop{background:#02070dc9;backdrop-filter:blur(8px)}
+.edenSheet>header{display:flex;align-items:center;justify-content:space-between;padding:12px 22px 10px;border-bottom:1px solid #364854}
+.edenSheet h2{color:#f5fbff;margin:0;font:650 clamp(20px,2.2vw,27px) system-ui;letter-spacing:0}
+#menu .edenSheet header button{color:#bfdae7;width:44px;height:44px;margin:0;padding:0;line-height:1;font-size:27px;font-weight:400;background:transparent;border:0}
+.sheetScroll{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-color:#517580 transparent;padding:20px clamp(15px,3vw,28px) 25px}
+#menu #panelOptions{margin:0;overflow:visible;max-height:none;accent-color:#7fd9e8}
+#menu #panelOptions .setting-rows{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:7px 20px}
+#menu #panelOptions label,.controlGuide p{font-size:15px;line-height:1.55;color:#d4e4ed}
+#menu #panelOptions select,#menu .edenSheet button{background:#102837;border-color:#4b6b7b;color:#e5f7fb;min-height:43px}
+#menu .edenSheet button:hover{background:#214554}
+#menu .edenSheet .setting-note{line-height:1.5;color:#aec4d2}
+#menu .edenSheet .game-links{gap:14px;margin:22px 0;flex-wrap:wrap}
+#menu .edenSheet .game-links a{font-size:12px}
+.controlGuide p{margin:0}
+@media (max-aspect-ratio:1/1){
+ #menu{align-items:flex-end}
+ .titleArt img{object-position:79% center}
+ .titleArt::after{background:linear-gradient(0deg,#020910 3%,#040c15df 37%,#030b1452 68%,#0002 80%,#010811aa)}
+ #menu>.menuBox{width:min(610px,calc(100vw - 2 * var(--edge) + 12px));margin-bottom:calc(var(--foot) + 70px)}
+ #menu .menuBox h1{font-size:min(6.6vw,44px);width:93%}
+ #menu>.menuBox>.sub{margin-block:17px 36px}
+ .signal{bottom:auto;top:calc(var(--top) + 54px)}
+}
+@media(max-width:770px){
+ #menu .titleTools{gap:clamp(12px,4vw,25px)}
+ #menu .titleTools button{font-size:clamp(12px,3.2vw,14px);gap:6px}
+ .shipMark i{margin:0 10px}
+ .shipMark small{letter-spacing:.06em}
+ #menu .titleTools svg{width:17px;height:17px}
+ .titleArt img{object-position:77% center}
+}
+@media(max-width:560px){
+ #menu{--edge:max(env(safe-area-inset-left),5.6vw)}
+ #menu .menuBox{margin-bottom:calc(var(--foot) + 54px)}
+ #menu .menuBox h1{width:100%;font-size:7vw}
+ #menu>.menuBox>.sub{gap:9px;font-size:clamp(12px,3.55vw,16px);margin-block:13px 30px}
+ #menu .sub>span{width:18px}
+ #menu #start{width:100%;gap:16px;padding:15px 20px}
+ #menu #start b{font-size:clamp(17px,5vw,21px)}
+ .titleTools{justify-content:space-between;margin-top:12px}
+ #menu .titleTools{gap:6px}
+ .signal{column-gap:9px}
+ .signal span{font-size:8px}
+ .signal svg{width:68px}
+ .signal b{font-size:19px}
+ #menu #menuBuild{font-size:10px}
+}
+@media(max-width:390px){.shipMark i,.shipMark small{display:none}#menu .titleTools button{flex-direction:column;justify-content:center;min-height:56px}}
+@media(min-aspect-ratio:1/1) and (max-height:580px){
+ #menu{--top:max(8px,env(safe-area-inset-top));--foot:max(5px,env(safe-area-inset-bottom));--edge:max(5vw,env(safe-area-inset-left));align-items:center}
+ .shipMark svg{width:28px}.shipMark span{font-size:12px}
+ #menu .menuBox{width:60vw;max-height:calc(100dvh - var(--top) - var(--foot) - 73px);margin-block:0}
+ #menu .menuBox h1{width:min(40vw,70vh);font-size:min(3.4vw,5.6vh)}
+ #menu>.menuBox>.sub{font-size:13px;margin-block:9px 16px}
+ #menu #start{padding:9px 40px 9px 16px;width:fit-content}
+ #menu #start b{font-size:16px}#menu #start small{font-size:9px}
+ #menu .titleTools{justify-content:flex-start;gap:18px;margin-top:3px}
+ #menu .titleTools button{font-size:12px}
+ #menu #installGame{min-height:35px;font-size:11px}
+ .signal{top:auto;bottom:calc(var(--foot) + 43px)}
+}
+#menu.quietTitle :is(.titleArt img,.signal svg,.menuBox,.edenSheet),#menu.quietTitle *{animation:none;transition:none}
+#menu.quietTitle #edenRain{display:none}
+@media(prefers-reduced-motion:reduce){#menu *{animation:none!important;transition:none!important}}
+/* Close inspection stays separate from the story and saves. */
+#edenReview:not(.viewing){background:linear-gradient(90deg,#01070bea,#071523c2),url("art/eden-keyart.webp") 68% center/cover no-repeat}
+#edenReview .review-head{background:none;border:none;padding:0;gap:14px;left:max(3%,env(safe-area-inset-left));right:max(3%,env(safe-area-inset-right));pointer-events:none}
+#edenReview .review-head span{text-shadow:0 2px 6px #000;background:#03090eba;padding:8px 11px;color:#cbe1eb}
+#edenReview .review-head :is(a,select),#edenReview .review-report button,#edenReview .review-report summary{
+ display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;
+ font:550 14px/1.2 system-ui;letter-spacing:0;border-radius:4px;
+ background:#08131df2;border:1px solid #6f94a166;color:#d6e8ed;padding:6px 12px;cursor:pointer;pointer-events:auto
+}
+#edenReview .review-head select{max-width:60vw;color-scheme:dark;font-size:16px;flex-shrink:1;min-width:0}
+#edenReview .review-head a{min-width:72px}
+#edenReview .review-gate:not([hidden]){width:min(560px,85vw);text-align:left;gap:19px}
+#edenReview .review-gate b{font-size:clamp(29px,4.2vw,52px);letter-spacing:-.04em;line-height:1.04}
+#edenReview .review-gate span{max-width:460px;color:#c8d8e2;font-size:clamp(14px,1.3vw,18px)}
+#edenReview .review-gate button{justify-self:start;margin:5px 0 0;background:linear-gradient(110deg,#b7f4f4,#88d9e8);padding:16px 31px;color:#061b28;font-weight:700;font-size:16px;border:0;border-radius:0}
+#edenReview .review-surface{position:absolute;inset:0;cursor:grab;touch-action:none;overscroll-behavior:none;user-select:none;outline:0;z-index:8}
+#edenReview .review-surface:active{cursor:grabbing}
+#edenReview .review-report{
+ left:50%;right:auto;transform:translateX(-50%);bottom:max(13px,env(safe-area-inset-bottom));width:max-content;padding:0;border:none;gap:6px;background:#02070a88
+}
+#edenReview .review-report button{margin:0;padding:6px;font-size:20px;touch-action:manipulation}
+#edenReview .review-report .lockCamera{font-size:16px}
+#edenReview .review-report .lockCamera[aria-pressed=true]{color:#aafeff;border-color:#82bcb8}
+#edenReview .review-report summary{list-style:none;font:600 12px ui-monospace,Menlo,monospace}
+#edenReview .review-report summary::-webkit-details-marker{display:none}
+#edenReview .review-report details>div{position:absolute;right:0;bottom:calc(100% + 10px);display:grid;gap:9px;min-width:min(274px,83vw);padding:14px;background:#06141ff7;border:1px solid #496675;color:#e5f4fd}
+#edenReview .review-report .copyPerf{font-size:13px}
+#edenReview .readZoom{width:5ch;text-align:center;color:#e4f4fc;font:600 14px ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+#edenReview :is(button,select,a,summary):hover{filter:brightness(1.25)}
+@media(max-height:500px){
+ #edenReview .review-head{top:max(7px,env(safe-area-inset-top))}
+ #edenReview .review-head span{display:none}
+ #edenReview .review-gate:not([hidden]){gap:10px;padding-top:30px}
+ #edenReview .review-gate b{font-size:26px}
+ #edenReview .review-report{bottom:max(7px,env(safe-area-inset-bottom))}
+}
+@media(max-width:375px){#edenReview .review-report{gap:3px}#edenReview .review-head select{padding-inline:6px;font-size:14px}}

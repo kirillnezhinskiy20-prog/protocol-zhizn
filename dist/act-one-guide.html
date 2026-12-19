@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Акт I · Архив экспедиции «Маяк»</title><style>
+:root{color-scheme:dark;--bg:#141e31;--card:#1d2b41;--text:#e3edf2;--d:#b7c8d8;--accent:#a9e3d8}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 75% -12%,#3b4e6a,transparent 58%),var(--bg);font:1rem/1.53 system-ui}
+main{width:min(920px,100%);margin:auto;padding:3rem clamp(16px,5.3vw,53px)}header{border-bottom:1px solid #6c8499;padding-bottom:1.55rem}
+small{color:var(--accent);font-weight:710;letter-spacing:.11em}h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1;margin:.43rem 0 1.15rem}p{color:var(--d);max-width:62ch}.actions{display:flex;flex-wrap:wrap;gap:.45rem}
+a{color:var(--accent)}a.btn{display:inline-block;text-decoration:none;padding:.55rem .77rem;background:#23384d;border:1px solid #6c969a;border-radius:4px}a.btn:hover,a.btn:focus-visible{background:#304d64}
+h2{font-size:1.28rem;margin-top:1.9rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:.64rem}.grid article{background:var(--card);border:1px solid #4a6680;padding:.85rem 1rem;min-height:110px}.grid p{margin:.39rem 0}.grid strong{display:block;color:#e3eff4}.dim{font-size:.84rem;color:var(--d)}[hidden]{display:none}
+</style></head>
+<body><main>
+<header><small>ПРОТОКОЛ: ЖИЗНЬ / ШТАБ «МАЯКА»</small><h1>Архив Акта I</h1>
+<p id="status">Продолжай с последней контрольной точки. Здесь открываются маршруты, которые сохранены на этом устройстве.</p>
+<div class="actions"><a class="btn" href="index.html">Главное меню</a><a class="btn" id="mayak" href="mayak-base.html" hidden>Вернуться на «Маяк»</a><a class="btn" id="wing" href="mayak-epilogue.html" hidden>Медицинское крыло</a></div>
+</header>
+<section><h2>Открытые маршруты</h2><div class="grid" id="routes"></div><p class="dim" id="empty">Глава открывается после сохранения нужной контрольной точки.</p></section>
+<section id="future" hidden><h2>Глобальный монитор</h2><p>Источник сигнала: Антарктида. Другие аномалии записаны, ни одна не проверена. Открытия Акта I остаются доступны. Маршрут Акта II пока закрыт.</p></section>
+<script src="act-one-guide.js?v=170"></script>
+</main></body></html>

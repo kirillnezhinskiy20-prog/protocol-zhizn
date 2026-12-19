@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const {hit,reach,climb,cues,light,body,soundtrack}=require('../dist/breach-cue.js');
+assert(hit>2&&hit<reach&&reach<climb);
+assert.deepEqual(cues(1.2,0),['warning']);
+assert.deepEqual(cues(hit+.03,hit-.03),['rupture']);
+assert.deepEqual(cues(climb+1,climb),[]);
+assert.deepEqual(cues(7,climb),['unknown']);
+assert(light(hit+.2)<.8&&light(hit+.2,true)===1);
+assert(body(reach+.34).claw>.4&&body(climb+.07).slide===1);
+const layers=[];
+const score=soundtrack((file)=>{const a={file,volume:0,playCount:0,paused:false,play(){this.playCount++;},pause(){this.paused=true;}};layers.push(a);return a;},2);
+score.arm();for(let i=0;i<60;i++)score.tick(.04,0,0,true);
+assert(layers.every(a=>a.playCount===1&&!a.paused&&a.volume===0&&a.file.includes('-signal-')));
+for(let i=0;i<85;i++)score.tick(.04,.8,.65,true);assert(layers.every(a=>a.volume>.10));
+const before=layers[0].volume;score.tick(.04,0,0,false);assert(layers[0].volume>before*.94,'last enemy defeat does not cut music');
+for(let i=0;i<100;i++)score.tick(.04,0,0,false);assert(layers.every(a=>a.paused&&a.volume===0));
+console.log('PASS warning, one visual dim, climb phases, dialogue order, music layers and fade');

@@ -1,0 +1,58 @@
+const assert=require('node:assert/strict');
+const state=require('../dist/pet-state.js');
+const slots={'eden-campaign':'must-not-change'};
+const store={getItem:k=>slots[k],setItem:(k,v)=>slots[k]=v};
+assert.deepEqual(state.open(store).read(),{selected:null,volume:.7,enabled:true,profiles:{}});
+assert(state.open(store).save({selected:'rabbit',volume:.26,enabled:true,profiles:{}}));
+assert.deepEqual(state.open(store).read(),{selected:'rabbit',volume:.26,enabled:true,profiles:{}});
+assert.equal(slots['eden-campaign'],'must-not-change');
+assert(!state.open(store).save({selected:'bogus',volume:.26}));
+slots[state.key]='{"format":1,"selected":"chico","volume":0.4}';
+assert(state.open(store).read().enabled,'existing saves default to enabled');
+assert(state.open(store).save({selected:'chico',volume:.4,enabled:false}));
+assert.deepEqual(state.open(store).read(),{selected:'chico',volume:.4,enabled:false,profiles:{}});
+assert(state.open(store).save({selected:'chico',volume:.4,enabled:false,profiles:{chico:{name:'  Чико  ',signal:'violet'},jordan:{name:'Джордан',signal:'other'},spoof:{name:'ignore'}}}));
+assert.deepEqual(state.open(store).read().profiles,{jordan:{name:'Джордан',signal:'standard'},chico:{name:'Чико',signal:'violet'}});
+slots[state.key]='{"format":7}';
+assert(!state.open(store).save({selected:'chico',volume:.26}));
+assert.equal(slots[state.key],'{"format":7}');
+for(const [id,greet,special] of [['jordan','yo-chico','jordan-sequence'],['chico','yo-jordan','fashion-3d']]){
+ const seen=[],a=state.actions(id,x=>seen.push(x),()=>0);
+ a.tick({sees:true,eva:true});assert.deepEqual(seen,[]);
+ a.tick({sees:true});assert.deepEqual(seen,[greet]);
+ for(let i=0;i<36;i++)a.tick({dt:.25,sees:true});
+ a.tick({dt:.1,sees:false});
+ for(let i=0;i<39;i++)a.tick({dt:.25,sees:true});
+ assert.deepEqual(seen,[greet]);
+ a.tick({dt:.25,sees:true,eva:true});assert.deepEqual(seen,[greet]);
+ a.tick({dt:.10,sees:true});assert.deepEqual(seen,[greet,special]);
+ for(let i=0;i<80;i++)a.tick({dt:.25,sees:true});
+ assert.deepEqual(seen,[greet,special]);
+}
+console.log('PASS isolated pet selection and interrupted/continuous gaze with EVA priority');
+for(const [id,expected] of [['jordan','yo-chico'],['chico','yo-jordan']]){
+ const calls=[];let ready=false;
+ const cue=state.actions(id,x=>{calls.push(x);return ready;});
+ cue.tick({appeared:true,sees:false,eva:true});assert.deepEqual(calls,[]);
+ cue.tick({appeared:true,sees:false});assert.deepEqual(calls,[expected]);
+ ready=true;cue.tick({appeared:true,sees:false});assert.deepEqual(calls,[expected,expected]);
+ for(let i=0;i<25;i++)cue.tick({appeared:true,sees:false,dt:.07});
+ assert.deepEqual(calls,[expected,expected],'a ready clip is announced once on appearance, even without a direct gaze');
+}
+console.log('PASS both appearance greetings wait for ready audio and play once');
+const delayed=[];
+const wait=state.actions('jordan',x=>{delayed.push(x);return x==='yo-chico';},()=>0);
+for(let i=0;i<100;i++)wait.tick({dt:.25,sees:false,appeared:false});
+assert.deepEqual(delayed,[]);
+wait.tick({appeared:true});
+for(let i=0;i<75;i++)wait.tick({dt:.25,sees:false,appeared:true});
+assert.deepEqual(delayed,['yo-chico'],'no unusual cue can replace the greeting during its cooldown');
+wait.tick({dt:.25,sees:false,appeared:true});
+assert.deepEqual(delayed,['yo-chico','sanasa']);
+console.log('PASS Sanasa is separate and cannot fire before greeting cooldown');
+const idle=[],jordan=state.actions('jordan',x=>idle.push(x),()=>0);
+jordan.tick({appeared:true});
+for(let i=0;i<100;i++)jordan.tick({dt:.25,appeared:true,quiet:false});
+assert.deepEqual(idle,['yo-chico'],'no Sanasa or other rare cue during combat');
+jordan.tick({appeared:true,quiet:true});
+assert.deepEqual(idle,['yo-chico','sanasa'],'Sanasa can play alone after the room goes quiet');

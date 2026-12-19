@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const {pose}=require('../dist/viewmodel-motion.js');
+assert(pose({raising:1}).y<-.11);
+assert(pose({run:true}).y<pose({}).y);
+assert(pose({aim:1,clock:1}).y<pose({clock:1}).y);
+assert.equal(pose({recoil:1}).z,0,'flash precedes wrist travel');
+assert(pose({recoil:.79}).z>.070,'delayed kick retains visible travel');
+assert(pose({recoil:.17}).z<0,'controlled counter-motion before rest');
+assert.equal(pose({recoil:.79,reduced:true}).z,0,'reduced motion suppresses kick');
+assert(pose({charge:.50}).contact>.9&&pose({charge:.5}).reach>.9);
+assert(pose({charge:.99}).contact===0);
+assert.deepEqual(pose({phase:.2,clock:5,aim:1,reduced:true}),pose({phase:0,clock:0,aim:1,reduced:true}));
+console.log('PASS isolated viewmodel poses: idle, running, aiming, raise, pulse, recharge and reduced motion');

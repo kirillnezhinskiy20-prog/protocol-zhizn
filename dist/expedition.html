@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11181c"><title>След по ту сторону · ПРОТОКОЛ: ЖИЗНЬ</title>
+<link rel="stylesheet" href="expedition.css?v=83"><link rel="stylesheet" href="context-help.css?v=179"><link rel="stylesheet" href="mission-journal.css?v=180"><link rel="stylesheet" href="visual-cues.css?v=183"><link rel="stylesheet" href="mobile-hud.css?v=184">
+<style>
+#hangarArrival{position:fixed;inset:auto 0 11%;z-index:11;margin:auto;width:min(30rem,90vw);text-align:center;background:#081823ed;color:#dfedea;border:1px solid #6fabab;padding:1rem}
+#hangarArrival:not([hidden]){display:grid;gap:.45rem;justify-items:center}
+#hangarArrival strong{letter-spacing:.18em}
+#hangarArrival button{margin-top:.25rem;padding:.45rem .8rem}
+</style></head>
+<body>
+<audio id="ambience" loop preload="none" aria-hidden="true"></audio>
+<main id="stage" aria-label="Трёхмерная игра"></main>
+<section id="hangarArrival" aria-label="Прибытие" hidden><strong>АНГАР 03:17</strong><span>Первый ориентир: западный шлюз</span><button id="skipHangarArrival" type="button">Пропустить вступление</button></section>
+<section id="boot">
+ <div class="brief"><a href="./">К главному меню</a><p class="eyebrow">ПРОТОКОЛ: ЖИЗНЬ / 2089</p><h1>След по ту сторону</h1>
+ <p id="arrivalBrief">У экипажа остался один канал связи с Землёй. На базе «Маяк» ЭВА открыла путь к нему. Собери улики, проверь данные и вернись с фазовым якорем.</p>
+ <div class="setup"><label class="story-mode-label">Сложность <select id="storyMode" aria-describedby="storyModeNote"><option value="normal">Обычная</option><option value="story">История</option></select></label><label>Графика <select id="quality"><option value="low">Плавно</option><option value="medium">Баланс</option><option value="high">Кино</option></select></label><label>Управление <select id="scheme"><option value="auto">Авто</option><option value="touch">Сенсор</option><option value="pc">Мышь и клавиши</option></select></label><label><input id="audio" type="checkbox" checked> Звуки</label><label><input id="ambientOn" type="checkbox" checked> Фон</label><label><input id="captions" type="checkbox"> Подписи фоновых звуков</label><label><input id="guide" type="checkbox" checked> Маркер пути</label></div>
+ <p class="tiny" id="storyModeNote">«История»: меньше урона и более прямые подсказки. Опыты и сюжет те же.</p>
+ <fieldset class="look-settings"><legend>Камера</legend><label for="lookSpeed">Скорость обзора</label><div class="look-speed"><input id="lookSpeed" type="range" min="50" max="180" step="5" value="100" aria-describedby="lookSpeedValue"><output id="lookSpeedValue" for="lookSpeed">100%</output></div><label class="look-invert"><input id="lookInvert" type="checkbox"> Инверсия по вертикали</label><button id="lookReset" type="button">Сбросить</button></fieldset>
+ <details id="touchSettings" class="touch-settings"><summary>Настройки сенсора</summary>
+  <div class="touch-options"><label>Сторона кнопок <select id="touchHand"><option value="right">Справа</option><option value="left">Слева</option></select></label>
+   <label>Размер <select id="touchSize"><option value="small">Компактный</option><option value="normal">Обычный</option><option value="large">Крупный</option></select></label>
+   <label>Видимость <select id="touchOpacity"><option value="soft">Приглушённая</option><option value="standard">Обычная</option><option value="solid">Высокая</option></select></label></div>
+  <div class="touch-preview" aria-label="Схема размещения"><span class="touch-swatch-move" id="touchPreviewMove">Ходьба</span><span class="touch-swatch-action">Действия</span></div>
+  <p class="tiny">Нажми и веди по кнопке «Импульс», чтобы одновременно поворачивать камеру. Джойстик остаётся в другой руке.</p>
+  <button id="touchReset" type="button">Сбросить настройки сенсора</button>
+ </details>
+ <fieldset class="hud-settings"><legend>Интерфейс на телефоне</legend>
+ <label for="hudScale">Масштаб HUD <output id="hudScaleValue" for="hudScale">100%</output><input id="hudScale" type="range" min="85" max="120" step="5" value="100"></label>
+ <label for="hudOpacity">Плотность фона <output id="hudOpacityValue" for="hudOpacity">70%</output><input id="hudOpacity" type="range" min="50" max="95" step="5" value="70"></label>
+ <button id="hudReset" type="button">Сбросить HUD</button>
+ <p>Меняются подписи, мини-карта и фон. Размер сенсорных кнопок задаётся отдельно.</p>
+</fieldset>
+ <button id="play">Войти на базу</button>
+ <p class="tiny">Телефон: джойстик для ходьбы, свайп по свободному экрану для обзора, тап по объекту или «Действие». Прыжок: кнопка на сенсоре, пробел или B/○ на геймпаде. ПК: WASD, мышь, E, M, J (журнал). Вылазка сохраняется отдельно от пролога. Реплики и предупреждения видны без звука.</p>
+ <p class="tiny">За сюжетные находки начисляются жетоны. Потратить их можно у шкафа «Снабжение» на базе.</p>
+ <p class="tiny">Реплики синтезированы. <a href="expedition-voices/credits.txt" target="_blank" rel="noopener">Об озвучке</a></p>
+ <p id="routeLinks" class="tiny" hidden><a href="index.html">Вернуться на «Эдем»</a> · <a href="expedition.html?mode=archive">Архивные вылазки</a></p>
+ <p id="error" role="alert"></p>
+ </div>
+</section>
+<div id="hud" hidden>
+ <div id="vitals"><div id="combatVitals"><b id="hp">100</b> <span>ЗДОРОВЬЕ</span><br><b id="energy">24</b> <span>ЗАРЯД</span></div><b id="found">0/3</b> <span id="foundLabel">УЛИКИ</span><button id="fieldKit" type="button" aria-label="Использовать аптечку в вылазке" title="Аптечка: H или Y/△" hidden>АПТЕЧКА 1/1</button></div>
+ <div id="objective"><div id="sector"></div><strong id="task"></strong><small id="distance"></small><small id="guidance" hidden><span id="guideArrow" aria-hidden="true">↑</span><span id="guideText"></span></small></div>
+ <div id="actions"><button id="pause" aria-label="Пауза">Ⅱ</button><button id="mapToggle">КАРТА</button><button id="journal">ЖУРНАЛ</button></div>
+ <canvas id="mini" width="152" height="136" aria-label="Мини-карта"></canvas>
+ <button id="evaHelpAsk" type="button" aria-label="Подсказка ЭВА" title="Подсказка ЭВА (I / ↑ на геймпаде)" hidden>? ЭВА</button><aside id="evaHelpPanel" aria-label="Канал помощи ЭВА" hidden><div role="status"><b>ЭВА</b><span id="evaHelpText"></span></div><button id="evaHelpMore" type="button">Подробнее</button><button id="evaHelpClose" type="button" aria-label="Закрыть подсказку">Закрыть</button></aside>
+ <div id="soundCue" role="status" hidden></div>
+ <div id="threat" role="status" hidden></div><div id="cross" aria-hidden="true">+</div><div id="damage" aria-hidden="true"></div><div id="transition" aria-hidden="true"></div>
+ <aside id="missionRecap" aria-label="Возобновление задания" role="status" hidden><small>СОХРАНЕНИЕ ЗАГРУЖЕНО</small><p>Было: <span id="missionLast"></span></p><p><strong>Дальше:</strong> <span id="missionNext"></span></p></aside><div id="visualCue" role="status" aria-atomic="true" hidden><strong id="visualCueTitle"></strong><span id="visualCueText"></span></div><div id="radio" role="status" hidden><b id="speaker"></b><span id="words"></span></div>
+ <button id="prompt" hidden></button>
+ <div id="touch"><div id="look" aria-label="Обзор камеры"></div><div id="stick" aria-label="Джойстик"><div id="knob"></div></div><button id="run" aria-pressed="false">БЕГ</button>
+  <div class="touch-dock" aria-label="Сенсорные действия"><button id="use" hidden>ДЕЙСТВИЕ</button><button id="jumpBtn" type="button">ПРЫЖОК</button><button id="aim" aria-pressed="false">ПРИЦЕЛ</button><button id="fire">ИМПУЛЬС</button></div>
+ </div>
+ <section id="mapPanel" hidden><button id="mapClose">Закрыть карту</button><canvas id="fullMap" width="590" height="590" aria-label="Карта вылазки"></canvas><p id="mapLegend">Пунктир показывает путь к текущей цели.</p></section>
+ <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="modalName" hidden><h2 id="modalName"></h2><div id="modalText"></div><div id="options"></div><button id="close">Закрыть</button></section>
+</div>
+<script src="story-mode.js?v=182"></script><script src="checkpoints.js?v=196"></script><script src="vendor/three.min.js"></script><script src="creatures.js"></script><script src="equipment.js?v=aim-clear-1"></script><script src="performance.js?v=251"></script><script src="screen-motion.js?v=131"></script><script src="expedition-world.js?v=hangar-fire-1"></script><script src="player-motion.js?v=2"></script><script src="live-voice.js?v=61"></script><script src="voice.js?v=317"></script><script src="scene-registry.js?v=1"></script><script src="campaign-route.js?v=188-carry"></script><script src="player-navigation.js?v=178"></script><script src="context-help.js?v=182"></script><script src="mission-journal.js?v=180"></script><script src="visual-cues.js?v=183"></script><script src="mobile-hud.js?v=184"></script><script src="pet-state.js?v=189"></script><script src="pet-choreography.js?v=187"></script><script src="pet-mouth.js?v=187"></script><script src="pet-jordan-motion.js?v=187"></script><script src="pet-gait.js?v=187"></script><script src="pet-pixel.js?v=192"></script><script src="pet-models.js?v=187"></script><script src="pet-jump.js?v=187"></script><script src="pet-emitter.js?v=1"></script><script src="pet-companion.js?v=191"></script><script src="pet-audio.js?v=190"></script><script src="pet-travel.js?v=188"></script><script src="expedition.js?v=188-carry"></script>
+</body></html>

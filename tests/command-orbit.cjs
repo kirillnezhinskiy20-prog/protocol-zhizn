@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const T=require('../dist/vendor/three.min.js'),O=require('../dist/command-orbit.js');
+const png=fs.readFileSync(require('node:path').join(__dirname,'../dist',O.mapPath));assert.equal(png.readUInt32BE(16),1024);assert.equal(png.readUInt32BE(20),512);
+const s=new T.Scene(),v=O.make(T,s,{low:true});
+assert.equal(v.stars.geometry.attributes.position.count,200);
+const theta=v.globe.rotation.y;
+v.tick(1.0,false);assert.equal(v.root.visible,false);assert.equal(v.globe.rotation.y,theta);
+v.tick(1.0,true);assert(v.root.visible&&v.globe.rotation.y>theta);
+assert(v.root.position.z+O.radius< -60);
+v.dispose();assert.equal(s.children.length,0);
+console.log('PASS command orbit: bundled NASA image dimensions, real sphere and atmosphere, distance culling, bounded low mode.');

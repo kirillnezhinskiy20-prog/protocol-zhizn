@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),T=require('../dist/vendor/three.min.js'),S=require('../dist/descent-route.js'),D=require('../dist/engineering-deck.js'),C=require('../dist/descent-capsule.js'),O=require('../dist/command-orbit.js'),A=require('../dist/descent-art.js');
+const layout=S.layout(D),hangar=A.ground(T,layout.hangar,C,null,{low:true}),land=A.ground(T,layout.landing,C,null,{earth:true,low:true});
+assert(hangar.pod&&hangar.heavy&&land.pod&&!land.heavy);
+hangar.tick(.02,{x:0,z:-21},{hatch:true});
+land.tick(.02,{x:3,z:4});
+const shot=A.flight(T,O,C,null,{low:true});
+shot.fit(844,390);shot.sync(S.frame(7));assert(shot.orbit.root.visible&&!shot.skyline.visible);
+shot.sync(S.frame(20));assert(shot.skyline.visible&&!shot.orbit.root.visible);
+assert(shot.counts.cityDraw<=9);
+hangar.dispose();land.dispose();
+console.log('PASS descent art: hangar/arrival craft assets and distinct orbital/night approach views.');

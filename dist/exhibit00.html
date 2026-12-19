@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#11181c">
+<title>Экспонат 00 · ПРОТОКОЛ: ЖИЗНЬ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e3f5ef;background:#061017;font:16px system-ui,sans-serif}
+main{width:min(70rem,100%);margin:auto;padding:max(.75rem,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1{font-size:clamp(1.05rem,3.8vw,1.5rem);margin:.35rem 0}a{color:#a7f4e4;text-underline-offset:.2em}
+#scene{position:relative;display:grid;place-items:center;overflow:hidden;height:min(70dvh,46rem);min-height:290px;background:radial-gradient(ellipse,#344657,#0a1a25 75%);border:1px solid #41626a;border-radius:.65rem}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#art{display:block;width:min(78%,42vh,410px);aspect-ratio:1;object-fit:cover;object-position:50% 47.64%;border:8px ridge #526d79;border-radius:.24rem;box-shadow:0 .8rem 2.3rem #000b}
+#scene.ready #art{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+p{font-size:.86rem;color:#bed3d9;margin:.55rem 0}
+button{border:1px solid #4f9296;padding:.55rem .68rem;min-height:44px;border-radius:.35rem;background:#153b43;color:white;font:inherit;touch-action:manipulation}
+button:disabled{opacity:.42}
+#controls[hidden]{display:none}
+#controls{margin-top:.55rem;display:grid;gap:.45rem}
+#controls .row{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+#controls button{font-size:.87rem}
+#routePanel{border:1px solid #41626a;border-radius:.55rem;padding:.65rem;display:grid;grid-template-columns: minmax(0,1fr) min(37%,11rem);gap:.65rem}
+#routePanel[hidden]{display:none}
+#routePanel p{margin:.4rem 0}
+#routePanel canvas{display:block;width:100%;height:auto;background:#08121b}
+#route{width:100%;accent-color:#88dcc7;margin:.65rem 0}
+@media(max-height:650px){#scene{height:56dvh;min-height:245px}}
+</style></head>
+<body><main>
+<div class="bar"><h1>Ангар 03:17 / Экспонат 00</h1><a href="expedition.html">Вернуться к игре</a></div>
+<div id="scene"><img id="art" src="art/expedition-relic.jpg" alt="Серый кот в синей футболке среди цветущих деревьев" fetchpriority="high"></div>
+<p id="caption">Отдельный просмотр. Прогресс кампании не меняется.</p>
+<section id="controls" hidden aria-label="Управление обзором">
+ <div class="row"><button id="turnLeft" aria-label="Повернуть налево">← Налево</button><button id="turnBack">Развернуться</button><button id="turnRight" aria-label="Повернуть направо">Направо →</button><button id="reset">К коту</button></div>
+ <div class="row"><button id="showRoute" aria-expanded="false" aria-controls="routePanel">Путь от входа</button><button id="backStep">← Назад по пути</button><button id="nextStep">Вперёд →</button></div>
+ <section id="routePanel" hidden aria-label="Карта прохода">
+  <div><label for="route">Точка на маршруте</label><input id="route" type="range" min="0" max="1" value="0">
+  <p id="position" aria-live="polite"></p><p>Мятная линия ведёт от маяка к тайнику. В игре сначала открой лабораторный шлюз, потом сверни вправо в дальнем отсеке.</p><button id="entrance">К обратному маяку</button></div>
+  <canvas id="routeMap" width="172" height="172" aria-label="Схема от маяка до тайника"></canvas>
+ </section>
+</section>
+</main>
+<script src="vendor/three.min.js"></script><script src="expedition-world.js?v=51"></script><script src="player-motion.js?v=1"></script><script src="exhibit00.js?v=3"></script>
+</body></html>

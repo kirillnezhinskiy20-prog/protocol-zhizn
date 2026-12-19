@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const T=require('../dist/vendor/three.min.js'),D=require('../dist/engineering-deck.js'),H=require('../dist/habitation-deck.js'),A=require('../dist/habitation-art.js'),F=require('../dist/habitation-film.js');
+const world=A.build(T,H.form(D));
+const f=F.build(T,world);
+world.tick(0,3,true);const visible=()=>world.scene.children.filter(n=>n.visible&&n.isInstancedMesh).length;
+const dock=visible();assert(dock>10&&dock<world.counts.batches);
+world.tick(-3.57,-14.96,true,'galley');assert(visible()>8&&visible()<dock);
+f.tick(H.frame(40));assert(f.cluster.visible);assert.equal(f.cluster.children.length,6);
+assert(f.cluster.children[0].visible);
+const changed=f.cluster.children[2].position.z;
+f.tick(H.frame(90));assert(f.cluster.children[2].position.z>changed);
+f.tick(H.frame(H.clip.cut));assert(!f.cluster.visible);
+f.tick(H.frame(H.clip.safeAfter));assert(!f.cluster.visible);
+assert.equal(f.cam.position.z,f.position[2]);
+f.deactivate();f.dispose();world.dispose();
+console.log('PASS habitation art: region culling and three animated crew in a fixed CCTV view, with identical sets after the gap.');

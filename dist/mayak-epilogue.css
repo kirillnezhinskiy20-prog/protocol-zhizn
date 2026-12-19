@@ -1,0 +1,3 @@
+#actComplete{position:absolute;left:var(--safe-x);top:calc(var(--safe-y) + 99px);color:#ccf0de;font-size:.73rem;letter-spacing:.085em;padding:.35rem .59rem;background:#204838;border:1px solid #9baeae}
+#cityLog h3{color:#d8f4e3;margin:.35rem 0;font-size:1.26rem}
+#cityLog #logBody{max-height:min(65vh,620px)}

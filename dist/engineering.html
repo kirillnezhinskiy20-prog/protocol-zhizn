@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru" data-deck="engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111f29">
+<title>Эдем: техническая палуба · ПРОТОКОЛ: ЖИЗНЬ</title>
+<link rel="stylesheet" href="engineering.css?v=178?v=150">
+</head>
+<body>
+<canvas id="view" aria-label="Трёхмерная техническая палуба корабля Эдем"></canvas>
+<main id="heads" hidden>
+ <div id="status">
+  <small>ЭДЕМ / ТЕХНИЧЕСКАЯ ПАЛУБА</small>
+  <div id="objective"></div>
+  <div id="deckGuide" hidden><span id="deckArrow" aria-hidden="true">↑</span><span id="deckGuideText"></span></div>
+  <div class="meters"><span>ЗДОРОВЬЕ <b id="hp">100</b></span><span>ЭНЕРГИЯ <b id="energy">24</b></span><span>ЖЕТОНЫ <b id="credits">0</b></span></div>
+ </div>
+ <div id="compass"><canvas id="map" width="230" height="270" aria-label="Карта технической палубы"></canvas><button type="button" id="pause" aria-label="Пауза">Ⅱ</button></div>
+ <div id="cross" aria-hidden="true">+</div>
+ <div id="damage" aria-hidden="true"></div>
+ <div id="messages"><div id="subtitle" role="status" hidden></div><div id="cue" role="status" hidden></div></div>
+ <button type="button" id="use" hidden></button>
+ <div id="touch">
+  <div id="stick" aria-label="Джойстик перемещения"><div id="nub"></div></div>
+  <div id="toolset">
+   <button id="charge">ЗАРЯД</button><button id="sprint" aria-pressed="false">БЕГ</button><button id="jump">ПРЫЖОК</button><button id="focus" aria-pressed="false">ПРИЦЕЛ</button><button id="fire">ОГОНЬ</button>
+  </div>
+ </div>
+ <button type="button" id="weapon" aria-label="Сменить экипировку">ИЗЛУЧАТЕЛЬ</button>
+</main>
+<dialog id="menu" open>
+ <header><span>КАНАЛ ЭВА // 02.12</span><h1 id="title">Техническая палуба</h1></header>
+ <p id="menuText">Восстанови связь с центральным отсеком. Проверь распределительный зал и выясни, кто ещё подаёт сигналы с корабля.</p>
+ <div id="menuButtons">
+  <button id="start" type="button">ВОЙТИ НА ПАЛУБУ</button>
+  <a id="habitationEntry" class="button" href="habitation.html" hidden>ДАЛЬШЕ · ПОСЛЕДНИЙ СИГНАЛ</a>
+  <a id="back" class="button" href="./?return=engineering">К МЕДОТСЕКУ</a>
+ </div>
+ <p class="controls" id="controls">WASD · мышь · E взаимодействие · Q экипировка · пробел прыжок</p>
+</dialog>
+<script src="story-mode.js?v=182"></script><script src="vendor/three.min.js"></script>
+<script src="checkpoints.js"></script>
+<script src="player-motion.js?v=197"></script>
+<script src="recovery.js?v=320"></script>
+<script src="equipment.js"></script>
+<script src="creatures.js"></script>
+<script src="voice.js?v=150"></script>
+<script src="breach-cue.js?v=150"></script>
+<script src="engineering-deck.js?v=151"></script>
+<script src="engineering-art.js"></script>
+<script src="engineering-encounter.js?v=182"></script>
+<script src="atlas-09.js"></script>
+<script src="player-navigation.js?v=178"></script><script src="engineering.js?v=320"></script>
+</body></html>

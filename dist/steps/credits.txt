@@ -1,0 +1,9 @@
+Footstep recordings — CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/).
+
+Metal 1–3: “Footsteps On Metal” by IENBA (Licenciatura en Lenguajes y Medios Audiovisuales), 2025.
+https://freesound.org/people/IENBA/sounds/834029/
+Three isolated steps from the CC0 public HQ preview. Trimmed, filtered and level-matched.
+
+Stone 1–3: “Fantozzi's Footsteps (Grass/Sand & Stone)” by Fantozzi; OpenGameArt upload by qubodup.
+https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+Source files StoneL1, StoneR2 and StoneL3. Trimmed, filtered, level-matched and encoded for the web.

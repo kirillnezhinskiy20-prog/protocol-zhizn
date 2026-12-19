@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#201a33"><title>Те, кто остался · ПРОТОКОЛ: ЖИЗНЬ</title><link rel="stylesheet" href="engineering.css?v=150"><link rel="stylesheet" href="night-city.css?v=156"><link rel="stylesheet" href="genesis-archive.css?v=164"><link rel="stylesheet" href="other-world.css?v=165"><link rel="stylesheet" href="capsule-complex.css?v=168"></head>
+<body>
+<canvas id="view" aria-label="Подземный комплекс капсул"></canvas>
+<main id="heads" hidden>
+ <section id="status" aria-label="Задача"><small id="room">ПОДЗЕМНЫЙ КОМПЛЕКС</small><div id="objective">Найди источник дыхания</div><small id="progress"></small></section>
+ <div id="compass"><canvas id="map" width="228" height="228" aria-label="Карта комплекса"></canvas><button type="button" id="pause" aria-label="Пауза">Ⅱ</button></div>
+ <div id="cross" aria-hidden="true">+</div><button type="button" id="use" hidden></button>
+ <div id="lockdown" role="status" hidden>СТВОРКА ЗАБЛОКИРОВАНА</div>
+ <div id="touch"><div id="stick" aria-label="Джойстик перемещения"><div id="nub"></div></div><div id="toolset"><button id="sprint">БЕГ</button><button id="jump">ПРЫЖОК</button></div></div>
+ <button type="button" id="log">ЖУРНАЛ</button>
+ <div id="subtitle" role="status" hidden></div>
+</main>
+<div id="veil"></div><div id="damage" aria-hidden="true"></div>
+<dialog id="menu" open><header><span>ПРОТОКОЛ: ЖИЗНЬ / ГЛАВА 8</span><h1 id="pageTitle">Те, кто остался</h1></header>
+<p id="menuText">Под Разломом обнаружено человеческое дыхание. Найди капсулы.</p>
+<div id="menuButtons"><button id="start" type="button">ВОЙТИ В КОМПЛЕКС</button><a class="button" id="returnRoute" href="echo-arenas.html">К РАЗЛОМУ</a></div>
+<p class="keys">WASD · мышь · E действие · пробел прыжок</p></dialog>
+<dialog id="cityLog" aria-labelledby="logTitle"><header><span>ЭВА / ПРОТОКОЛ ЭВАКУАЦИИ</span><h2 id="logTitle"></h2></header><section id="logBody"></section><button id="closeLog" type="button">ВЕРНУТЬСЯ</button></dialog>
+<script src="vendor/three.min.js"></script><script src="player-motion.js?v=223"></script><script src="deck-controls.js?v=223"></script><script src="voice.js?v=168"></script>
+<script src="atlas-09.js"></script><script src="capsule-complex-route.js?v=168"></script><script src="capsule-complex-state.js?v=168"></script><script src="capsule-complex-art.js?v=168"></script><script src="capsule-complex.js?v=183"></script>
+</body></html>

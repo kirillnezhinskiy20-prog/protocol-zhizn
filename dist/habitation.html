@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru" data-deck="habitation">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#282421">
+<title>Последний сигнал · ПРОТОКОЛ: ЖИЗНЬ</title>
+<link rel="stylesheet" href="engineering.css?v=150"><link rel="stylesheet" href="habitation.css?v=152">
+</head>
+<body>
+<canvas id="view" aria-label="Трёхмерный жилой отсек Эдема"></canvas>
+<main id="heads" hidden>
+ <div id="status"><small id="room">ЭДЕМ / ЖИЛОЙ СЕКТОР</small><div id="objective"></div><div class="meters"><span>УЛИКИ <b id="evidence">0 / 5</b></span></div></div>
+ <div id="compass"><canvas id="map" width="230" height="270" aria-label="Карта жилого сектора"></canvas><button type="button" id="pause" aria-label="Пауза">Ⅱ</button></div>
+ <div id="cross" aria-hidden="true">+</div><div id="messages"><div id="subtitle" role="status" hidden></div></div>
+ <button type="button" id="use" hidden></button>
+ <div id="touch"><div id="stick" role="img" aria-label="Джойстик перемещения"><div id="nub"></div></div><div id="toolset"><button id="sprint" aria-pressed="false">БЕГ</button><button id="jump">ПРЫЖОК</button></div></div>
+ <button type="button" id="journal">ЖУРНАЛ</button><button type="button" id="s01Read" hidden>ОПТИЧЕСКИЙ ЗАМЕР</button>
+</main>
+<dialog id="menu" open>
+ <header><span>ПРОТОКОЛ: ЖИЗНЬ · ГЛАВА 03</span><h1 id="pageTitle">Последний сигнал</h1></header>
+ <p id="menuText">Жилой сектор открыт. АТЛАС знает, где проверить запись последней смены. Остальное экипаж оставил на своих местах.</p>
+ <div id="menuButtons"><button id="start" type="button">ВОЙТИ В ЖИЛОЙ СЕКТОР</button><a id="back" class="button" href="engineering.html">НА ТЕХНИЧЕСКУЮ ПАЛУБУ</a></div>
+ <p class="controls">WASD · мышь · E действие · J журнал · пробел прыжок</p>
+</dialog>
+<dialog id="read" aria-labelledby="readTitle">
+ <header><span>БОРТОВОЙ ЖУРНАЛ / ГЛАВА 03</span><h2 id="readTitle"></h2></header>
+ <div id="readBody"></div><button id="closeRead" type="button">ЗАКРЫТЬ</button>
+</dialog>
+<section id="film" aria-label="Просмотр камеры наблюдения 04" hidden>
+ <div id="noise" aria-hidden="true"></div>
+ <div id="filmHeader">
+  <div><b>К04 · СТОЛОВАЯ</b><time id="filmTime">03:16:52</time><small>01.10.2089 / ЛОКАЛЬНЫЙ АРХИВ</small></div>
+  <button id="closeFilm" type="button">ВЫЙТИ ИЗ ПРОСМОТРА</button>
+ </div>
+ <div id="gap" role="status" hidden>ПОТЕРЯ СИГНАЛА <small>ЧАСТЬ КАДРОВ ОТСУТСТВУЕТ</small></div>
+ <div id="filmControls">
+  <span id="filmLine" aria-live="off"></span>
+  <div id="filmBar"><button id="playFilm" type="button">СМОТРЕТЬ</button><label for="timeline" class="sr">Временная шкала записи</label><input id="timeline" type="range" min="0" max="270" step="1" value="0" aria-valuetext="03:16:52"><button id="archiveFilm" type="button" disabled>СОХРАНИТЬ УЛИКУ</button></div>
+  <div class="quick"><button id="filmBefore" type="button">ДО 03:17</button><button id="filmAfter" type="button">ПОСЛЕ 03:17</button><span id="compare">Просмотри кадры до и после разрыва.</span></div>
+ </div>
+</section>
+<section id="resonance" aria-label="Стенд анализа С-01" hidden>
+ <div id="resTitle"><span>АРХИВ ЭДЕМА / ХИМИЧЕСКАЯ ЛАБОРАТОРИЯ</span><strong>С-01 «РЕЗОНАНС»</strong><small>Безопасная виртуальная симуляция · свойства С-01 вымышлены</small></div>
+ <div id="resWindow"><button id="closeResonance" type="button">ЗАКРЫТЬ СТЕНД</button><div id="resBody"></div></div>
+</section>
+<script src="vendor/three.min.js"></script><script src="player-motion.js?v=197"></script><script src="voice.js?v=153"></script>
+<script src="engineering-deck.js?v=151"></script><script src="engineering-encounter.js?v=151"></script><script src="atlas-09.js"></script>
+<script src="habitation-deck.js?v=153"></script><script src="habitation-art.js?v=153"></script><script src="habitation-film.js?v=151"></script><script src="resonance-lab.js?v=152"></script><script src="resonance-crystal.js?v=152"></script><script src="resonance-panel.js?v=152"></script><script src="habitation.js?v=197"></script>
+</body></html>

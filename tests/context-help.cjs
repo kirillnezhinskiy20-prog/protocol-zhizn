@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict');
+const {create,clue,towardsGate}=require('../dist/context-help.js');
+const run=(h,n,key,opt={})=>{let out;for(let i=0;i<n;i++)out=h.tick({key,dt:.25,distance:4,...opt});return out;};
+let h=create({delay:4,cooldown:10});
+assert(!run(h,25,'journal',{quiet:false}),'no automatic help over dialogue');
+assert(!run(h,16,'journal',{eligible:false}),'simulation time does not accumulate during pause');
+assert(!run(h,12,'journal'));
+assert(!run(h,1,'journal',{distance:2}),'progress resets the timer');
+assert(!run(h,15,'journal',{distance:2}));
+assert.deepEqual(run(h,1,'journal',{distance:2}).reason,'stalled');
+assert.equal(run(h,1,'journal',{distance:2}).level,1,'automatic suggestion is brief');
+h.request('journal',true);assert.equal(run(h,1,'journal',{distance:2}).level,2);
+assert.match(clue('journal')[1],/Включить питание медотсека/);
+h.dismiss();assert(!run(h,120,'journal'),'same goal cannot auto-nag again');
+h.request('journal');assert.equal(run(h,1,'journal',{auto:false}).level,1,'manual works even with auto disabled');
+h.request('journal');assert(!run(h,5,'journal',{quiet:false,auto:false}));
+assert.equal(run(h,1,'journal',{auto:false}).level,2,'requested detail waits until dialogue ends');
+h=create({delay:100,cooldown:0,cap:1});
+assert(!run(h,20,'power',{pushing:true}),'holding movement against one gate counts once');
+for(let i=0;i<2;i++){run(h,3,'power',{pushing:false});run(h,1,'power',{pushing:true});}
+assert.equal(run(h,1,'power',{pushing:true}).reason,'locked');
+h.dismiss();for(let i=0;i<3;i++){run(h,3,'scan');h.tryLocked('scan');}assert(!run(h,2,'scan'),'automatic cap applies to other goals');
+assert(!towardsGate({x:0,z:0,w:4},4,1,0,-1));
+assert(!towardsGate({x:0,z:0,w:4},0,1,1,0));
+assert(!towardsGate({x:0,z:0,w:4},0,1,0,1));
+assert(towardsGate({x:0,z:0,w:4},0,1,0,-1));
+console.log('PASS stalled/progress detection, quiet windows, discrete blocked attempts, caps, opt-out and requested detail');

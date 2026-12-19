@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Виртуальные опыты · ЭДЕМ</title>
+<style>
+:root{color-scheme:dark;--teal:#81edcf;--gold:#ffbf7e;--ink:#07131c;--panel:#102432;--line:#315465;--muted:#a9c5ce}
+*{box-sizing:border-box}body{margin:0;background:#091622;color:#e3f3f5;font:16px/1.5 system-ui,sans-serif}
+main{max-width:925px;margin:auto;padding:21px 16px 40px}a{color:var(--teal);text-underline-offset:3px}
+h1{font-size:clamp(34px,7vw,65px);letter-spacing:-.05em;line-height:1;margin:18px 0 12px}.lead{color:var(--muted);max-width:720px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}button,select{font:inherit;border:1px solid #47717e;border-radius:8px;padding:10px 12px;background:#102e39;color:#edfaff}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--teal);color:#082129;font-weight:700}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ffbf7e;outline-offset:3px}
+section>div.controls{display:flex;flex-wrap:wrap;gap:11px;align-items:end}label{display:block;color:#a8c6ce}label>select,label>input{display:block;width:100%;margin-top:5px}
+section{padding:18px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}section h2{margin:0 0 5px}
+#result{margin:14px 0 0}svg{display:block;width:100%;height:auto;max-height:320px;background:var(--ink);border:1px solid #244553;border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:460px;margin:10px 0}.grid div{background:#0b1c28;text-align:center;padding:11px;border-radius:5px;border:1px solid #284956}
+.output{padding:8px 11px;background:#1a3540;border-left:3px solid var(--teal)}small{color:var(--muted)}.numbers{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.numbers span{padding:5px 8px;background:#0b1d28;border-radius:4px}</style>
+</head><body><main>
+<a href="program.html">Учебные темы</a> · <a href="./">К игре</a>
+<h1>Стенды «Эдема»</h1><p class="lead">Меняй условия, собирай наблюдения и сравнивай их с контролем. Все значения здесь модельные, не инструкция для реального лабораторного опыта.</p>
+<nav aria-label="Стенды"><button data-lab="light" aria-pressed="true">Свет и кислород</button><button data-lab="filter" aria-pressed="false">Разделение смеси</button><button data-lab="gene" aria-pressed="false">Наследование</button><button data-lab="rate" aria-pressed="false">Катализ и равновесие</button></nav>
+<section id="labBox"></section></main><script src="labs.js"></script></body></html>

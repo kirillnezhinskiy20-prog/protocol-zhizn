@@ -1,0 +1,9 @@
+#visualCue{position:absolute;z-index:5;pointer-events:none;left:50%;transform:translateX(-50%);top:calc(max(7px,env(safe-area-inset-top)) + 91px);width:min(310px,55vw);box-sizing:border-box;padding:6px 9px;border:1px solid #6f9ca5;border-left:3px solid #9deee2;border-radius:4px;background:#0a1e2af3;color:#f0fbfc;font:500 clamp(11px,2.4vmin,14px)/1.32 system-ui}
+#visualCue[hidden]{display:none}
+#visualCue strong{color:#9deee2;display:block;font:800 .86em/1.26 system-ui;letter-spacing:.065em;margin-bottom:2px}
+#visualCue[data-alert=warning]{border-color:#e4aa64}
+#visualCue[data-alert=warning] strong{color:#ffdc9b}
+#hud.waking #visualCue{z-index:8;top:max(13px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));transform:none}
+body:has(#lab.lab-workbench) #visualCue{visibility:hidden}
+@media (orientation:portrait){#visualCue{top:calc(max(8px,env(safe-area-inset-top)) + 148px);left:max(12px,env(safe-area-inset-left));transform:none}}
+@media (orientation:landscape) and (max-height:430px){#visualCue{top:calc(max(7px,env(safe-area-inset-top)) + 65px)}}

@@ -1,0 +1,11 @@
+#evaHelpAsk,#evaHelpPanel{position:absolute;z-index:5}
+#evaHelpAsk{top:calc(max(8px,env(safe-area-inset-top)) + 257px);right:max(14px,env(safe-area-inset-right));padding:5px 10px;min-height:44px;margin:0;font:700 11px/1.1 system-ui;pointer-events:auto;touch-action:manipulation;color:#e3fcfb;background:#10252de8;border:1px solid #6db6ba;border-radius:6px}
+html[data-controls=touch] #evaHelpAsk{top:calc(max(8px,env(safe-area-inset-top)) + 190px)}
+html[data-scheme] #evaHelpAsk{top:calc(max(8px,env(safe-area-inset-top)) + 146px)}
+#evaHelpPanel{left:50%;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 120px);transform:translateX(-50%);width:min(380px,61vw);padding:8px 11px;color:#e9fffb;background:#071b25ef;border:1px solid #7bb9c2;border-left:3px solid #83e3d8;border-radius:5px;pointer-events:none;font:500 clamp(12px,2.4vmin,14px)/1.3 system-ui}
+#evaHelpPanel b{color:#8fe5da;font:700 11px/1.2 system-ui;letter-spacing:.07em;margin-right:5px}
+#evaHelpPanel button{pointer-events:auto;margin:4px 5px 0 0;padding:4px 8px;min-height:44px;font:600 11px system-ui;color:#e9fffb;background:#15303a;border:1px solid #76afba;border-radius:4px}
+#evaHelpPanel[hidden],#evaHelpAsk[hidden],#evaHelpMore[hidden]{display:none}
+#evaHelpAsk:focus-visible,#evaHelpPanel button:focus-visible{outline:2px solid #fbd484;outline-offset:2px}
+@media(max-height:500px){#evaHelpPanel{bottom:calc(max(7px,env(safe-area-inset-bottom)) + 88px);padding:5px 8px}}
+@media(max-height:320px){html[data-controls=touch] #evaHelpAsk{top:calc(max(6px,env(safe-area-inset-top)) + 160px)}#evaHelpAsk{top:calc(max(6px,env(safe-area-inset-top)) + 217px)}}

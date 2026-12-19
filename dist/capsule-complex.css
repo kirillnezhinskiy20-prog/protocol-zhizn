@@ -1,0 +1,11 @@
+#room,#cityLog header span{color:#c1ded8}
+#status,#compass{border-color:#91a5a9;background:#152039e8}
+#lockdown{position:absolute;left:var(--safe-x);top:calc(var(--safe-y) + 99px);color:#ffc6c2;font-size:.73rem;letter-spacing:.085em;padding:.35rem .59rem;background:#3d2338;border:1px solid #ba8a98}
+#cityLog #logBody{max-height:min(65vh,620px)}
+#cityLog .pair{display:flex;flex-wrap:wrap;gap:.45rem}
+.capsule-wave{display:block;width:100%;height:auto;border:1px solid #73979f;background:#14303a}
+.capsule-flat{font-size:.85rem;color:#c5dbe0}
+.capsule-item{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:.47rem .6rem;border-left:2px solid #87bfae;background:#24364b;font-size:.88rem}
+.capsule-power{width:100%;display:block;touch-action:pan-y;accent-color:#b8d7e8}
+.capsule-field{width:min(360px,100%);height:auto;padding:.39rem;box-sizing:border-box}
+@media (pointer:coarse){#lockdown{top:calc(var(--safe-y) + 94px);font-size:.62rem}.capsule-wave{max-height:34vh}}

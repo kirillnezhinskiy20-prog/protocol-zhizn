@@ -1,0 +1,29 @@
+#scanner{position:absolute;right:var(--safe-r);bottom:calc(var(--safe-b) + 52px)}
+#heads.scan #cross{color:#e8c1f2;text-shadow:0 0 9px #bd64e2}
+#heads.scan #status{border-color:#d6a5ea}
+#messages{pointer-events:none}
+#veil{position:fixed;inset:0;background:#101624;pointer-events:none;opacity:0}
+#ride{position:fixed;inset:0;pointer-events:none}
+#rideHud{position:absolute;left:var(--safe-x);top:var(--safe-y);padding:11px 15px;background:#102337ed;border:1px solid #6b9eb1;min-width:min(310px,68vw)}
+#rideHud small,#rideHud b{display:block;color:#ceeffe}
+#rideHud small{letter-spacing:.13em;font-size:.69rem;color:#9ac8de}
+#rideHud b{margin:.46em 0;letter-spacing:.10em;font-size:.83rem}
+#rideTrack{height:6px;border:1px solid #426979;background:#142b36}
+#rideBar{display:block;width:0;height:100%;background:#a2e8e4}
+#rideActions{position:absolute;right:var(--safe-r);bottom:var(--safe-b);padding:2px;display:flex;gap:7px;pointer-events:auto}
+@media (pointer:coarse){#scanner{bottom:calc(var(--safe-b) + 103px)}#rideActions button{font-size:.64rem}}
+
+#heads.researchFight #scanner{display:none}
+#heads.researchFight #cross{color:#e5c4ff}
+#danger{top:calc(var(--safe-y) + 123px);max-width:45vw;font-size:.73rem}
+#cityLog{width:min(688px,94vw);max-height:91dvh}
+.gen-research{display:grid;gap:8px;margin:.67em 0}
+.gen-research p{margin:0}
+.gen-stage{display:grid;position:relative;place-items:center;min-height:145px;border:1px solid #53697f;background:#102032;overflow:hidden}
+.gen-stage canvas{max-width:100%;height:auto;touch-action:none}
+.gen-indicator{position:absolute;top:7px;left:8px;font-size:.61rem;font-weight:650;letter-spacing:.11em;padding:3px 6px;border:1px solid #628fa1;color:#c6e7ed;background:#162a40bc}
+.gen-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gen-tools button{letter-spacing:0;font-size:.70rem;min-height:34px;padding:7px 10px}
+.gen-readout,.gen-log,.gen-status{font-size:.77rem;line-height:1.42;color:#b9dbe5}
+.gen-fallback{padding:17px}
+@media (pointer:coarse){.gen-tools button{min-height:37px}}

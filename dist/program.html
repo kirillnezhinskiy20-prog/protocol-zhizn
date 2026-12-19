@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Учебная программа · ЭДЕМ</title>
+<style>
+:root{color-scheme:dark;--bg:#09131b;--panel:#11212b;--line:#294955;--text:#eaf7f9;--muted:#adbec6;--teal:#7ce6d0;--gold:#ffda90}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+header{background:linear-gradient(90deg,#07141aec,#07141aab),url(art/eden-keyart.webp) center 48%/cover;border-bottom:1px solid var(--line);padding:24px max(16px,calc((100vw - 1060px)/2)) 33px}
+main{max-width:1092px;margin:auto;padding:20px 16px 48px}.tag{color:var(--teal);font:700 13px ui-monospace,monospace;letter-spacing:.13em}h1{font-size:clamp(34px,7vw,66px);margin:18px 0 3px;line-height:1;letter-spacing:-.05em}
+h2,h3{line-height:1.13}h2{font-size:23px;margin:12px 0}h3{font-size:21px;margin:8px 0}
+a{color:var(--teal);text-underline-offset:3px}button{color:var(--text);background:#152e38;border:1px solid #3c6670;border-radius:8px;padding:10px 13px;font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button[aria-pressed=true]{background:var(--teal);color:#082129;font-weight:700}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:15px}.toolbar p{margin:0 0 0 auto;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:13px}article{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:12px}
+article small{color:var(--teal);font:700 12px monospace}article p{margin:5px 0 12px}article .lesson{color:var(--muted)}article button.answer{display:block;width:100%;margin:7px 0;text-align:left;background:#142833}article button[aria-pressed=true]{box-shadow:inset 4px 0 #72cfba;background:#21343f;color:white;font-weight:600}
+.feedback{color:#e8c98d;margin:9px 0 2px;min-height:1.6em}.feedback.ok{color:#abf4dc}.done{float:right;color:var(--teal)}
+details{margin-top:19px;border:1px solid var(--line);border-radius:11px;padding:14px 16px;background:#10202a}summary{cursor:pointer;font-weight:700}li{margin:7px 0}.meta{color:var(--muted);max-width:760px}
+@media(max-width:600px){.toolbar p{width:100%;margin:0}}
+</style></head>
+<body><header><a href="./">К главному меню игры</a><p class="tag">ЭДЕМ / УЧЕБНЫЙ АРХИВ</p><h1>Химия и биология</h1><p class="meta">Базовый путь, переход в 9 классе и профиль 10–11 классов. Ниже есть короткие задачи для тренировки, отдельно от сюжетных миссий. <a href="labs.html">Открыть четыре виртуальных стенда</a>.</p></header>
+<main><div class="toolbar" aria-label="Уровень"><button data-filter="base" aria-pressed="true">Базовый · 5–9</button><button data-filter="bridge" aria-pressed="false">Переход · 9</button><button data-filter="profile" aria-pressed="false">Профиль · 10–11</button><p id="count" aria-live="polite"></p></div>
+<div class="grid" id="modules"></div>
+<details open><summary>По каким источникам сверена программа</summary>
+<p>Темы сверены с <a href="https://edsoo.ru/rabochie-programmy/">федеральными рабочими программами</a>. Учебники сверены по <a href="https://edu.gov.ru/about/apparatus/uchebniki/">Федеральному перечню Минпросвещения</a>: <a href="https://publication.pravo.gov.ru/document/0001202607230005">приказ № 436 от 22.06.2026</a> и <a href="https://edu.gov.ru/press/12244/edinye-gosudarstvennye-uchebniki-po-predmetu-duhovno-nravstvennaya-kultura-rossii-vklyucheny-v-federalnyy-perechen">изменения № 649</a>.</p>
+<ul>
+<li>Биология, 5–9 классы, базовый уровень — линия под редакцией В. В. Пасечника, «Просвещение».</li>
+<li>Химия, 8–9 классы, базовый уровень — О. С. Габриелян, И. Г. Остроумов, С. А. Сладков, «Просвещение».</li>
+<li>Биология, 10–11 классы, углублённый уровень — А. В. Теремов, Р. А. Петрова, «Биологические системы и процессы», «ИОЦ Мнемозина».</li>
+<li>Химия, 10–11 классы, углублённый уровень — В. В. Ерёмин и соавторы, под редакцией В. В. Лунина.</li>
+</ul>
+<p>Биология начинается в 5-м классе, химия как отдельный предмет — в 8-м. Числовой pH в базовой миссии дан для знакомства; его более подробно можно изучать на углублённом уровне. Это оригинальные задачи по отдельным темам, не пересказ учебников, не полный курс и не утверждение, что игра официально одобрена.</p>
+</details></main><script src="program.js"></script></body></html>

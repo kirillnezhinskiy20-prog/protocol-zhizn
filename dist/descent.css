@@ -1,0 +1,15 @@
+#cockpitHud{position:fixed;inset:0;pointer-events:none}
+#seatActions,#flightActions{position:absolute;display:flex;gap:7px;right:var(--safe-r);bottom:var(--safe-b)}
+#cockpitHud button{pointer-events:auto}
+#flightStatus{position:absolute;left:var(--safe-x);top:var(--safe-y);width:min(310px,55vw);padding:11px 14px;border:1px solid #78b9cd;background:#122639de}
+#flightStatus small{font-size:.67rem;letter-spacing:.11em;color:#a6c4d2}#flightStatus b{display:block;color:#daf4ff;font-size:.94rem;margin-top:3px}
+#flightBar{height:5px;margin-top:8px;background:#1f485b;overflow:hidden}#progressBar{display:block;height:100%;width:0;background:#94dcea}
+#veil{position:fixed;inset:0;pointer-events:none;background:#050914;opacity:0}
+#messages{bottom:calc(var(--safe-b) + 52px)}
+#log{position:absolute;bottom:var(--safe-b);right:var(--safe-r)}
+#descentLog{position:fixed;top:50%;left:50%;translate:-50% -50%;margin:0;width:min(620px,89vw);max-height:87dvh;overflow:auto;background:var(--bg);color:#e2f5fc;border:1px solid #7bb4cc;border-top:3px solid #8ad2ee;box-shadow:0 12px 70px #000b;padding:clamp(15px,4vw,27px);touch-action:pan-y}
+#descentLog p{color:#c3d6e0;line-height:1.45}#descentLog h2{margin:.35em 0}#descentLog b{color:#b4e6f4}
+@media (pointer:coarse){#flightStatus{padding:7px 9px}#flightStatus b{font-size:.75rem}#cockpitHud button{min-height:34px;padding:7px;font-size:.66rem}#log{bottom:calc(var(--safe-b) + 45px);font-size:.64rem}}
+
+#landingRecovery:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#landingRecovery .button,#landingRecovery button{min-height:44px}

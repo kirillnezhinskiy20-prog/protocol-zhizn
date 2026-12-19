@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru" data-deck="evacuation">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#172031">
+<title>Последняя эвакуация · ПРОТОКОЛ: ЖИЗНЬ</title>
+<link rel="stylesheet" href="engineering.css?v=150"><link rel="stylesheet" href="night-city.css?v=156"><link rel="stylesheet" href="genesis-archive.css?v=164"><link rel="stylesheet" href="echo-arenas.css?v=167"><link rel="stylesheet" href="evacuation-finale.css?v=169"></head>
+<body>
+<canvas id="view" aria-label="Шахта Хранителя и эвакуационный док"></canvas>
+<main id="heads" hidden>
+ <div id="status"><small id="room">АВАРИЙНЫЙ КОРИДОР</small><div id="objective"></div><small id="progress"></small><div class="meters" id="combatMeters" hidden>ЗДОРОВЬЕ <b id="hp"></b> ЭНЕРГИЯ <b id="battery"></b></div></div>
+ <div id="compass"><canvas id="map" width="228" height="228" aria-label="Карта шахты"></canvas><button type="button" id="pause" aria-label="Пауза">Ⅱ</button></div>
+ <div id="guardianMeter" hidden></div><div id="cross" aria-hidden="true">+</div><div id="danger" hidden></div><button type="button" id="use" hidden></button>
+ <div id="touch"><div id="stick" aria-label="Джойстик перемещения"><div id="nub"></div></div><div id="toolset"><button id="sprint">БЕГ</button><button id="jump">ПРЫЖОК</button><button id="focus" hidden>ПРИЦЕЛ</button><button id="fire" hidden>ИМПУЛЬС</button></div></div>
+ <button type="button" id="weapon" hidden>РЕЗОНАТОР</button><button type="button" id="log">ЖУРНАЛ</button>
+</main>
+<dialog id="menu" open><header><span>ПРОТОКОЛ: ЖИЗНЬ / ГЛАВА 8</span><h1 id="pageTitle">Последняя эвакуация</h1></header>
+<p id="menuText">АТЛАС нашёл аварийный коридор. Тридцать капсул ждут эвакуации.</p>
+<div id="menuButtons"><button id="start" type="button">ВОЙТИ В ШАХТУ</button><a class="button" href="capsule-complex.html">В КОМПЛЕКС</a></div>
+<p class="controls">WASD · мышь · E действие · Q сменить · Enter импульс</p></dialog>
+<dialog id="cityLog" aria-labelledby="logTitle"><header><span>ЭВА / ЭВАКУАЦИЯ</span><h2 id="logTitle"></h2></header><section id="logBody"></section><button id="closeLog" type="button">ЗАКРЫТЬ</button></dialog>
+<div id="damage" aria-hidden="true"></div><div id="messages"><div id="subtitle" role="status" hidden></div></div><div id="veil"></div>
+<script src="story-mode.js?v=182"></script><script src="vendor/three.min.js"></script><script src="player-motion.js?v=223"></script><script src="deck-controls.js?v=223"></script><script src="breach-cue.js"></script><script src="voice.js?v=169"></script>
+<script src="atlas-09.js"></script><script src="night-city-fauna.js?v=156"></script>
+<script src="echo-arenas-art.js?v=169"></script><script src="evacuation-finale-route.js?v=169"></script><script src="evacuation-finale-state.js?v=182"></script>
+<script src="evacuation-guardian.js?v=169"></script><script src="evacuation-finale-art.js?v=169"></script><script src="evacuation-finale.js?v=183"></script></body></html>

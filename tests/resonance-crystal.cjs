@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const T=require('../dist/vendor/three.min.js'),A=require('../dist/resonance-crystal.js'),R=require('../dist/resonance-lab.js');
+const c=A.crystal(T),l=A.lattice(T);
+const b=new T.Box3().setFromObject(c.root);assert(b.min.y>=-.008&&b.max.y>.72&&b.max.y<.85,b.max.y);
+for(let f=0;f<120;f++)c.sync(1/60,R.optics(.95),f/60,{spin:true});
+assert(c.glow>.97);
+for(let f=0;f<120;f++)c.sync(1/60,R.optics(3.2),f/60);
+assert(c.glow<.025);
+assert.equal(l.knots.length,64);assert.equal(l.links.children.length,144);
+assert.notEqual(l.knots[0].material,l.knots[1].material);
+c.dispose();l.dispose();
+console.log('PASS resonance art: cased faceted model, smooth fictional glow and alternating reference lattice.');

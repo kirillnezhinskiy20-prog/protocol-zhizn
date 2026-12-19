@@ -1,0 +1,11 @@
+#room,#cityLog header span{color:#f4cba3}
+#status,#compass{border-color:#8d949b;background:#141e2bea}
+#testMode{position:absolute;left:var(--safe-x);top:calc(var(--safe-y) + 99px);color:#e6c6a9;font-size:.73rem;letter-spacing:.105em;padding:.35rem .59rem;background:#212236;border:1px solid #797283}
+#cityLog #logBody{max-height:min(65vh,620px)}
+#cityLog .pair{display:flex;flex-wrap:wrap;gap:.45rem}
+#waves{display:block;width:100%;height:auto;border:1px solid #718a97;background:#142534}
+.orion-dialog{padding:.71rem .82rem;border-left:2px solid #e6baa2;background:#203044}
+.orion-dialog b{display:block;margin-bottom:.37rem;color:#eed0b4}
+.orion-dialog p{min-height:2.55em;margin:0}
+.device-copy{font-size:.81rem;color:#c4daea;align-self:start}
+@media (pointer:coarse){#testMode{top:calc(var(--safe-y) + 94px);font-size:.62rem}}

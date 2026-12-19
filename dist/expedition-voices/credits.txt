@@ -1,0 +1,13 @@
+ПРОТОКОЛ: ЖИЗНЬ / 2089
+
+Диалоги в вылазках синтезированы. Это не запись актёров и не имитация знаменитостей.
+Герой: Piper Denis. Карточка модели указывает лицензию CC0 для датасета и базовой модели:
+https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/denis/medium/MODEL_CARD
+ЭВА: Piper Luka (superkeka), Apache 2.0. Для Леры использован тот же синтез с отдельной радиоподачей:
+https://huggingface.co/superkeka/piper-tts-luka
+https://huggingface.co/datasets/superkeka/open-luka-ru
+https://www.apache.org/licenses/LICENSE-2.0.txt
+Реплики оригинальные. Синтез и лёгкая обработка выполнены заранее; игра воспроизводит только готовые файлы.
+Звуки существ рассчитаны процедурно для игры, посторонние записи не использованы.
+
+Дополнительные реплики ЭВА при пробуждении (voices/medical*.mp3) синтезированы той же моделью Piper Luka, с умеренной обработкой.

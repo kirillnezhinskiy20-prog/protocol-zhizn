@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru" data-deck="descent">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#111f29">
+<title>Спуск на Землю · ПРОТОКОЛ: ЖИЗНЬ</title>
+<link rel="stylesheet" href="engineering.css?v=150"><link rel="stylesheet" href="descent.css?v=171">
+</head>
+<body>
+<canvas id="view" aria-label="Ангар, спускаемая капсула и посадочная станция 07"></canvas>
+<main id="heads" hidden>
+ <div id="status"><small id="room">ЭДЕМ / ТРАНСПОРТНЫЙ АНГАР</small><div id="objective"></div></div>
+ <div id="compass"><canvas id="map" width="230" height="270" aria-label="Карта текущего отсека"></canvas><button type="button" id="pause" aria-label="Пауза">Ⅱ</button></div>
+ <div id="cross" aria-hidden="true">+</div>
+ <button type="button" id="use" hidden></button>
+ <div id="touch"><div id="stick" aria-label="Джойстик перемещения"><div id="nub"></div></div><div id="toolset"><button id="sprint" aria-pressed="false">БЕГ</button><button id="jump">ПРЫЖОК</button></div></div>
+ <button type="button" id="log" hidden>ЖУРНАЛ СПУСКА</button>
+</main>
+<section id="cockpitHud" hidden aria-label="Панель спуска">
+ <div id="flightStatus"><small>КАПСУЛА 07 / ОРБИТАЛЬНЫЙ МАРШРУТ</small><b id="flightPhase">ПОДГОТОВКА К СПУСКУ</b><div id="flightBar" role="progressbar" aria-label="Спуск" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progressBar"></i></div></div>
+ <div id="seatActions"><button id="launch" type="button" disabled>НАЧАТЬ СПУСК</button><button id="leave" type="button">ВЫЙТИ В АНГАР</button></div>
+ <div id="flightActions" hidden><button id="pauseFlight" type="button">ПАУЗА</button><button id="skipFlight" type="button">ПРОПУСТИТЬ СЦЕНУ</button></div>
+</section>
+<div id="messages"><div id="subtitle" role="status" hidden></div></div>
+<div id="veil" aria-hidden="true"></div>
+<dialog id="menu" open>
+ <header><span>ПРОТОКОЛ: ЖИЗНЬ / ПЕРЕХОД НА ЗЕМЛЮ</span><h1 id="pageTitle">Транспортный ангар</h1></header>
+ <p id="menuText">Координаты «Маяка» есть. Найди спускаемую капсулу 07. АТЛАС отправится отдельно на тяжёлом модуле.</p>
+ <div id="menuButtons"><button id="start" type="button">ВОЙТИ В АНГАР</button><button id="restorePause" type="button" hidden>НА БЕЗОПАСНУЮ ТОЧКУ</button><a id="back" class="button" href="command.html">НА ЦЕНТРАЛЬНЫЙ МОСТИК</a></div>
+ <p class="controls">WASD · мышь · E действие · пробел прыжок</p>
+</dialog>
+<dialog id="descentLog" aria-labelledby="logTitle"><header><span>ЭДЕМ / РАСШИФРОВКА ПОЛЁТА</span><h2 id="logTitle">Журнал спуска</h2></header><section id="logBody"></section><div id="landingRecovery" hidden><button id="retryLanding" type="button">ПОВТОРИТЬ СОХРАНЕНИЕ</button><button id="restoreLanding" type="button">НА БЕЗОПАСНУЮ ТОЧКУ</button><a class="button" href="expedition.html">НА «МАЯК» · АРХИВНЫЙ ВХОД</a></div><button id="closeLog" type="button">ЗАКРЫТЬ</button></dialog>
+<script src="vendor/three.min.js"></script><script src="player-motion.js?v=223"></script><script src="deck-controls.js?v=223"></script><script src="voice.js?v=154"></script>
+<script src="engineering-deck.js?v=151"></script><script src="atlas-09.js"></script><script src="command-deck.js?v=153"></script><script src="command-orbit.js?v=153"></script>
+<script src="descent-route.js?v=154"></script><script src="descent-capsule.js?v=154"></script><script src="descent-art.js?v=154"></script><script src="descent.js?v=197"></script>
+</body></html>

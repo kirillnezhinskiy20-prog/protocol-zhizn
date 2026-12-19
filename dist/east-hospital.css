@@ -1,0 +1,23 @@
+#scanner{position:absolute;right:var(--safe-r);bottom:calc(var(--safe-b) + 52px)}
+#heads.scan #cross{color:#bdffd0;text-shadow:0 0 9px #35d488}
+#heads.scan #status{border-color:#95e8bd}
+#messages{pointer-events:none}
+#cityLog{width:min(690px,94vw);max-height:91dvh;background:#10293af3}
+#cityLog header span{font-size:.77rem}
+#logBody{margin-bottom:13px}
+.study-root{display:grid;gap:8px}
+.study-select,.study-tools{display:flex;flex-wrap:wrap;gap:5px}
+.study-tools button,.study-select button{font-size:.69rem;line-height:1.28;padding:7px 10px;min-height:33px;letter-spacing:0}
+.study-tools button[data-seen="1"]{border-color:#93e5c4;color:#c2f2d9}
+.study-world{position:relative;background:#0b2433;overflow:hidden;border:1px solid #477789;min-height:148px;display:grid;place-items:center}
+.study-world canvas{display:block;max-width:100%;height:auto;touch-action:none}
+.study-mark{position:absolute;left:8px;top:7px;background:#102b3dd9;border:1px solid #5b97af;color:#c5f0ff;pointer-events:none;padding:4px 7px;font:700 .61rem system-ui;letter-spacing:.15em}
+.study-focus{display:flex;flex:1;align-items:center;gap:8px;min-width:215px;color:#cde7ef;font-size:.81rem}
+.study-focus input{flex:1}
+.study-focus output{min-width:26px}
+.study-readout{font-size:.79rem;line-height:1.48;color:#c2e1e9}
+.study-report h3{margin:.28em 0;font-size:.86rem}
+.study-report{border-top:1px solid #38657a;padding-top:5px}
+#closeLog{width:auto}
+@media (pointer:coarse){#scanner{bottom:calc(var(--safe-b) + 105px)}}
+@media (max-width:560px){.study-select button,.study-tools button{min-height:37px}.study-world{min-height:147px}}

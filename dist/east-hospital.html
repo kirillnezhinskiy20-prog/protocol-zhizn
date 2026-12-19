@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru" data-deck="east-hospital">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#172c3a">
+<title>Восточная больница · ПРОТОКОЛ: ЖИЗНЬ</title>
+<link rel="stylesheet" href="engineering.css?v=150"><link rel="stylesheet" href="night-city.css?v=156"><link rel="stylesheet" href="east-hospital.css?v=158"></head>
+<body>
+<canvas id="view" aria-label="Восточная больница, ИРИС-04 и биолаборатория"></canvas>
+<main id="heads" hidden>
+ <div id="status"><small id="room">ЗЕМЛЯ / ВОСТОЧНАЯ БОЛЬНИЦА</small><div id="objective"></div><small id="progress"></small></div>
+ <div id="compass"><canvas id="map" width="228" height="228" aria-label="Карта восточной больницы"></canvas><button type="button" id="pause" aria-label="Пауза">Ⅱ</button></div>
+ <div id="cross" aria-hidden="true">+</div><button type="button" id="use" hidden></button>
+ <div id="touch"><div id="stick" aria-label="Джойстик перемещения"><div id="nub"></div></div><div id="toolset"><button id="sprint">БЕГ</button><button id="jump">ПРЫЖОК</button></div></div>
+ <button type="button" id="scanner" aria-pressed="false" hidden>СКАНЕР</button><button type="button" id="log">ЖУРНАЛ</button>
+</main>
+<div id="messages"><div id="subtitle" role="status" hidden></div></div>
+<dialog id="menu" open><header><span>ПРОТОКОЛ: ЖИЗНЬ / ГЛАВА 4</span><h1 id="pageTitle">Восточная больница</h1></header>
+<p id="menuText">Электропитание есть, но у стойки регистрации никого, кроме медицинского робота. Модуль ИРИС-04 всё ещё принимает пациентов.</p>
+<div id="menuButtons"><button id="start" type="button">ВОЙТИ В БОЛЬНИЦУ</button><a class="button" href="night-square.html">НА ПЛОЩАДЬ</a></div>
+<p class="controls">WASD · мышь · E действие · Q сканер</p></dialog>
+<dialog id="cityLog" aria-labelledby="logTitle"><header><span>ИРИС-04 / ВОСТОЧНАЯ БОЛЬНИЦА</span><h2 id="logTitle">Медицинский журнал</h2></header><section id="logBody"></section><button id="closeLog" type="button">ЗАКРЫТЬ</button></dialog>
+<script src="vendor/three.min.js"></script><script src="player-motion.js?v=223"></script><script src="deck-controls.js?v=223"></script><script src="voice.js?v=158"></script><script src="cell-lab.js"></script>
+<script src="east-hospital-route.js?v=158"></script><script src="east-hospital-study.js?v=158"></script><script src="east-hospital-panel.js?v=158"></script>
+<script src="east-hospital-art.js?v=158"></script><script src="iris-04.js?v=158"></script><script src="east-hospital.js?v=183"></script>
+</body></html>

@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {label}=require('../dist/context-actions.js');
+assert.equal(label('СТОЙКА С КОСТЮМОМ',{chapter:true}),'Проверить допуск к костюму');
+assert.equal(label('СТОЙКА С КОСТЮМОМ',{chapter:true,diagnosed:true}),'Подготовить костюм');
+assert.equal(label('ШКАФ ДЕЖУРНОЙ СМЕНЫ'),'Открыть шкаф смены');
+assert.equal(label('ШКАФ ДЕЖУРНОЙ СМЕНЫ',{kitOpen:true}),'Закрыть шкаф смены');
+assert.equal(label('СТОЛ СМЕСЕЙ',{wake:1}),'Проверить допуск к опыту');
+assert.equal(label('СТОЛ СМЕСЕЙ',{wake:2,blocked:true}),'Проверить допуск к опыту');
+assert.equal(label('СТОЛ СМЕСЕЙ',{wake:2,flask:true}),'Взять колбу с водой');
+assert.equal(label('СТОЛ СМЕСЕЙ',{wake:3}),'Посмотреть вывод о смеси');
+assert.equal(label('АВАРИЙНЫЙ НОЖ'),'Подобрать нож');
+console.log('PASS contextual verbs and honest locked, held, completed, and toggle states');

@@ -1,0 +1,51 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const T=require('../dist/vendor/three.min.js');const reads=n=>fs.readFileSync(require('node:path').join(__dirname,'../dist',n),'utf8');
+class Renderer{setSize(){}setPixelRatio(){}render(){}}
+const el=()=>({style:{},hidden:false,attrs:{},setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]},handlers:{},addEventListener(k,v){this.handlers[k]=v},getBoundingClientRect:()=>({left:0,top:0,width:116,height:116}),requestPointerLock(){},getContext(){return new Proxy({},{get:(a,k)=>a[k]??(()=>{})})},replaceChildren(){}});
+const prologue={wake:4,edenRoute:'orbital',chapterProtocol:true,suitWorn:true,knifeFound:true,tissueComplete:true,breachState:2,ammo:24,credits:12};
+const make=(initial={},pro=prologue)=>{
+ const ids={},events={},doc={getElementById(id){return ids[id]??=el()},createElement:el,createTextNode:el,addEventListener(k,v){events[k]=v},exitPointerLock(){}};
+ const store=new Map([['eden-checkpoint-2089',JSON.stringify(pro)],['eden-sound','off'],['eden-engineering-01',JSON.stringify({format:1,data:initial})]]);
+ let frame,stamp=0,timers=[];
+ const ctx={THREE:{...T,WebGLRenderer:Renderer},document:doc,console,matchMedia:q=>({matches:q.includes('coarse')}),innerWidth:844,innerHeight:390,devicePixelRatio:2,navigator:{getGamepads:()=>[]},
+ localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},addEventListener(k,v){events[k]=v},setTimeout(fn){timers.push(fn)},requestAnimationFrame:f=>{frame=f}};
+ ctx.window=ctx;
+ for(const n of ['checkpoints','player-motion','equipment','creatures','engineering-deck','engineering-art','engineering-encounter','atlas-09','player-navigation'])vm.runInNewContext(reads(n+'.js'),ctx);
+ vm.runInNewContext(reads('engineering.js').replace('})(window,document);','host.inspect=()=>({cam,sim,mode,world,flash,slot,frameState,yaw});host.testHead=()=>{yaw=pitch=0;};})(window,document);'),ctx);
+ return {ctx,ids,doc,store,events,advance(n=1){for(let i=0;i<n;i++){frame(stamp+=25);const wait=timers.splice(0);wait.forEach(f=>f());}}};
+};
+const blocked=make({},{});assert(blocked.ids.start.hidden);
+const m=make({phase:'arrival',energy:32,credits:12,kills:['d1','d2']});const {ctx,ids,events,store}=m;
+ids.start.onclick();m.advance(2);
+let s=ctx.inspect();assert.equal(s.mode,'run');assert.equal(ids.objective.textContent,'Восстановить связь в распределительном зале');
+assert(!ids.deckGuide.hidden&&/м по маршруту/.test(ids.deckGuideText.textContent),'technical deck shows a walkable route');
+assert.equal(s.cam.position.z,3.9);assert.equal(ids.credits.textContent,12);
+const pointer=(id,x,y,type='touch')=>({pointerId:id,clientX:x,clientY:y,pointerType:type});
+ids.stick.onpointerdown(pointer(1,58,18));ids.view.onpointerdown(pointer(2,440,92));
+ids.view.onpointermove(pointer(2,447,95));ids.fire.onpointerdown(pointer(3,800,312));
+m.advance(12);s=ctx.inspect();
+assert(s.cam.position.z<3.6,'movement while aiming and firing');
+assert(s.yaw<0);assert(s.frameState.energy<32);
+ids.stick.handlers.lostpointercapture(pointer(1,58,18));events.pointercancel(pointer(2,447,95));ids.fire.handlers.pointerup(pointer(3,800,312));
+const notMoving=s.cam.position.clone();m.advance(5);assert.equal(s.cam.position.z,notMoving.z);
+ids.weapon.onclick();assert.equal(ctx.inspect().slot,'knife');ids.weapon.onclick();
+ids.pause.onclick();assert.equal(ctx.inspect().mode,'paused');ids.start.onclick();assert.equal(ctx.inspect().mode,'run');
+s.cam.position.set(5.1,1.68,-31);m.advance(6);assert.match(ids.use.textContent,/СВЯЗЬ/);ids.use.onclick();
+assert.equal(ctx.inspect().frameState.phase,'relay');
+let resume=make(JSON.parse(store.get('eden-engineering-01')).data);resume.ids.start.onclick();resume.advance(2);
+assert.equal(resume.ctx.inspect().frameState.phase,'relay');
+assert.match(resume.ids.objective.textContent,/машинный зал/);
+const end=make({phase:'cleared',kills:['a1','a2','w1','w2','w3','w4'],battery:true,credits:12});
+end.ids.start.onclick();end.advance(10);let w=end.ctx.inspect();w.cam.position.set(0,1.68,-58);end.advance(8);assert.match(end.ids.use.textContent,/АТЛАСУ/);
+end.ids.use.onclick();assert.equal(end.ctx.inspect().frameState.phase,'repaired');
+w.cam.position.set(-9.83,2.72,-59.6);end.advance(8);
+assert(!end.ids.deckGuide.hidden,'catwalk exit has a usable route');
+assert.match(end.ids.deckGuideText.textContent,/Спуск/);
+assert.equal(end.ids.deckArrow.textContent,'↓');
+
+w.cam.position.set(0,1.68,-68.5);end.advance(8);assert.match(end.ids.use.textContent,/ШЛЮЗ/);end.ids.use.onclick();end.advance(2);
+assert.equal(end.ctx.inspect().mode,'end');
+assert.equal(end.ids.habitationEntry.hidden,false);
+assert.equal(JSON.parse(end.store.get('eden-engineering-01')).data.phase,'departed');
+const drained=make({phase:'arrival',energy:0});drained.ids.start.onclick();drained.advance(4);drained.ids.charge.onclick();drained.advance(120);assert.equal(drained.ctx.inspect().frameState.energy,8);
+console.log('PASS engineering UI: protected entry, independent touch movement/look/fire, pause, weapon swap, resume, relay and Atlas repair to exit through real handlers.');

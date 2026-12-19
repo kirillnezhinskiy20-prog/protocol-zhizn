@@ -1,0 +1,3 @@
+Original procedural non-speech location audio made for «ПРОТОКОЛ: ЖИЗНЬ».
+Generated with scripts/render-ambience.py, using mathematical waveforms and noise.
+No voice, music samples, or external sound recordings are included in these tracks.

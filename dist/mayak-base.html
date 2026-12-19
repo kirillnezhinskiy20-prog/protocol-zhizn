@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru" data-deck="mayak-base">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#172c3a">
+<title>Научная база «Маяк» · ПРОТОКОЛ: ЖИЗНЬ</title>
+<link rel="stylesheet" href="engineering.css?v=150"><link rel="stylesheet" href="night-city.css?v=156"><link rel="stylesheet" href="mayak-base.css?v=161"></head>
+<body>
+<canvas id="view" aria-label="Транспортный зал, лаборатории и жилые блоки научной базы «Маяк»"></canvas>
+<main id="heads" hidden>
+ <div id="status"><small id="room">БАЗА / МАЯК</small><div id="objective"></div><small id="progress"></small><div class="meters" id="defenceMeters" hidden>ЗДОРОВЬЕ <b id="hp"></b> ЭНЕРГИЯ <b id="battery"></b> АРХИВ <b id="integrity"></b></div><div class="meters">ЖЕТОНЫ <b id="credits">0</b> ЁМКОСТЬ <b id="capacity">100</b></div></div>
+ <div id="compass"><canvas id="map" width="228" height="228" aria-label="Карта базы «Маяк»"></canvas><button type="button" id="pause" aria-label="Пауза">Ⅱ</button></div>
+ <div id="cross" aria-hidden="true">+</div><div id="danger" hidden></div><button type="button" id="use" hidden></button>
+ <div id="touch"><div id="stick" aria-label="Джойстик перемещения"><div id="nub"></div></div><div id="toolset"><button id="sprint">БЕГ</button><button id="jump">ПРЫЖОК</button><button id="focus" hidden>ПРИЦЕЛ</button><button id="fire" hidden>ИМПУЛЬС</button></div></div>
+ <button type="button" id="weapon" hidden>ИЗЛУЧАТЕЛЬ</button><button type="button" id="log">БОРТОВОЙ ЖУРНАЛ</button>
+</main>
+<div id="damage" aria-hidden="true"></div><div id="messages"><div id="subtitle" role="status" hidden></div></div>
+<dialog id="menu" open><header><span>ПРОТОКОЛ: ЖИЗНЬ / ГЛАВА 5</span><h1 id="pageTitle">Научная база «Маяк»</h1></header>
+<p id="menuText">Осмотри личную комнату, исследовательские стенды и транспортный зал.</p>
+<div id="menuButtons"><button id="start" type="button">ВОЙТИ НА БАЗУ</button><a class="button" id="baseBack" href="east-hospital.html">В БОЛЬНИЦУ</a></div>
+<p class="controls">WASD · мышь · E действие · пробел прыжок</p></dialog>
+<dialog id="cityLog" aria-labelledby="logTitle"><header><span>«МАЯК» / ТЕРМИНАЛ БАЗЫ</span><h2 id="logTitle">Журнал базы</h2></header><section id="logBody"></section><button id="closeLog" type="button">ЗАКРЫТЬ</button></dialog>
+<script src="story-mode.js?v=182"></script><script src="vendor/three.min.js"></script><script src="player-motion.js?v=224"></script><script src="deck-controls.js?v=223"></script><script src="voice.js?v=161"></script><script src="recovery.js?v=320"></script>
+<script src="iris-04.js?v=158"></script><script src="mayak-base-route.js?v=159"></script><script src="mayak-base-state.js?v=163"></script>
+<script src="mayak-base-dressing.js?v=160"></script><script src="mayak-base-architecture.js?v=159"></script><script src="mayak-base-robots.js?v=161"></script><script src="mayak-vector-story.js?v=160"></script><script src="mayak-vector-art.js?v=161"></script><script src="breach-cue.js"></script><script src="atlas-09.js"></script><script src="creatures.js"></script>
+<script src="night-city-nav.js?v=156"></script><script src="night-city-hostile.js?v=156"></script><script src="night-city-fauna.js?v=156"></script><script src="night-square-arena.js?v=188"></script><script src="night-square-units.js?v=157"></script>
+<script src="mayak-defence-state.js?v=161"></script><script src="mayak-defence-arena.js?v=182"></script><script src="mayak-indicator-panel.js?v=161"></script><script src="mayak-defence-visual.js?v=161"></script>
+<script src="scene-registry.js?v=1"></script><script src="campaign-route.js?v=195"></script><script src="player-navigation.js?v=178"></script><script src="pet-state.js?v=189"></script><script src="pet-choreography.js?v=187"></script><script src="pet-mouth.js?v=187"></script><script src="pet-jordan-motion.js?v=187"></script><script src="pet-gait.js?v=187"></script><script src="pet-pixel.js?v=192"></script><script src="pet-models.js?v=187"></script><script src="pet-jump.js?v=187"></script><script src="equipment.js?v=141"></script><script src="pet-emitter.js?v=1"></script><script src="pet-companion.js?v=191"></script><script src="pet-audio.js?v=190"></script><script src="pet-travel.js?v=188"></script><script src="mayak-base.js?v=320"></script>
+</body></html>

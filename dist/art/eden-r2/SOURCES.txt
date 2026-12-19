@@ -1,0 +1,5 @@
+Surface scans adapted for Eden, CC0, Poly Haven:
+Rob Tuytel, Metal Plate 02 — https://polyhaven.com/a/metal_plate_02
+Metal Plate 03 — https://polyhaven.com/a/metal_plate_03
+https://polyhaven.com/license
+Maps from the 1k JPG OpenGL set. Resampled to 256 px as RGB data texture maps with mipmaps; corrected diffuse saturation and black point. Layout, 3D geometry, light and suit hand rig authored for Eden. No game assets or screenshots from the reference clip were used.

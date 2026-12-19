@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "ПРОТОКОЛ: ЖИЗНЬ",
+  "short_name": "ЭДЕМ",
+  "lang": "ru",
+  "description": "Сюжетная научно-фантастическая игра: пустая Земля, 2089 год.",
+  "start_url": "./?launch=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#07141e",
+  "background_color": "#07141e",
+  "icons": [
+    {"src":"icons/eden-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/eden-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}

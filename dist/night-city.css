@@ -1,0 +1,23 @@
+#map{aspect-ratio:1}
+#log{position:absolute;right:var(--safe-r);bottom:var(--safe-b)}
+#status small:last-child{color:#9edcf0}
+#cityLog{position:fixed;top:50%;left:50%;translate:-50% -50%;margin:0;width:min(516px,90vw);border:1px solid #6c9fb6;border-top:3px solid #8cdcfa;background:#0d202ff7;color:#e3f5ff;padding:clamp(14px,4vw,27px);box-shadow:0 12px 62px #020b14cc;max-height:86dvh;overflow:auto;touch-action:pan-y}
+#cityLog h2{margin:.35em 0 .58em}
+#cityLog p{line-height:1.55;color:#c5ddeb}
+#cityLog p b{color:#8edcf3}
+#cityLog article+article{border-top:1px solid #36576a}
+@media (pointer:coarse) and (max-width:560px){#log{font-size:.64rem;min-height:35px;padding:7px}#use{max-width:47vw}}
+
+#weapon{bottom:calc(var(--safe-b) + 52px);right:var(--safe-r)}
+#combatMeters{margin-top:5px;align-items:center}
+#danger{position:absolute;top:calc(var(--safe-y) + 113px);left:50%;translate:-50% 0;padding:7px 10px;background:#1a2939df;border-top:2px solid #ffc288;color:#ffc288;font-size:.81rem;letter-spacing:.07em;text-align:center;max-width:48vw}
+#damage{transition:opacity .15s ease-out}
+#messages{pointer-events:none}
+#heads.combat #cross{color:#d5c8ff;font-size:24px}
+@media (pointer:coarse){#weapon{bottom:calc(var(--safe-b) + 155px)}#toolset #fire{border-color:#9bbaff}#danger{font-size:.68rem;top:calc(var(--safe-y) + 105px)}}
+@media (pointer:coarse) and (max-width:560px){#weapon{bottom:calc(var(--safe-b) + 152px);min-height:36px;font-size:.57rem}}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:430px){#weapon{bottom:calc(var(--safe-b) + 132px);min-height:31px}}
+
+#lockHint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(22% + env(safe-area-inset-bottom));width:max-content;max-width:min(86vw,410px);box-sizing:border-box;padding:.50rem .74rem;border:1px solid #8cc4cc;border-left-width:3px;background:#0b1928ed;color:#eff8ff;border-radius:4px;font:600 clamp(.76rem,2.1vw,.94rem)/1.4 system-ui;text-align:left;pointer-events:none}
+#lockHint[hidden]{display:none}
+@media (pointer:coarse){#lockHint{bottom:calc(29% + env(safe-area-inset-bottom));}}

@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict');
+const {brain,animation}=require('../dist/intruder-behavior.js');
+const b=brain();
+const target={x:2,z:5};
+const step=(d,v,{hop=false,waypoint=null,arrived=false}={})=>b.tick(.04,{distance:d,visible:v,position:target,hop,waypoint,arrived});
+assert.equal(step(3.9,false).mode,'idle');
+assert.equal(step(3.9,false,{waypoint:target}).mode,'walk');
+assert.equal(step(5,true).mode,'run');
+assert.equal(step(4,false).mode,'search');
+for(let i=0;i<111;i++)step(9,false);
+assert.equal(step(9,false).mode,'idle','it loses a target instead of following through walls indefinitely');
+assert.equal(step(3,true,{hop:true}).mode,'lunge');
+assert(animation('lunge',.21,2.1,1).leap>.25);
+for(let i=0;i<30;i++)step(1.20,true);
+let windup=false,strike=false;
+for(let i=0;i<35;i++){const f=step(1.20,true);windup||=f.mode==='prepare';strike||=f.damage;}
+assert(windup&&strike);
+b.impact(false,true);assert.equal(step(1.05,true).mode,'hit');
+b.impact(true);assert.equal(step(1.05,true).mode,'defeat');
+assert(animation('defeat',.81,0,1).fall>.99);
+console.log('PASS intruder perception, memory, windup, attack, lunge, stagger and collapse');
