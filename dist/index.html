@@ -396,6 +396,18 @@ body:has(#lab.lab-workbench) :is(#log,#prompt,#mobile,#cross,#voiceHud){visibili
 <link rel="stylesheet" href="context-help.css?v=179"><link rel="stylesheet" href="mission-journal.css?v=216"><link rel="stylesheet" href="visual-cues.css?v=183"><link rel="stylesheet" href="mobile-hud.css?v=230">
 <link rel="stylesheet" href="eden-title.css?v=200">
 <link rel="stylesheet" href="eden-entry.css?v=198">
+<style>
+#hud #stats,#hud #objective,#hud #prompt{
+ background:linear-gradient(104deg,rgba(8,21,28,.92),rgba(7,18,24,.70));
+ border-color:rgba(141,205,206,.33);border-inline-start:3px solid #86d6cd;
+ box-shadow:inset 0 1px 0 #d9fffa12,0 3px 12px #0003;
+}
+#hud #prompt{border-inline-start-color:#ffb565}
+#hud #stats b{font-variant-numeric:tabular-nums}
+#hud #stats .stat-line,#hud #objectiveText{font-size:var(--instrument-size,100%)}
+html[data-eden-contrast="true"] #hud :is(#stats,#objective,#prompt){background:#030b0f!important;color:white;border-color:#fff}
+html[data-eden-contrast="true"] #hud :is(#stats,#objective,#prompt) :is(span,b){color:white}
+</style>
 </head>
 <body>
 <div id="menu">
@@ -455,6 +467,15 @@ body:has(#lab.lab-workbench) :is(#log,#prompt,#mobile,#cross,#voiceHud){visibili
   <label class="story-mode-label">Сложность <select id="storyMode" aria-describedby="storyModeNote"><option value="normal">Обычная</option><option value="story">История</option></select></label>
   <label>Графика <select id="quality"><option value="low">Минимальная · плавно</option><option value="medium">Средняя · баланс</option><option value="high">Высокая</option><option value="ultra">Ультра</option><option value="cinema">Кинематографическая</option></select></label>
   <p id="edenGraphicsDetail" class="setting-note">Эффекты обновляются при смене пресета.</p>
+  <details><summary>Ограничения эффектов</summary>
+   <label><input type="checkbox" id="contactOnly"> Только контактные тени</label>
+   <label><input type="checkbox" id="simpleMirror"> Упростить отражения светильников</label>
+   <label><input type="checkbox" id="lessDust"> Меньше пыли</label>
+   <label><input type="checkbox" id="thinFog"> Более прозрачный туман</label>
+   <label><input type="checkbox" id="smallMaps"> Компактные карты поверхностей</label>
+   <label><input type="checkbox" id="skipMSAA"> Отключить MSAA</label>
+   <p class="setting-note">Карты поверхностей и сглаживание основного холста меняются при следующем запуске сцены.</p>
+  </details>
   <label><input id="adaptiveGraphics" type="checkbox" checked> Авточёткость для плавности</label><label>Свечение <select id="edenGlow"><option value="standard">Обычное</option><option value="gentle">Мягкое</option><option value="off">Выкл.</option></select></label><label>Управление <select id="controlsMode"><option value="auto">Авто</option><option value="touch">Сенсор</option><option value="desktop">Клавиатура и мышь</option><option value="controller">Геймпад</option></select></label>
   <label><input id="evaHelpAuto" type="checkbox" checked> Предлагать подсказки ЭВА</label>
   <label><input id="routeGuide" type="checkbox" checked> Маркер пути</label>
@@ -491,6 +512,9 @@ body:has(#lab.lab-workbench) :is(#log,#prompt,#mobile,#cross,#voiceHud){visibili
  <fieldset class="hud-settings"><legend>Доступность</legend>
  <label><input id="calmMotion" type="checkbox"> Меньше тряски и покачивания</label>
  <label><input id="calmFlashes" type="checkbox"> Меньше вспышек</label>
+ <label>Разрешение 3D <output id="scenePctValue">100%</output><input id="scenePct" type="range" min="65" max="100" step="5" value="100"></label>
+ <label>Размер текста показателей и задачи <output id="typePctValue">100%</output><input id="typePct" type="range" min="90" max="120" step="5" value="100"></label>
+ <label><input id="hudContrast" type="checkbox"> Высокий контраст подсказок и показателей</label>
  <label>Угол обзора <output id="comfortFovValue">76°</output><input id="comfortFov" type="range" min="64" max="96" step="1" value="76"></label>
  <label><input id="comfortNoZoom" type="checkbox"> Не приближать при прицеливании</label>
 
@@ -622,8 +646,8 @@ body:has(#lab.lab-workbench) :is(#log,#prompt,#mobile,#cross,#voiceHud){visibili
  </div>
 </div><div id="notice"></div>
 <script src="eden-review.js?v=200"></script><script src="eden-instrument-3d.js?v=200"></script><script src="eden-instruments.js?v=189"></script><script src="eden-optics.js?v=199"></script><script src="eden-casting.js?v=194"></script><script src="eden-machining.js?v=189"></script><script src="eden-light-02.js?v=189"></script><script src="art/eden-r2/pressure-materials.js?v=189"></script><script src="portal-console-input.js?v=189"></script>
-<script src="breach-cue.js?v=control-handoff-1"></script><script src="tissue-lab.js?v=250"></script><script src="chapter-one.js?v=191"></script><script src="cell-lab.js?v=310"></script><script src="medical-set.js?v=189"></script><script src="prologue-intro.js?v=290"></script><script src="intruder-behavior.js?v=190"></script><script src="viewmodel-motion.js?v=189"></script><script src="ship-finish.js?v=189"></script><script src="checkpoints.js?v=189"></script><script src="vendor/three.min.js"></script>
-<script src="screen-motion.js?v=131"></script><script src="art.js?v=198"></script><script src="props.js?v=195"></script><script src="journal-tap.js?v=320"></script><script src="voice.js?v=317"></script><script src="cinematic.js?v=190"></script><script src="realism.js?v=88"></script><script src="creatures.js"></script><script src="performance.js?v=251"></script><script src="street.js?v=54"></script><script src="equipment.js?v=189"></script><script src="wake-art.js?v=198"></script><script src="lunar-window.js?v=271"></script><script src="recovery.js?v=193"></script><script src="suit-menu.js?v=300"></script><script src="pet-case.js?v=321"></script><script src="pet-choreography.js?v=186"></script><script src="pet-mouth.js?v=187"></script><script src="pet-jordan-motion.js?v=186"></script><script src="pet-gait.js?v=186"></script><script src="pet-pixel.js?v=192"></script><script src="pet-models.js?v=187"></script><script src="pet-preview.js?v=186"></script><script src="pet-jump.js?v=1"></script><script src="pet-emitter.js?v=1"></script><script src="pet-companion.js?v=191"></script><script src="pet-state.js?v=189"></script><script src="pet-audio.js?v=190"></script><script src="pet-menu.js?v=186"></script><script src="player-motion.js?v=189"></script><script src="movement-guide.js?v=280"></script><script src="context-actions.js?v=213"></script><script src="prologue-objectives.js?v=312"></script><script src="player-navigation.js?v=178"></script><script src="story-mode.js?v=182"></script><script src="context-help.js?v=182"></script><script src="mission-journal.js?v=breach-trace-1"></script><script src="visual-cues.js?v=183"></script><script src="mobile-hud.js?v=184"></script><script src="mixture-training.js?v=322"></script><script src="lab-books.js?v=1"></script><script src="botany-slide.js?v=1"></script><script src="botany-practice.js?v=5"></script><script src="plant-lab-art.js?v=198"></script><script src="diagnostics.js?v=1"></script><script src="entry-assets.js?v=2"></script><script src="save-backup.js?v=321"></script><script src="eden-world-state.js?v=248"></script><script src="eden-map-state.js?v=217"></script><script src="scene-registry.js?v=1"></script><script src="campaign-route.js?v=189-carry"></script><script src="eden-transit.js?v=189"></script><script src="eden-breach.js?v=190"></script><script src="airlock-art.js?v=198"></script><script src="annex-art.js?v=198"></script><script src="courtyard-art.js?v=198"></script>
+<script src="breach-cue.js?v=control-handoff-1"></script><script src="tissue-lab.js?v=250"></script><script src="chapter-one.js?v=191"></script><script src="cell-lab.js?v=310"></script><script src="medical-set.js?v=189"></script><script src="prologue-intro.js?v=290"></script><script src="intruder-behavior.js?v=190"></script><script src="viewmodel-motion.js?v=pa189"></script><script src="ship-finish.js?v=189"></script><script src="checkpoints.js?v=189"></script><script src="vendor/three.min.js"></script>
+<script src="screen-motion.js?v=131"></script><script src="art.js?v=198"></script><script src="props.js?v=195"></script><script src="journal-tap.js?v=320"></script><script src="voice.js?v=317"></script><script src="cinematic.js?v=190"></script><script src="realism.js?v=88"></script><script src="creatures.js"></script><script src="performance.js?v=251"></script><script src="street.js?v=54"></script><script src="equipment.js?v=189"></script><script src="wake-art.js?v=198"></script><script src="lunar-window.js?v=271"></script><script src="recovery.js?v=pa193"></script><script src="suit-menu.js?v=300"></script><script src="pet-case.js?v=321"></script><script src="pet-choreography.js?v=186"></script><script src="pet-mouth.js?v=187"></script><script src="pet-jordan-motion.js?v=186"></script><script src="pet-gait.js?v=186"></script><script src="pet-pixel.js?v=192"></script><script src="pet-models.js?v=187"></script><script src="pet-preview.js?v=186"></script><script src="pet-jump.js?v=1"></script><script src="pet-emitter.js?v=1"></script><script src="pet-companion.js?v=191"></script><script src="pet-state.js?v=189"></script><script src="pet-audio.js?v=190"></script><script src="pet-menu.js?v=186"></script><script src="player-motion.js?v=189"></script><script src="movement-guide.js?v=280"></script><script src="context-actions.js?v=213"></script><script src="prologue-objectives.js?v=312"></script><script src="player-navigation.js?v=178"></script><script src="story-mode.js?v=182"></script><script src="context-help.js?v=182"></script><script src="mission-journal.js?v=breach-trace-1"></script><script src="visual-cues.js?v=183"></script><script src="mobile-hud.js?v=184"></script><script src="mixture-training.js?v=322"></script><script src="lab-books.js?v=1"></script><script src="botany-slide.js?v=1"></script><script src="botany-practice.js?v=5"></script><script src="protocol-art.js?v=1"></script><script src="plant-lab-art.js?v=pa198"></script><script src="diagnostics.js?v=1"></script><script src="entry-assets.js?v=2"></script><script src="save-backup.js?v=321"></script><script src="eden-world-state.js?v=248"></script><script src="eden-map-state.js?v=217"></script><script src="scene-registry.js?v=1"></script><script src="campaign-route.js?v=189-carry"></script><script src="eden-transit.js?v=189"></script><script src="eden-breach.js?v=pa190"></script><script src="airlock-art.js?v=198"></script><script src="annex-art.js?v=198"></script><script src="courtyard-art.js?v=198"></script>
 <script>
 (()=> {
 const $=id=>document.getElementById(id);
@@ -657,6 +681,7 @@ let legacyEden=false,portalState=0,portalCharge=0,earthArrived=false,earthRead=f
 const transitSeconds=3.45;
 let wake=0,lightTrial=false,darkTrial=false,filterTrial=false,waterTrial=false,chargeReady=false,shipDoor=null,medicalFinish=null,shipExit=null,medJamb=null,windowGlow,stepDist=0,audio=null,brownNoise,cardTimer;
 let ledgeRise=null,ledgeHeight=0,ledgeHome=null,stepRise=0;
+let weightStep,kitMotion;
 const steering16=window.EdenMotion?.analogSteering?.();
 const jump=window.EdenMotion?.jumping(),walkingView=window.EdenMotion?.walkingView(),gaitSpeed=window.EdenMotion?.gaitSpeed(),edgeJump=window.EdenMotion?.edgeJumpWindow();
 let journalDisplay=null,lunarWindow=null,wakeArt=null,labArt=null,airlockArt=null,courtArt=null,surfaceGreenhouse=null,annexArt=null;let damagePulse=0;const motionSystem=matchMedia('(prefers-reduced-motion: reduce)');let still=motionSystem.matches,calmFlash=motionSystem.matches;let allMap=false,bioDone=false,grant=false,won=false,recoil=0,rig,muzzle,barrier,outerGate,coreGate,safe=false,paused=false,dead=false,stage=0,phase=0,particles=[],aimCharge=0;const touchHardware=matchMedia("(pointer:coarse)").matches||(navigator.maxTouchPoints>0&&matchMedia("(hover:none)").matches);
@@ -752,10 +777,19 @@ $('edenTouchReset').onclick=()=>{
 const calmKey='eden-accessibility-v1';
 let comfortFov=76,comfortNoZoom=false;
 let calmPrefs={};try{calmPrefs=JSON.parse(localStorage.getItem(calmKey)||'{}')??{};}catch{}
+let scenePct=100;
 function applyCalm(persist=false){
  still=typeof calmPrefs.motion==='boolean'?calmPrefs.motion:motionSystem.matches;
  calmFlash=typeof calmPrefs.flashes==='boolean'?calmPrefs.flashes:motionSystem.matches;
  const root=document.documentElement;
+ for(const [id,min,max] of [['scenePct',65,100],['typePct',90,120]]){
+  const value=Number.isFinite(calmPrefs[id])?Math.max(min,Math.min(max,Math.round(calmPrefs[id]/5)*5)):100;
+  $(id).value=String(value);$(id+'Value').textContent=value+'%';
+  if(id==='scenePct')scenePct=value;
+  else root.style?.setProperty?.('--instrument-size',value+'%');
+ }
+ $('hudContrast').checked=calmPrefs.hudContrast===true;
+ root.dataset.edenContrast=String($('hudContrast').checked);
  root.dataset.edenCalmMotion=String(still);root.dataset.edenCalmFlashes=String(calmFlash);
  $('calmMotion').checked=still;$('calmFlashes').checked=calmFlash;
  comfortFov=Number.isFinite(calmPrefs.fov)?Math.min(96,Math.max(64,Math.round(calmPrefs.fov))):76;
@@ -770,6 +804,20 @@ function applyCalm(persist=false){
  }
 }
 applyCalm();
+for(const id of ['contactOnly','simpleMirror','lessDust','thinFog','smallMaps','skipMSAA']){
+ $(id).checked=calmPrefs[id]===true;
+ $(id).onchange=()=>{
+  calmPrefs={...calmPrefs,[id]:!!$(id).checked};
+  applyCalm(true);applyQuality();
+ };
+}
+for(const id of ['scenePct','typePct','hudContrast']){
+ $(id).onchange=()=>{
+  calmPrefs={...calmPrefs,[id]:id==='hudContrast'?!!$(id).checked:Number($(id).value)};
+  applyCalm(true);
+  if(id==='scenePct')applyQuality();
+ };
+}
 $('calmMotion').onchange=()=>{calmPrefs={...calmPrefs,motion:!!$('calmMotion').checked};applyCalm(true);};
 $('calmFlashes').onchange=()=>{calmPrefs={...calmPrefs,flashes:!!$('calmFlashes').checked};applyCalm(true);};
 $('comfortFov').oninput=$('comfortFov').onchange=()=>{calmPrefs={...calmPrefs,fov:Number($('comfortFov').value)};applyCalm(true);};
@@ -1240,6 +1288,7 @@ function finishDress(completed=false){
 let settle189=0,return189=0,loadedOutside=null,effectTier=0,lastGameRender=-Infinity,bufferStamp='';
 function displayRatio(){return window.devicePixelRatio||devicePixelRatio||1;}
 function syncSceneBuffer(requested){
+ requested*=scenePct/100;
  const width=Math.max(1,innerWidth),height=Math.max(1,innerHeight);
  const plan=window.EdenPerformance?.bufferPlan?.(width,height,requested,touchHardware,renderer?.capabilities?.maxTextureSize)||
   {cssWidth:width,cssHeight:height,width:Math.floor(width*requested),height:Math.floor(height*requested),ratio:requested,capped:false};
@@ -1254,11 +1303,19 @@ function syncSceneBuffer(requested){
  film?.size(plan.width,plan.height);
  return plan;
 }
+function effectLimits(budget){
+ if(!budget)return budget;
+ if(calmPrefs.contactOnly)budget.shadows=false;
+ if(calmPrefs.simpleMirror)budget.reflection=0;
+ if(calmPrefs.lessDust)budget.particles=Math.floor((budget.particles??69)/4);
+ if(calmPrefs.skipMSAA)budget.samples=0;
+ return budget;
+}
 function renderSettings(info){
  const {fps,factor,ratio,enabled}=info;
  effectTier=enabled?info.tier||0:0;
  const dimensions=syncSceneBuffer(ratio);
- const budget=window.EdenPerformance?.scenePreset?.(info.mode,effectTier,touchHardware);
+ const budget=effectLimits(window.EdenPerformance?.scenePreset?.(info.mode,effectTier,touchHardware));
  if(budget){
   const reflect=budget.reflection?'Отражения светильников '+budget.reflection+' px':'Упрощённые отражения';
   $('edenGraphicsDetail').textContent=budget.label+' сейчас: '+reflect+'; '+(budget.shadows?'тени в реальном времени':'контактные тени')+'; частиц до '+budget.particles+'.';
@@ -1282,7 +1339,8 @@ function applyQuality(){
  if(!renderer)return;const q=$('quality').value;
  if(frameControl)frameControl.setup(q,$('adaptiveGraphics').checked,displayRatio());
  else syncSceneBuffer(Math.min(displayRatio(),q==='low'?.85:q==='medium'?1.28:2));
- renderer.shadowMap.enabled=!!window.EdenPerformance?.effects(q,effectTier,touchHardware).shadows;decor.forEach(o=>o.visible=q!=='low');
+ if(scene?.fog?.isFog)scene.fog.far=calmPrefs.thinFog?72:48;
+ renderer.shadowMap.enabled=!calmPrefs.contactOnly&&!!window.EdenPerformance?.effects(q,effectTier,touchHardware).shadows;decor.forEach(o=>o.visible=q!=='low');
  renderer.toneMappingExposure=q==='cinema'?1.08:q==='ultra'?1.05:q==='high'?1.02:q==='medium'?1.08:1.13;lamps();
 }
 function model(parent,g,m,x,y,z){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);parent.add(o);return o}
@@ -1315,10 +1373,11 @@ function labelPlate(caption,x,y,z,width=2.3,heading=0){
 }
 function init(first=true){
  distanceCache=edenNav=null;edenTrail=[];scene=new THREE.Scene();
+ weightStep=window.EdenViewMotion?.inertia?.();kitMotion=null;
  contextLight=new THREE.PointLight(0xb7f7ff,0,1.42,2);contextLight.name='eden-context-object-light';scene.add(contextLight);
  scene.background=new THREE.Color(0x071116);scene.fog=new THREE.Fog(0x071116,12,48);
  camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.1,100);camera.position.set(0,1.7,32);scene.add(camera);
- try{renderer=new THREE.WebGLRenderer({antialias:!touchHardware,powerPreference:'high-performance'});}
+ try{renderer=new THREE.WebGLRenderer({antialias:!touchHardware&&!calmPrefs.skipMSAA,powerPreference:'high-performance'});}
  catch(primary){try{renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'default'});}
  catch(second){throw new Error('Для запуска Эдема нужен WebGL. Включи аппаратное ускорение или открой игру в браузере с поддержкой 3D.');}}renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.outputEncoding=THREE.sRGBEncoding;document.body.appendChild(renderer.domElement);film=window.EdenArt?.post(THREE,renderer)||null;
  sceneHemi=new THREE.HemisphereLight(0xb7d8e7,0x111424,.81);scene.add(sceneHemi);
@@ -1501,7 +1560,7 @@ function init(first=true){
   const faceBounds=worldRayBounds.at(-1);faceBounds.max.y=2.99;faceBounds.edenRupturePanel=true;
  }else solid(-6.3,2,26,5.4,4,.38,panel);
  wakeArt=window.EdenWakeArt?.build(THREE,scene,document,{still,registerLight:light})||null;
- labArt=window.EdenPlantLab?.build(THREE,scene,document,{still})||null;
+ labArt=window.EdenPlantLab?.build(THREE,scene,document,{still,compact:calmPrefs.smallMaps})||null;
  transit=window.EdenTransit?.build(THREE,scene,document,{still,registerLight:light})||null;
  if(transit){
   const {control,beacon}=window.EdenTransit;
@@ -1520,8 +1579,8 @@ function init(first=true){
   light(0,3.3,z,z<17?0xff8049:z>=28?0xc1def6:0xd9edff,z<17?1.7:z>=28?.60:.94,z>=28?6:6.5,cabin?'practical':'',cabin);
  }
  if(labArt)for(const z of [18.70,21.55,24.40]){
-  light(-3.13,3.12,z,0xa9d6ff,.82,4.7,'practical','lab');
-  light(3.13,3.12,z,0xc5e9ff,.84,4.7,'practical','lab');
+  light(-3.13,3.12,z,0x88cfff,1.18,5.15,'practical','lab');
+  light(2.84,2.68,z,0xff9b54,1.52,5.25,'practical','lab');
  }
  shipDoor=box(0,1.65,26,7.1,3.3,.28,whiteBlue);
  medicalFinish=window.EdenShipFinish?.dressMedicalBulkhead?.(THREE,shipDoor)||null;
@@ -3159,14 +3218,14 @@ function renderGame(now,quality,delta=.016){
   }
  }
  // A text overlay can idle cheaply, but not while the player watches a physical action.
- recovery?.fieldFrame?.(!scene.userData.instrument190?.active&&!scene.userData.grip189?.visible&&suitWorn&&!waking&&dressFor===null&&!labOpen&&!allMap&&!dead&&!hangarHandoff&&!journalTap?.active&&!hasHeldEmitter()&&!earthArrived&&!legacyEden,now,walkBob,still,walkPhase,settle189);
+ recovery?.fieldFrame?.(!scene.userData.instrument190?.active&&!scene.userData.grip189?.visible&&suitWorn&&!waking&&dressFor===null&&!labOpen&&!allMap&&!dead&&!hangarHandoff&&!journalTap?.active&&!hasHeldEmitter()&&!earthArrived&&!legacyEden,now,walkBob,still,walkPhase,settle189,hp,kitMotion);
  const live=liveWorkbench(),canSample=!allMap&&(!labOpen||live);
  observeFrames(canSample&&!waking);
  if(!canSample&&now-lastGameRender<62)return;
  if(observingFrames)frameControl?.monitor(now);
  window.EdenScreenMotion?.tick(now,still,quality);lunarWindow?.tick(now,camera);journalDisplay?.tick(now,camera,still);recovery?.sceneFrame(camera);
  lastGameRender=now;
- const budget=window.EdenPerformance?.scenePreset?.(quality,effectTier,touchHardware)||window.EdenPerformance?.effects(quality,effectTier,touchHardware);
+ const budget=effectLimits(window.EdenPerformance?.scenePreset?.(quality,effectTier,touchHardware)||window.EdenPerformance?.effects(quality,effectTier,touchHardware));
  if(budget)wakeArt?.particleBudget?.(budget.particles??69);
  if(budget&&renderer.shadowMap.enabled!==budget.shadows)renderer.shadowMap.enabled=budget.shadows;
  updateCabinShadows();drawLocalEmergency();touchpointLights(delta);
@@ -3194,7 +3253,7 @@ function renderGame(now,quality,delta=.016){
  const roomShade=labBlend*benchReadability;
  const lightFactor=iris*(1-.08*corridor)*(1-.135*roomShade);
  const fill=sceneHemi.intensity,key=sceneSun.intensity;
- sceneHemi.intensity=fill*(1-.46*corridor)*(1-.52*roomShade);sceneSun.intensity=key*(1-.33*corridor)*(1-.34*roomShade);
+ sceneHemi.intensity=fill*(1-.46*corridor)*(1-.43*roomShade);sceneSun.intensity=key*(1-.33*corridor)*(1-.31*roomShade);
  if(lightFactor!==1)renderer.toneMappingExposure=exposure*lightFactor;
  if(tremor){camera.rotation.x+=Math.sin(breachShake*43)*tremor;camera.rotation.z+=Math.sin(breachShake*68)*tremor*.61;}
  try{labArt?.reflection?.(renderer,camera,now,!earthArrived&&!waking&&(budget?.reflection??0));if(film)film.render(scene,camera,budget?.post||quality,budget?.samples||0,window.EdenPerformance?.glowStrength?.(budget?.post||quality,glowMode,calmFlash||still),window.EdenPerformance?.chapterGrade?.(earthArrived||legacyEden&&camera.position.z<12?'earth':'eden'),window.EdenEntry?.curve??1);else renderer.render(scene,camera);}
@@ -3274,13 +3333,14 @@ function animate(){requestAnimationFrame(animate);syncGestureFence();
  const swing=still?0:(scopedView&&walkingView?walkingView.offset:Math.sin(walkPhase)*walkBob)*(1-optic*.75);
  if(weapon!==heldModel){heldModel=weapon;raiseBlend=still?0:1;}
  raiseBlend=Math.max(0,raiseBlend-dt*4.3);
- const view=window.EdenViewMotion?.pose({phase:swing,clock:now/1000,aim:optic,recoil:still?0:recoil,raising:raiseBlend,run:wasRunning,charge:reloadT?1-reloadT/RECHARGE:0,reduced:still})||{x:0,y:0,z:recoil*.103,pitch:0,yaw:0,roll:0,reach:0,contact:0};
+ const view=window.EdenViewMotion?.pose({phase:swing,clock:now/1000,aim:optic,recoil:still?0:recoil,raising:raiseBlend,run:kitMotion?.run??Number(wasRunning),charge:reloadT?1-reloadT/RECHARGE:0,reduced:still})||{x:0,y:0,z:recoil*.103,pitch:0,yaw:0,roll:0,reach:0,contact:0};
  const horizontal=Math.min(.35,Math.max(.15,camera.aspect*.39));
  for(const tool of [rig,altRig]){
   const hold=window.EdenEquipment.hold(camera.aspect,optic);
   const offset189=settle189*(1-optic);
-  tool.position.set(hold.x+view.x,hold.y+view.y-offset189,hold.z+view.z+offset189*.27);
-  tool.rotation.set(view.pitch-offset189*.8,(1-optic)*.035+view.yaw,view.roll);tool.scale.setScalar(hold.scale);tool.userData?.service?.(view.reach,view.contact);
+  const tilt=still||!kitMotion?0:(kitMotion.bank*.037-kitMotion.turn*.055)*(1-optic);
+  tool.position.set(hold.x+view.x-tilt*.23,hold.y+view.y-offset189,hold.z+view.z+offset189*.27);
+  tool.rotation.set(view.pitch-offset189*.8,(1-optic)*.035+view.yaw+tilt*.36,view.roll+tilt);tool.scale.setScalar(hold.scale);tool.userData?.service?.(view.reach,view.contact);
  }
  if(knifePickup&&!labOpen&&!allMap){
   knifePickup+=Math.min(.10,realDelta);
@@ -3338,6 +3398,7 @@ function animate(){requestAnimationFrame(animate);syncGestureFence();
   issue('physics','invalid-position');camera.position.set(Number.isFinite(oldX)?oldX:0,1.7,Number.isFinite(oldZ)?oldZ:32);resetInput();
  }
  const moved=Math.hypot(camera.position.x-oldX,camera.position.z-oldZ), stride=crouched?.78:running?1.52:1.16;
+ kitMotion=weightStep?.(travelTime,yaw,camera.position.x-oldX,camera.position.z-oldZ,running,still);
  pushingGate=v.lengthSq()>.0004&&moved<.026&&!!Help?.towardsGate(closedEdenGate(),camera.position.x,camera.position.z,v.x,v.z);
  if(moveGuide?.active&&moveGuidePlayable()&&moved>.0001){if(moveGuide.step==='move')moveGuide.count('move',moved);else if(running)moveGuide.count('run',moved);}
  if(wasRunning!==running){stepDist=Math.min(stepDist,stride*.55);wasRunning=running;}
@@ -3374,7 +3435,7 @@ function animate(){requestAnimationFrame(animate);syncGestureFence();
   chapterLocker.sync({active:chapterActive(),opened:lockerOpened,used:wake>=4,dt,still,focus});
  }else if(starterRack?.userData.displayUnit)starterRack.userData.displayUnit.visible=wake<4;
  tickLabWorkbench(Math.min(realDelta,.20));
- wakeArt?.tick(now,q,camera,wake);labArt?.tick(now,q,camera,lightTrial,darkTrial,waterTrial,filterTrial,edenReplay?.type==='light'&&!edenReplay.done?1:edenReplay?.type==='filter'&&!edenReplay.done?2:wake,labOpen,{lit:labLamp||lightTrial,darkOff:labDarkOff||darkTrial,kind:labWork?.kind,phase:labWork?labWork.t/labWork.duration:0,lift:labLift,inspectTilt,inspectPitch,manualPour,plant:plantDraft,open:labMode,armor:suitWorn?window.EdenRecovery?.colors?.[palette]:null,armorShade:suitWorn?recovery?.appearance:null,illuminate:suitOptions.lights,roomLighting:window.EdenPerformance?.labLighting?.(wake,labRoomDim),sector:window.EdenPerformance?.sectorVisibility?.(camera.position.z,shipDoor.visible&&!scene.userData.optics?.opening,earthArrived)?.lab,manual:true,orbital:!!transit&&!legacyEden&&!earthArrived});if(legacyEden)airlockArt?.tick(now,q,camera,wake);else if(airlockArt)airlockArt.root.visible=false;courtArt?.tick(now,window.EdenPerformance?.effects(q,effectTier,touchHardware).world||q,camera);sceneArt?.tick(now,q,camera);cinematic?.tick(now,q,camera);realistic?.tick(now,q,camera);streetSet?.tick(camera,streetGrid,window.EdenPerformance?.effects(q,effectTier,touchHardware).world||q,now);renderGame(now,selectedQuality,realDelta)}
+ wakeArt?.tick(now,q,camera,wake);labArt?.tick(now,q,camera,lightTrial,darkTrial,waterTrial,filterTrial,edenReplay?.type==='light'&&!edenReplay.done?1:edenReplay?.type==='filter'&&!edenReplay.done?2:wake,labOpen,{lessDust:calmPrefs.lessDust,reduced:still,lit:labLamp||lightTrial,darkOff:labDarkOff||darkTrial,kind:labWork?.kind,phase:labWork?labWork.t/labWork.duration:0,lift:labLift,inspectTilt,inspectPitch,manualPour,plant:plantDraft,open:labMode,armor:suitWorn?window.EdenRecovery?.colors?.[palette]:null,armorShade:suitWorn?recovery?.appearance:null,illuminate:suitOptions.lights,roomLighting:window.EdenPerformance?.labLighting?.(wake,labRoomDim),sector:window.EdenPerformance?.sectorVisibility?.(camera.position.z,shipDoor.visible&&!scene.userData.optics?.opening,earthArrived)?.lab,manual:true,orbital:!!transit&&!legacyEden&&!earthArrived});if(legacyEden)airlockArt?.tick(now,q,camera,wake);else if(airlockArt)airlockArt.root.visible=false;courtArt?.tick(now,window.EdenPerformance?.effects(q,effectTier,touchHardware).world||q,camera);sceneArt?.tick(now,q,camera);cinematic?.tick(now,q,camera);realistic?.tick(now,q,camera);streetSet?.tick(camera,streetGrid,window.EdenPerformance?.effects(q,effectTier,touchHardware).world||q,now);renderGame(now,selectedQuality,realDelta)}
 const destinations={
  wakeup:[...medicalJournal,'Бортовой журнал'],light:[-4.9,21.9,'Камера с растениями'],
  filter:[4.9,21.9,'Стол смесей'],pickup:[-3.1,14.4,'Стойка излучателя'],airlock:[0,13.8,'Выход на Землю'],
@@ -4057,7 +4118,7 @@ window.EdenReview?.mount((id,q)=>{
  scene.userData.reviewView=reviewView;
  if(!scene.userData.instrument190?.active)reviewView?.apply(camera);
  transit.tick(now,q,camera,port?2:0,port?1:0,false,false,{mobile:touchHardware,calm:calmFlash});
- updateCabinBounce(dt,.55,true);touchpointLights(dt);
+ lamps();updateCabinBounce(dt,.55,true);touchpointLights(dt);
  const work=id==='chem'?{kind:'add',phase:still?.49:Math.min(1,(time%4.5)/4.3),open:'filter',lift:0}:{};
  wakeArt.tick(now,q,camera,wake);labArt.tick(now,q,camera,id==='bio',false,false,false,wake,false,{...work,lit:id==='bio',armor:window.EdenRecovery.colors.graphite,armorShade:recovery.appearance,illuminate:true,manual:true,orbital:true,roomLighting:window.EdenPerformance.labLighting(wake,false)});
  airlockArt.root.visible=false;courtArt?.tick(now,q,camera);sceneArt?.tick(now,q,camera);cinematic?.tick(now,q,camera);realistic?.tick(now,q,camera);streetSet?.tick(camera,false,q,now);

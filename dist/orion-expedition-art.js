@@ -1,7 +1,7 @@
 /* Original expedition buildings and hand-assembled, articulated field robots. */
 (function(host){
 'use strict';
-function mount(T,R,doc,{low=false,reduced=false}={}){
+function mount(T,R,doc,{low=false,reduced=false,comfort={}}={}){
  const scene=new T.Scene();scene.background=new T.Color(0x302a55);scene.fog=new T.FogExp2(0x342c51,.012);
  scene.add(new T.HemisphereLight(0xb6c1ed,0x635267,.60));
  const main=new T.DirectionalLight(0x9eaada,1.08);main.position.set(-20,25,-33);scene.add(main);
@@ -60,10 +60,11 @@ function mount(T,R,doc,{low=false,reduced=false}={}){
   col.copy(c0).lerp(c1,Math.pow(.5+.5*Math.sin(x*.14+z*.21),.73)).multiplyScalar(.79+.19*rand());col.toArray(cols,i*3);
  }
  plane.setAttribute('color',new T.BufferAttribute(cols,3));plane.computeVertexNormals();
- scene.add(new T.Mesh(plane,new T.MeshStandardMaterial({vertexColors:true,roughness:.90,metalness:.08})));
+ const ground=new T.Mesh(plane,new T.MeshStandardMaterial({vertexColors:true,roughness:.90,metalness:.08}));scene.add(ground);
+ const weather=host.ProtocolArt.climate(T,scene,R,ground,[m.sand,m.ground],{warm:false,low,reduced,comfort});
  for(let i=0;i<17;i++){
   const a=i*2.399,x=Math.sin(a)*(41+(i%6)*7.3),z=Math.cos(a)*(26+(i%7)*7.23)-31,y=13+(i*19%29),s=3.0+(i*13%9)*.69;
-  const o=mesh(scene,'ground',ellipse(),x,y,z,s,s*1.17,s*.87);o.rotation.y=a;
+  const o=mesh(scene,'ground',ellipse(),x,y,z,s*.54,s*.85,s*.56);o.rotation.y=a;
   islands.push({o,y,a});
  }
  // Shop modules are pressurized and have real doorways. Exterior fabric panels do not close off routes.
@@ -102,12 +103,35 @@ function mount(T,R,doc,{low=false,reduced=false}={}){
   fillBox('iron',x,3.84,z,w+.20,.42,.74);fillBox('azure',x,3.60,z,w*.76,.062,.77);
  }
  const doors={};
+ const beacons=[],accessLens=new T.MeshBasicMaterial({color:0xff5620});
+ // The beacon, diagonal braces and pressure seals move with the doors.
+ for(const s of [-1,1]){
+  const x=s*5.18;
+  for(const [w,h,y,d,key] of [[1.21,4.4,2.2,.72,'frame'],[1.42,.97,.485,1.14,'ink'],[1.34,.33,4.23,1.12,'iron']])
+   fillBox(key,x,y,-6.17,w,h,d);
+  for(const z of [-5.78,-6.56]){
+   for(let j=0;j<7;j++)fillBox('bronze',x,1.19+j*.41,z,.93,.14,.12,0,0,s*.26);
+   fillBox('ink',x,2.18,z,.36,3.54,.21);
+   mesh(scene,'red',unit,x,2.22,z+.129*Math.sign(z+6.2),.124,2.9,.064).material=accessLens;
+  }
+  for(const dx of [-.51,.51])fillBox('iron',x+dx,2.34,-5.75,.119,3.56,.18);
+  fillBox('iron',x,5.48,-6.2,.17,2.52,.19);
+  fillBox('red',x,6.82,-6.2,.18,.21,.2);
+  if(!low){const beacon=new T.PointLight(0xff511e,1.7,6);beacon.position.set(x,2.36,-5.18);scene.add(beacon);beacons.push(beacon);}
+ }
+ fillBox('ink',0,4.19,-6.2,9.3,.56,.67);
+ sign(0,4.22,-5.835,3.39,.65,0,'ОРИОН  /  12','ЭКСПЕДИЦИОННЫЙ ЛАГЕРЬ','#ffc588');
+ for(let i=-1;i<=1;i++)for(const s of [-1,1])fillBox('warm',s*(3.25+.35*i),4.19,-5.84,.13,.43,.048,0,0,.49);
+
  for(const [id,z,w] of [['entry',-6.2,9.20],['lab',-51,6.6]]){
   const group=new T.Group();group.position.set(0,0,z);scene.add(group);
   doors[id]=[-1,1].map(s=>{
    const o=new T.Group();o.position.x=s*w*.249;group.add(o);
    mesh(o,'ink',unit,0,1.78,0,w*.5,3.55,.29);mesh(o,'skin',unit,0,1.86,.186,w*.45,3.11,.106);
    for(let j=0;j<5;j++)mesh(o,'iron',unit,0,.62+j*.30,.27,w*.35,.063,.078,0,0,s*.14);
+   plate(o,'frame',s*(w*.25-.27),1.75,.29,.32,3.07,.15);
+   plate(o,'bronze',-s*(w*.25-.26),1.76,.29,.29,3.1,.17);
+   for(const side of [-1,1])plate(o,'iron',side*w*.095,2.16,.313,w*.131,.21,.091,-side*.61);
    mesh(o,'warm',unit,0,2.92,.261,w*.31,.076,.049);return {o,s,w};
   });
  }
@@ -147,12 +171,20 @@ function mount(T,R,doc,{low=false,reduced=false}={}){
    fillBox('warm',u,y+.48,z,.158,.085,.189);
   }
  }
+ // Three r128 does not cull instanced meshes. Cull complete static cells.
+ const cells=[],frustum=new T.Frustum(),viewProjection=new T.Matrix4(),unitBounds=new T.Box3();
+ unit.computeBoundingBox();
+ scene.onBeforeRender=(_renderer,_scene,camera)=>{
+  frustum.setFromProjectionMatrix(viewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+  for(const cell of cells)cell.out.visible=frustum.intersectsBox(cell.box);
+ };
  const temp=new T.Object3D();
  for(const {key,values} of batch.values()){
   const out=new T.InstancedMesh(unit,m[key],values.length);scene.add(out);
+  const box=new T.Box3();cells.push({box,out});
   for(let j=0;j<values.length;j++){
    const [x,y,z,w,h,d,rx,ry,rz]=values[j];temp.position.set(x,y,z);temp.scale.set(w,h,d);temp.rotation.set(rx,ry,rz);
-   temp.updateMatrix();out.setMatrixAt(j,temp.matrix);
+   temp.updateMatrix();out.setMatrixAt(j,temp.matrix);box.union(unitBounds.copy(unit.boundingBox).applyMatrix4(temp.matrix));
   }
   out.instanceMatrix.needsUpdate=true;out.computeBoundingSphere?.();
  }
@@ -210,13 +242,14 @@ function mount(T,R,doc,{low=false,reduced=false}={}){
    mesh(shin,'iron',cylinder,a*.076,-.217,-.068,.068,.282,.076,0,0,a*.095);
    plate(shin,base,0,-.26,.044,.209,.382,.206);
    mesh(shin,vis,unit,a*.078,-.213,.165,.031,.13,.024);
-   plate(shin,'frame',0,-.462,.061,.266,.143,.386);
-   plate(shin,'rubber',0,-.526,.097,.285,.051,.401);
-   limbs.push({a,upper,hand,thigh,shin});
+   const foot=new T.Group();foot.name='protocol-sole';shin.add(foot);foot.position.y=-.462;
+   plate(foot,'frame',0,0,.061,.266,.143,.386);
+   plate(foot,'rubber',0,-.064,.097,.285,.051,.401);
+   limbs.push({a,upper,hand,thigh,shin,foot});
   }
-  pelvis.position.y=1.056;
+  pelvis.position.y=1.079;
   bot.scale.setScalar(isLeader?1.14:isGuard?1.09:isRepair?.83:.79);
-  return {bot,pelvis,torso,neck,limbs};
+  return {bot,pelvis,torso,neck,limbs,phase:0,drive:0};
  }
  const orion=assemble('ori','leader');orion.bot.position.set(1.42,0,-46.12);orion.bot.rotation.y=.27;
  const dummy=new T.Group();scene.add(dummy);
@@ -233,6 +266,8 @@ function mount(T,R,doc,{low=false,reduced=false}={}){
   pulseEnd.position.copy(dest);pulseEnd.visible=trace.visible=true;pulseEnd.scale.setScalar(hit?.208:.083);traceMat.opacity=.88;fade=1;
  }
  function tick(dt,time,v,permission){
+  weather(time);accessLens.color.setHex(permission.entry?0x55ffe0:0xff4721);
+  for(const light of beacons)light.color.copy(accessLens.color);
   if(!reduced){for(const {o,y,a} of islands){o.position.y=y+Math.sin(time*.19+a)*.61;o.rotation.z=Math.sin(time*.13+a)*.032;}}
   for(const [id,list] of Object.entries(doors))for(const {o,s,w} of list){const x=s*w*(permission[id]?.759:.249);o.position.x+=(x-o.position.x)*(1-Math.exp(-dt*5));}
   for(const st of monitors){const next=Math.floor(time*5);if(st.i!==next){st.i=next;st.paint(time);st.map.needsUpdate=true;}}
@@ -240,14 +275,31 @@ function mount(T,R,doc,{low=false,reduced=false}={}){
   if(!reduced){orion.neck.rotation.y=.24*Math.sin(time*.81);orion.torso.rotation.z=.018*Math.sin(time*1.1);orion.limbs[1].upper.rotation.x=.12+.05*Math.sin(time*.91);}
   for(const a of v.robots){
    let b=bots.get(a.id);if(!b){b=assemble(a.id,a.kind);bots.set(a.id,b);}
+   if(b.placed){
+    const distance=Math.hypot(a.x-b.bot.position.x,a.z-b.bot.position.z);
+    b.phase=(b.phase+distance/(1.04*b.bot.scale.x))%1;
+   }
+   b.placed=true;
+   b.drive+=((a.speed>.015?1:0)-b.drive)*(1-Math.exp(-dt*12));
    b.bot.position.set(a.x,R.terrain(a.x,a.z),a.z);b.bot.rotation.y=a.yaw;
-   const beat=time*(4.2+a.speed*.861),s=norm(a.speed*.51,0,1),work=a.work;
-   b.pelvis.position.y=1.056+s*.045*Math.sin(beat*2);b.neck.rotation.y=Math.sin(time*.58)*.14; b.torso.rotation.x=.03*s+.20*work;
+   const s=b.drive,work=a.work;
+   // Solve the hip/knee triangle from the stance point in local metres.
+   // During stance the sole goes back by exactly the distance travelled.
+   const drop=.932-.028*s;
+   b.pelvis.position.y=drop+.031+.093;
+   b.neck.rotation.y=reduced?0:Math.sin(time*.58)*.14;b.torso.rotation.x=.03*s+.20*work;
    for(const q of b.limbs){
-    const b0=beat+(q.a<0?Math.PI:0);
-    q.thigh.rotation.x=Math.sin(b0)*.47*s;q.shin.rotation.x=Math.max(0,Math.sin(b0+.69))*.64*s;
-    q.upper.rotation.x=-Math.sin(b0)*.31*s-work*(q.a>0?1.12:.45);
-    q.hand.rotation.x=.08+.21*work*Math.sin(time*6.6);
+    const t=(b.phase+(q.a<0?.5:0))%1,u=Math.max(0,t*2-1);
+    const reach=s*(t<.5?.26-t*1.04:.52*u*u*(3-2*u)-.26);
+    const scale=b.bot.scale.x,side=q.thigh.position.x,c=Math.cos(a.yaw),sn=Math.sin(a.yaw);
+    const groundY=R.terrain(a.x+scale*(side*c+reach*sn),a.z+scale*(reach*c-side*sn));
+    const offset=norm((groundY-b.bot.position.y)/scale,-.04,.1);
+    const y=drop-offset-s*.137*Math.sin(Math.PI*u),d=Math.hypot(y,reach);
+    const knee=Math.acos(norm((d*d-.493**2-.462**2)/(2*.493*.462),-1,1));
+    const hip=-Math.atan2(reach,y)-Math.atan2(.462*Math.sin(knee),.493+.462*Math.cos(knee));
+    q.thigh.rotation.x=hip;q.shin.rotation.x=knee;q.foot.rotation.x=-hip-knee;
+    q.upper.rotation.x=reach*1.21-work*(q.a>0?1.12:.45);
+    q.hand.rotation.x=.08+(reduced?0:.21*work*Math.sin(time*6.6));
    }
   }
   const t=v.dummy;dummy.visible=!!t;

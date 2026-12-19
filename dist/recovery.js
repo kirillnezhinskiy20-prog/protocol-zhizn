@@ -1037,6 +1037,25 @@ function build(T,scene,camera,{still=false}={}){
   piece(port,inlet,deep,0,0,.003,1,1,1,Math.PI/2);
   for(let i=-2;i<=2;i++)b(port,gunmetal,0,.0056*i,.007,.033-.004*Math.abs(i),.0025,.003,-.45);
  }
+ // P-02: replaceable ceramic shrouds on the hard mounting points.
+ const ceramicGuard=keep(new T.MeshPhysicalMaterial({
+  color:0x465b42,metalness:.39,roughness:.65,clearcoat:.22,clearcoatRoughness:.44,
+  map:scuffedShell,roughnessMap:finishMap,envMap:visorEnv,envMapIntensity:.54,
+  emissive:0x1d2b1d,emissiveIntensity:.21
+ }));
+ const shroud=prism([[-.089,-.035],[-.056,-.073],[.026,-.068],[.081,-.014],[.086,.041],[.043,.076],[-.058,.061],[-.091,.028]],.047,.008);
+ const cheekRail=prism([[-.023,-.067],[.002,-.071],[.036,-.007],[.041,.051],[.014,.069],[-.025,.046]],.029,.005);
+ const lip=prism([[-.141,-.002],[-.112,.033],[-.067,.049],[.067,.049],[.112,.033],[.141,-.002],[.078,.011],[-.078,.011]],.032,.004);
+ piece(headKit,lip,ceramicGuard,0,.082,.177,1,1,1,-.38).name='protocol-visor-baffle';
+ for(const side of [-1,1]){
+  piece(headKit,cheekRail,ceramicGuard,.148*side,.006,.136,.86,.98,.89,0,side*.71,-.34*side);
+  piece(headKit,flatBolt,steelTurned,side*.152,.035,.16,.012,.013,.012,Math.PI/2,.27*side);
+ }
+ const opticPod=new T.Group();headKit.add(opticPod);opticPod.position.set(-.186,.042,.087);
+ piece(opticPod,templeCase,darkElastomer,0,0,0,1.14,1.16,2);
+ piece(opticPod,templeCase,ceramicGuard,0,.006,.004,1.09,.98,2.1);
+ piece(opticPod,helmetFerrule,steelTurned,-.009,0,.028,.71,.64,.71,Math.PI/2);
+ piece(opticPod,inlet,accent,-.009,0,.032,.48,.58,.48,Math.PI/2);
  const placedHead=headKit.clone(true);placedHead.position.set(0,1.861,.064);mannequin.add(placedHead);
  helmetPickup.add(headKit);
 
@@ -1088,7 +1107,7 @@ function build(T,scene,camera,{still=false}={}){
   }
   b(mannequin,accent,side*.354,1.549,.179,.103,.012,.009,0,side*.24,-side*.45);
  }
- const smallPlate=piece(mannequin,plateFace,suitPlateMat,.132,1.420,.271,.061,.061,1,0,.33,-.045);
+ const smallPlate=piece(mannequin,plateFace,suitPlateMat,.147,1.420,.283,.061,.061,1,0,.33,-.045);
  smallPlate.name='eden-eva-service-id';
  const sealSeam=m(0x1d262b,.84,.05,.024);
  for(const side of [-1,1]){
@@ -1268,6 +1287,31 @@ function build(T,scene,camera,{still=false}={}){
   b(mannequin,i<4?accent:gunmetal,.05*Math.cos(a),1.332+.05*Math.sin(a),.271,.012,.005,.006,0,0,a);
  }
  for(let i=-3;i<=3;i++)b(mannequin,mineral,0,1.332+i*.009,.264,.063-.0033*i*i,.004,.006,-.4);
+ // Offset sampling head leaves the opposite shoulder free for the pack hoses.
+ const sampleHead=new T.Group();sampleHead.name='protocol-sampling-head';mannequin.add(sampleHead);
+ sampleHead.position.set(-.368,1.57,.196);sampleHead.rotation.z=.28;
+ piece(sampleHead,shroud,edgeAlloy,0,0,0,1.14,1.13,.97);
+ piece(sampleHead,shroud,ceramicGuard,0,.003,.012);
+ piece(sampleHead,helmetFerrule,steelTurned,-.021,.003,.043,1.53,1.22,1.53,Math.PI/2);
+ piece(sampleHead,inlet,visor,-.021,.003,.051,1.64,.8,1.64,Math.PI/2);
+ piece(sampleHead,inlet,accent,-.021,.003,.056,.72,1,.72,Math.PI/2);
+ for(let j=0;j<4;j++)b(sampleHead,deep,.042,.034-j*.014,.039,.037,.006,.006);
+ const shin=prism([[-.099,-.025],[-.047,-.053],[.068,-.052],[.099,-.024],[.102,.021],[.055,.046],[-.075,.046],[-.102,.011]],.032,.005);
+ for(const side of [-1,1]){
+  piece(mannequin,shroud,ceramicGuard,side*.149,1.414,.244,1.06,1.12,.52,0,side*.39,-side*.19);
+  piece(mannequin,shroud,ceramicGuard,side*.174,.62,.207,.96,.89,.76,.08,.19*side,-.16*side);
+  piece(mannequin,cheekRail,ceramicGuard,side*.414,1.097,.193,1.14,1.27,.68,.0,side*.21,side*.23);
+  piece(mannequin,shin,ceramicGuard,side*.169,.263,.273,1.06,.92,1.01,-.19);
+  for(let j=0;j<3;j++){
+   piece(mannequin,shin,j===1?edgeAlloy:ceramicGuard,side*.169,.361+.057*j,.187-.007*j,.84,.59,.78,-.32,.16*side);
+   b(mannequin,darkElastomer,side*.169+(j-1)*.067,.180,.281,.052,.054,.03);
+  }
+  for(const dx of [-.077,.077])piece(mannequin,flatBolt,steelTurned,side*.169+dx,.258,.294,.009,.007,.009,Math.PI/2);
+  piece(mannequin,shroud,ceramicGuard,side*.094,1.395,-.34,.83,1.68,.74);
+  for(let i=0;i<5;i++)b(mannequin,deep,side*.094,1.31+i*.026,-.363,.094,.009,.015,.15);
+ }
+ piece(mannequin,cheekRail,gunmetal,0,1.54,.242,.68,.83,.68);
+ for(let j=0;j<4;j++)b(mannequin,accent,0,1.501+j*.022,.258,.026,.014,.006);
  // Merge repeated parts into static GPU batches; changing the palette still
  // changes shared materials, not textures or per-frame mesh allocations.
  const gearBatch=new Map(),instancePose=new T.Object3D();
@@ -1295,6 +1339,8 @@ function build(T,scene,camera,{still=false}={}){
  let chosen='graphite';
  const applyFinish=()=>{
   const worn=optionState.wear;
+  ceramicGuard.map=worn?scuffedShell:paintedShell;
+  ceramicGuard.roughness=worn?.68:.53;ceramicGuard.needsUpdate=true;
   suit.bumpMap=finishMap;suit.bumpScale=worn?.008:.002;
   const [rough,metal,coat]=finishByColor[chosen];
   suit.roughnessMap=worn?finishMap:null;suit.roughness=Math.min(.91,rough+(worn?.17:0));
@@ -1787,6 +1833,14 @@ function build(T,scene,camera,{still=false}={}){
     piece(arm,screw08,steel,X+e*.013,y+.004,.069,.89,1,.89,Math.PI/2,e*.5);
    }
   }
+  const cheekCuff=prism([[-.018,-.054],[.013,-.064],[.022,-.031],[.019,.061],[-.011,.052],[-.023,.022]],.016,.0024);
+  for(const e of [-1,1]){
+   piece(arm,cheekCuff,ceramicGuard,e*.048,.033,.081,.87,1.19,.88,0,e*.39,-.06*e);
+   for(let j=0;j<3;j++)b(arm,ink13,e*.045,.051+j*.011,.091,.022,.004,.004,0,.32*e,.22*e);
+   piece(arm,screw08,steelTurned,e*.049,.013,.091,.82,.84,.82,Math.PI/2);
+  }
+  piece(arm,collar08,ceramicGuard,0,-.044,.081,.91,.77,.87,-.14);
+  piece(arm,metacarpal05,ceramicGuard,0,.21,.054,.82,.71,.59,-.23,0,.08*side);
   // The left gauntlet carries telemetry, the right a sealed mechanical catch.
   if(side<0){
    for(let i=0;i<6;i++){
@@ -1879,7 +1933,7 @@ function build(T,scene,camera,{still=false}={}){
   const edge=Math.hypot(Math.max(0,Math.abs(x+5.4)-1.15),Math.max(0,Math.abs(z-20)-.75));
   return Math.max(0,Math.min(1,(.83-edge)/.31));
  }
- function fieldFrame(visible,now=0,sway=0,reduced=still,step=0,settle=0){
+ function fieldFrame(visible,now=0,sway=0,reduced=still,step=0,settle=0,health=100,motion=null){
   fieldArms.visible=!!visible;
   if(!visible)return;
   const narrow=Math.max(0,Math.min(1,(1.27-camera.aspect)/.62));
@@ -1910,13 +1964,17 @@ function build(T,scene,camera,{still=false}={}){
    if(facing>0)clearance=Math.max(clearance,slow((1.38-dz189)/.65)*slow(facing/.55));
   }
   fieldArms.position.set(0,(reduced?0:Math.sin(now*.0018)*.003+Math.min(.012,Math.abs(sway)*.18))+.017*narrow-.074*clearance,.30*clearance);
+  const tilt=reduced||!motion?0:.029*motion.bank-.049*motion.turn;
+  const run=reduced||!motion?0:motion.run,back=reduced||!motion?0:motion.back;
+  fieldArms.rotation.set(.022*back-.049*run,tilt*.51,tilt);
+  fieldArms.position.x=-.19*tilt;
   for(const {arm,side,y} of fists05){
    const phase=reduced?0:Math.sin(now*.00165+.5*side);
    const travel15=reduced?0:Math.min(.034,Math.abs(sway))*side;
    arm.position.y=y+.005*phase+.69*travel15*Math.sin(step-.3);
    arm.position.z=(side<0?-.635:-.669)+1.08*travel15*Math.cos(step);
-   arm.position.y-=settle*.61;
-   arm.rotation.x=-1.02+phase*.019-.115*clearance-settle;
+   arm.position.y-=settle*.61+run*.036;
+   arm.rotation.x=-1.02+phase*.019-.115*clearance-settle+.097*run*Math.sin(step-.26)*side;
    arm.rotation.y=side*(.04+phase*.021+.073*clearance);
    arm.rotation.z=side*(.22+.012*phase)+travel15*Math.sin(step-.67)*.71;
   }
@@ -1930,7 +1988,9 @@ function build(T,scene,camera,{still=false}={}){
    layer.setMatrixAt(index,pose15.multiplyMatrices(turn15,rest));
    layer.instanceMatrix.needsUpdate=true;
   }
-  for(const m of fieldStatusMarks)m.visible=optionState.lights;
+  const bars=Math.ceil(Math.min(100,Math.max(0,health))*.06);
+  wristData.color.setHex(health<=25?0xff492b:health<=50?0xffaf35:0x48eaff);
+  fieldStatusMarks.forEach((m,i)=>{m.visible=optionState.lights&&(i===6||i<bars);});
  }
  function restCanopy(){
   alarmPanel('',0,true);

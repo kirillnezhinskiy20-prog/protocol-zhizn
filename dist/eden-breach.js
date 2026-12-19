@@ -587,6 +587,20 @@ function createIntruder(T){
  }
  cord(cage,ivory,[[0,1.428,.335],[0,1.21,.33],[0,1.007,.275],[0,.861,.222]],.039,.009,14);
  weld189(cage);weld189(face);weld189(haunch);
+ // Paired vibration sensors on the crown fold away during a strike.
+ const fans=[];
+ for(const side of [-1,1]){
+  const pivot=new T.Group();pivot.position.set(.131*side,.128,.004);
+  pivot.name='protocol-sensory-fan';head.add(pivot);fans.push(pivot);
+  for(let i=0;i<3;i++){
+   const h=.214-.031*i;
+   const petal=mantle(pivot,i===1?keratin:ridge,[[0,.013,0,.019],[.071,.041,.002,.023],[h*.82,.022,-.042,.017],[h,.001,-.077,.002]],.008);
+   petal.rotation.z=-side*(.42+.32*i);petal.position.y=-i*.028;
+   const vein=cord(pivot,eye,[[0,.019,.02],[side*.025,.083,.012],[side*.011,h*.74,-.014]],.005,.002,6);
+   vein.rotation.z=petal.rotation.z;vein.position.y=petal.position.y;
+   petal.userData.visualOnly=vein.userData.visualOnly=true;
+  }
+ }
  let last=null;
  function reachVisual(t,claw,plant=t,scan=0){
   arms[0].rotation.set(-.86*claw,0,-.24*claw);
@@ -624,6 +638,7 @@ function createIntruder(T){
   for(let i=0;i<2;i++){
    const sign=i===0?-1:1;
    spurs16[i].rotation.set(-.19*gape15,sign*(.09+.27*gape15),sign*(.08+alive15*.057*Math.sin(time*3+i)));
+   fans[i].rotation.set(-.6*alive15*(a.knock+Math.abs(a.attack)),a.scan*.31*alive15,sign*alive15*(.21*Math.sin(time*2.7+i)-gape15*.55));
    jaws15[i].rotation.set(-.16*gape15,sign*.71*gape15,sign*gape15);
    plates15[i].rotation.z=sign*(-.36+alive15*(a.breath*2.35-.092*a.attack));
    plates15[i].position.z=.215+alive15*(a.breath*.53+.008*a.knock);

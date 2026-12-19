@@ -6,7 +6,10 @@ const read=(k,f)=>{try{return JSON.parse(storage?.getItem(k))??f}catch{return f}
 const pref=read('eden-controls-and-mix',{}),prior=read('eden-genesis-archive-01',null),key='eden-other-world-01',rec=read(key,null);
 const allowed=prior?.format===1&&(prior.data?.crossed===true||prior.data?.phase==='crossed');
 const sound=(()=>{try{return storage?.getItem('eden-sound')!=='off'}catch{return true}})();
-const lo=matchMedia('(pointer:coarse)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||pref.reduce===true;
+const comfort=read('eden-accessibility-v1',{});
+const scale=Number.isFinite(comfort.scenePct)?Math.max(.65,Math.min(1,comfort.scenePct/100)):1;
+const lowPreset=(()=>{try{return storage?.getItem('eden-quality')==='low'}catch{return false}})();
+const lo=matchMedia('(pointer:coarse)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||pref.reduce===true||comfort.motion===true;
 const view=$('view'),minimap=$('map').getContext('2d'),jump=M.jumping(),bob=M.walkingView();
 let mode='menu',cam,renderer,art,dirty=true,last=0,now=0,yaw=0,pitch=0,entry=0,queue=[],expires=0,paintAt=0,target=null,walked=0,heardFauna=false;
 let ctx,wind,filt,ambience;
@@ -57,13 +60,13 @@ function emit(k,a){
  if(k==='beacon'){line('otherWorldBeacon');chime(261,372,.92,.07,null,'triangle');}
 }
 function resize(){
- if(!renderer)return;cam.aspect=innerWidth/Math.max(1,innerHeight);cam.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,lo?1.06:1.35));
+ if(!renderer)return;cam.aspect=innerWidth/Math.max(1,innerHeight);cam.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,(lo||lowPreset)?1.06:1.35)*scale);
  renderer.setSize(innerWidth,innerHeight,false);dirty=true;
 }
 function setup(){
- renderer=new T.WebGLRenderer({canvas:view,antialias:!lo,alpha:false});renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
+ renderer=new T.WebGLRenderer({canvas:view,antialias:!lo&&!comfort.skipMSAA,alpha:false});renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
  cam=new T.PerspectiveCamera(73,1,.05,214);cam.rotation.order='YXZ';
- art=host.EdenOtherWorldArt.mount(T,R,{low:lo,reduced});
+ art=host.EdenOtherWorldArt.mount(T,R,{low:lo||lowPreset,reduced,comfort});
  const start=g.snapshot().phase==='signal'?[R.stops.beacon.x,R.stops.beacon.z+3.1]:R.spawn;
  cam.position.set(start[0],R.height(...start)+1.66,start[1]);resize();
  host.addEventListener('resize',resize);

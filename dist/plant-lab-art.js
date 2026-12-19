@@ -91,7 +91,7 @@ function transferState(amount){
  return {remaining,sent,donorHeight:(lo+hi)*.5,mixture:baseMixture+sent/receiverArea};
 }
 const fullMixture=transferState(1).mixture;
-function build(T,scene,doc,{still=false}={}){
+function build(T,scene,doc,{still=false,compact=false}={}){
  const root=new T.Group();root.name='eden-room02-lab';scene.add(root);
  const trash=[],keep=o=>(trash.push(o),o),boxGeo=keep(new T.BoxGeometry(1,1,1)),paneGeo=keep(new T.PlaneGeometry(1,1));
  const stock=keep(new T.CylinderGeometry(1,1,1,18)),glassGeo=keep(new T.CylinderGeometry(1,1,1,22,1,true));
@@ -103,8 +103,10 @@ function build(T,scene,doc,{still=false}={}){
  }
  const cv=(w,h)=>{const a=doc.createElement('canvas');a.width=w;a.height=h;return a;};
  const random=(s)=>()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296),rng=random(8049);
+ const enamel=host.ProtocolArt?.maps(T,keep,false,compact?128:256);
  const frame=mat(0x788b91,.37,.53),shell=mat(0x91a7af,.53,.27),rubber=mat(0x172b32,.89),porcelain=mat(0xd1dde0,.44,.08);
- const rail=mat(0x233d44,.52,.33),copper=mat(0x748c9a,.48,.54),green=mat(0x6bbd92,.50,.1,.76),warm=mat(0x87c9f5,.45,.16,.73);
+ const rail=mat(0x233d44,.52,.33),copper=mat(0xb66a38,.49,.69),green=mat(0x6bbd92,.50,.1,.76),warm=mat(0x87c9f5,.45,.16,.73);
+ enamel?.apply(copper,.42);enamel?.apply(rail,.23);
  const glass=mat(0x91cfcb,.24,.14);glass.transparent=true;glass.opacity=.16;glass.depthWrite=false;glass.side=T.DoubleSide;
  const batches=new Map(),tmp=new T.Object3D();
  const batch=(g,m,x,y,z,w,h,d,rx=0,ry=0,rz=0)=>{
@@ -370,7 +372,7 @@ function build(T,scene,doc,{still=false}={}){
  // Use the actual six broad fixtures for glass and satin highlights.
  const deckLights=endBays.flatMap(z=>[-1,1].map(side=>new T.Vector3(side*3.13,lampY,z)));
  const finish=keep(new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-  uniforms:{guides:{value:[-2.20,2.20].map(x=>new T.Vector3(x,.46,17.598))},sources:{value:deckLights},spine:{value:endBays.map(z=>new T.Vector3(0,spineY,z))},captured:{value:new T.Matrix4()},reflectedFixtures:{value:null},reflectionOn:{value:0},reflectionStep:{value:new T.Vector2(1/320,1/180)},strength:{value:.65},guideOn:{value:0},cold:{value:new T.Color(0xc1f3eb)},warm:{value:new T.Color(0xd4ecff)},low:{value:0}},
+  uniforms:{guides:{value:[-2.20,2.20].map(x=>new T.Vector3(x,.46,17.598))},sources:{value:deckLights},spine:{value:endBays.map(z=>new T.Vector3(0,spineY,z))},captured:{value:new T.Matrix4()},reflectedFixtures:{value:null},reflectionOn:{value:0},reflectionStep:{value:new T.Vector2(1/320,1/180)},strength:{value:.65},guideOn:{value:0},cold:{value:new T.Color(0xc1f3eb)},warm:{value:new T.Color(0xff9440)},low:{value:0}},
   vertexShader:'uniform mat4 captured;varying vec3 p;varying vec4 projected;void main(){vec4 w=modelMatrix*vec4(position,1.);p=w.xyz;projected=captured*w;gl_Position=projectionMatrix*viewMatrix*w;}',
   fragmentShader:`varying vec3 p;varying vec4 projected;uniform sampler2D reflectedFixtures;uniform vec2 reflectionStep;uniform vec3 sources[6],spine[3],guides[2],cold,warm;uniform float strength,low,guideOn,reflectionOn;
   void main(){
@@ -397,6 +399,11 @@ function build(T,scene,doc,{still=false}={}){
    }
    float taskTravel=2.904/max(.11,reflected.y);
    vec2 taskHit=p.xz+reflected.xz*taskTravel;
+   // The shielded thermal line runs parallel to the cold ceiling strips.
+   vec2 duct=p.xz+reflected.xz*(2.62/max(.11,reflected.y));
+   float ends=smoothstep(17.60,18.05,duct.y)*(1.-smoothstep(25.15,25.55,duct.y));
+   float along=abs(duct.x-2.84+.018*sin(p.z*92.));
+   color+=vec3(1.,.345,.077)*ends*exp(-along*(3.7+polish*2.7))*fresnel*.87;
    vec2 taskDelta=vec2(abs(taskHit.x)-1.04,clamp(floor((taskHit.y-18.79)/2.46+.5),0.,2.)*2.46+18.79-taskHit.y);
    vec2 taskRim=max(abs(taskDelta)-vec2(.17,.57),0.);
    float taskGlint=exp(-dot(taskRim,taskRim)/(.035+.005*taskTravel));
@@ -1804,7 +1811,7 @@ function build(T,scene,doc,{still=false}={}){
    float haze=core*fade*(.033+.042*air)*drift;
    gl_FragColor=vec4(tint,haze);
   }`}));
- const benchHaze=keep(lightMat.clone());benchHaze.uniforms.tint.value.setHex(labPalette.structuralIce);
+ const benchHaze=keep(lightMat.clone());benchHaze.uniforms.tint.value.setHex(0xff9849);
  function fixtureShaft(name,m,side){
   const source=new T.Vector3(side*3.13,lampY,endBays[1]);
   const end=new T.Vector3(side*4.29,.83,endBays[1]+.32);
@@ -1814,6 +1821,96 @@ function build(T,scene,doc,{still=false}={}){
   o.userData.source=source.toArray();o.userData.end=end.toArray();
   return o;
  }
+ // Heat recovery circuit. All traversing runs are above head clearance.
+ const hot=keep(new T.MeshBasicMaterial({color:0xff2304,toneMapped:false})),lined=mat(0x263336,.67,.47,.03);
+ enamel?.apply(lined,.34);
+ const ax=Math.PI/2,ring02=keep(new T.TorusGeometry(1,.071,6,36));
+ const ducts=pressureProfile([[-.21,-.064],[-.17,-.106],[.153,-.106],[.205,-.05],[.205,.081],[-.21,.081]],.086,.008);
+ const armature=pressureProfile([[-.54,0],[-.45,-.093],[-.21,-.18],[.23,-.18],[.47,-.075],[.52,.02],[.48,.093],[-.51,.086]],.082,.013);
+ for(const side of [-1,1]){
+  const X=side*2.84;
+  for(let j=0;j<3;j++){
+   const x=X+side*(j-1)*.233,r=j===1?.103:.067;
+   const y=j===1?2.685:2.732;
+   batch(stock,j===1?(side>0?hot:coolLens):j===0?copper:lined,x,y,21.56,r,7.72,r,ax);
+   for(let i=0;i<17;i++){
+    const z=17.79+i*.464;
+    batch(stock,i%4?frame:lined,x,y,z,r+.016,i%4?.032:.114,r+.016,ax);
+   }
+  }
+  for(const z of [18.64,20.78,23.05,25.39]){
+   batch(armature,lined,X,2.686,z,1,1,1);
+   for(const a of [-1,1]){
+    box(frame,X+a*.365,2.836,z+.04,.066,.26,.085);
+    batch(stock,copper,X+a*.372,2.673,z+.097,.037,.026,.037,ax);
+   }
+   box(side>0?hot:coolLens,X,2.573,z+.086,.301,.02,.018);
+  }
+  if(side>0){
+   for(let j=0;j<16;j++){
+    const z=17.97+j*.463;
+    box(lined,X,2.569,z,.129,.054,.369);
+    box(hot,X,2.54,z,.094,.014,.319);
+    box(hot,X-.068,2.554,z,.009,.025,.319);
+   }
+  }
+  for(const a of [-1,1]){
+   const x=X+a*.131;
+   railCurve([[x,2.716,17.756],[x,2.716,17.685],[x,2.17,17.64],[x+side*.071,1.97,17.64],[x+side*.071,.29,17.64],[x+side*.1,.23,17.52]],.058,copper,true);
+   for(const y of [.42,1.31,2.27])box(lined,x+(y<2?side*.071:0),y,17.646,.165,.078,.172);
+  }
+  for(let j=0;j<7;j++)box(side>0?hot:coolLens,X+side*.067,.56+j*.095,17.65,.046,.048,.045);
+  // Service raceway and interrupted edge markings alongside the drains.
+  for(let j=0;j<6;j++){
+   const z=17.86+j*tileZ;
+   box(lined,side*1.83,.015,z,.191,.011,1.368);
+   for(let t=-2;t<=2;t++)box(t===0?edgeSteel:warmGuard,side*1.83,.022,z+t*.15,.148,.005,.069,0,-.57*side);
+  }
+ }
+ const rotorBlade=pressureProfile([[.04,-.033],[.208,-.092],[.305,-.031],[.31,.064],[.16,.037],[.056,.059]],.014,.004);
+ const rotors=[];
+ for(const [x,y] of [[-3.86,2.16],[3.86,1.55]]){
+  batch(stock,rubber,x,y,17.642,.376,.05,.376,ax);
+  batch(ring02,edgeSteel,x,y,17.70,.362,.362,.29);
+  batch(ring02,x>0?hot:coolLens,x,y,17.699,.316,.316,.09);
+  const impeller=keep(new T.InstancedMesh(rotorBlade,frame,8));root.add(impeller);
+  impeller.name='lab02-extractor';impeller.position.set(x,y,17.679);impeller.frustumCulled=false;
+  for(let j=0;j<8;j++){
+   tmp.position.set(0,0,0);tmp.scale.set(1,1,1);tmp.rotation.set(.16,0,j*Math.PI/4,'ZXY');
+   tmp.updateMatrix();impeller.setMatrixAt(j,tmp.matrix);
+  }
+  tmp.rotation.order='XYZ';rotors.push(impeller);
+  batch(stock,copper,x,y,17.72,.083,.061,.083,ax);
+  for(let j=1;j<=3;j++)batch(ring02,lined,x,y,17.737,.084*j,.084*j,.14);
+  for(let j=0;j<3;j++)box(lined,x,y,17.738,.019,.72,.025,0,0,j*Math.PI/3);
+ }
+ // Bench-mounted dosing pumps, with return lines, gaskets and a working pressure wheel.
+ const pumps=[];
+ for(const s of [-1,1]){
+  const x=mixX+s*.699,z=mixZ+.339,y=.831;
+  batch(ducts,lined,x,y,z-.061,.68,1,.95);
+  batch(stock,rubber,x,y,z+.035,.087,.033,.087,ax);
+  batch(ring02,copper,x,y,z+.055,.087,.087,.09);
+  const wheel=new T.Group();wheel.name='lab02-feed-wheel';wheel.position.set(x,y,z+.058);
+  root.add(wheel);pumps.push(wheel);
+  const roller=keep(new T.InstancedMesh(stock,brushed,3));roller.frustumCulled=false;wheel.add(roller);
+  for(let j=0;j<3;j++){
+   const a=j*2*Math.PI/3;
+   tmp.position.set(.051*Math.sin(a),.051*Math.cos(a),0);tmp.rotation.set(ax,0,0);
+   tmp.scale.set(.019,.028,.019);tmp.updateMatrix();roller.setMatrixAt(j,tmp.matrix);
+  }
+  railCurve([[x,y-.08,z],[x,y-.17,z-.026],[x-s*.18,y-.22,z-.04],[x-s*.27,.73,z-.175],[x-s*.27,1.04,z-.175]],.014,copper,true);
+  for(const h of [1.124,1.267,1.41,1.553]){
+   const px=mixX+s*.695;
+   box(edgeSteel,px,h,mixZ-.288,.122,.019,.027);
+   batch(stock,copper,px,h,mixZ-.267,.018,.032,.018,ax);
+  }
+  for(const q of [-1,1]){
+   const px=mixX+s*.516+q*.096;
+   batch(stock,brushed,px,1.127,mixZ+.136,.014,.078,.014);
+  }
+ }
+ let feedPhase=0,airPhase=0;
  joinSupplyRuns();
  const shafts=[fixtureShaft('lab02-grow-haze',lightMat,-1),fixtureShaft('lab02-bench-haze',benchHaze,1)];
  const motesGeo=keep(new T.BufferGeometry()),moteXYZ=[];
@@ -1883,13 +1980,29 @@ function build(T,scene,doc,{still=false}={}){
  function tick(time,preset,camera,lit=false,dark=false,water=false,filtered=false,wake=0,dialog=false,work={}){
   root.visible=work.sector!==false&&(!camera||camera.position.z>14&&camera.position.z<29.4);
   if(!root.visible)return;
-  if(preset!==quality){quality=preset;finish.uniforms.low.value=preset==='low'?1:0;finish.uniforms.strength.value=preset==='low'?.67:preset==='high'?.95:.84;shafts.forEach((s,i)=>s.visible=!still&&(preset==='high'||preset==='medium'&&i===0));}
+  const previousMotion=still;
+  still=work.reduced??still;
+  if(preset!==quality||previousMotion!==still){quality=preset;finish.uniforms.low.value=preset==='low'?1:0;finish.uniforms.strength.value=preset==='low'?.67:preset==='high'?.95:.84;shafts.forEach((s,i)=>s.visible=!still&&(preset==='high'||preset==='medium'&&i===0));}
   finishSelect?.(preset,!!(work.lit??lit));
-  motes.visible=!still&&quality==='high'&&!!work.orbital;
+  motes.visible=!work.lessDust&&!still&&quality==='high'&&!!work.orbital;
   motesMat.uniforms.time.value=time*.001;
   finish.uniforms.guideOn.value=work.orbital?1:0;
   const field=work.roomLighting;
   const dt=lastGlow===null?0:Math.min(.09,Math.max(0,(time-lastGlow)*.001));lastGlow=time;
+  for(const pump of pumps){
+   const p=camera?.position;
+   pump.visible=preset!=='low'||!Number.isFinite(p?.x)||!Number.isFinite(p?.y)||pump.position.distanceToSquared(p)<20;
+  }
+  if(!still){
+   const activeFlow=work.kind==='filter'||work.kind==='add'&&(!work.manualPour||work.manualPour.stream>0);
+   if(activeFlow)feedPhase+=dt*5.2;
+   airPhase+=dt*(field?.gain??1)*1.74;
+   for(let i=0;i<2;i++){
+    rotors[i].rotation.z=airPhase*(i?1:-.87);
+    pumps[i].rotation.z=feedPhase*(i?1:-1);
+
+   }
+  }
   if(field){
    roomGlow.setHex(field.colors[1]).multiplyScalar(.50+.50*field.gain);
    lenses.color.lerp(roomGlow,still?1:1-Math.exp(-dt*5.2));

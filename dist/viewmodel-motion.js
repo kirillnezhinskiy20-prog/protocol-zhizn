@@ -12,7 +12,7 @@ function pose({phase=0,clock=0,aim=0,recoil=0,raising=0,run=false,charge=0,reduc
  const raise=smooth(raising),service=charge?smooth(charge/.24)*(1-smooth((charge-.66)/.34)):0;
  return {
   x:.24*stride-.065*service,
-  y:idle-Math.abs(stride)*.24-(run?.051:0)*(1-aim)-.128*raise-(reduced?.02:.11)*service,
+  y:idle-Math.abs(stride)*.24-(.051*clamp(+run))*(1-aim)-.128*raise-(reduced?.02:.11)*service,
   z:.076*kick-.008*settle+.042*service,
   pitch:reduced?0:-.063*kick+.008*settle-.24*raise-.32*service,
   yaw:reduced?0:.14*service,
@@ -22,6 +22,23 @@ function pose({phase=0,clock=0,aim=0,recoil=0,raising=0,run=false,charge=0,reduc
   contact:charge?smooth((charge-.28)/.16)*(1-smooth((charge-.66)/.24)):0
  };
 }
-host.EdenViewMotion={pose,smooth};
+// Secondary mass stays separate from the gameplay camera and weapon rays.
+function inertia(){
+ const state={bank:0,turn:0,run:0,back:0};
+ let previous;
+ return function step(dt,yaw,dx,dz,running,reduce=false){
+  const turn=previous===undefined?0:Math.atan2(Math.sin(yaw-previous),Math.cos(yaw-previous));
+  previous=yaw;
+  const span=Math.min(.10,Math.max(1/240,dt)),lerp=(x,y,k)=>reduce?0:x+(y-x)*(-Math.expm1(-span*k));
+  const lateral=(dx*Math.cos(yaw)-dz*Math.sin(yaw))/span;
+  const forward=-(dx*Math.sin(yaw)+dz*Math.cos(yaw))/span;
+  state.bank=lerp(state.bank,Math.max(-1,Math.min(1,lateral/4.5)),11);
+  state.turn=lerp(state.turn,Math.max(-1,Math.min(1,turn/span*.29)),15);
+  state.run=lerp(state.run,running?clamp(forward/5):0,8);
+  state.back=lerp(state.back,clamp(-forward/4.5),12);
+  return state;
+ };
+}
+host.EdenViewMotion={pose,smooth,inertia};
 if(typeof module==='object'&&module.exports)module.exports=host.EdenViewMotion;
 })(typeof window==='undefined'?globalThis:window);

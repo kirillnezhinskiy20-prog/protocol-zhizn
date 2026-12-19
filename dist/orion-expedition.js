@@ -6,7 +6,10 @@ const read=(k,f)=>{try{return JSON.parse(storage?.getItem(k))??f}catch{return f}
 const pref=read('eden-controls-and-mix',{}),prior=read('eden-other-world-01',null),key='eden-orion-expedition-01',rec=read(key,null);
 const allowed=prior?.format===1&&prior.data?.phase==='signal';
 const sound=(()=>{try{return storage?.getItem('eden-sound')!=='off'}catch{return true}})();
-const lo=matchMedia('(pointer:coarse)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||pref.reduce===true;
+const comfort=read('eden-accessibility-v1',{});
+const scale=Number.isFinite(comfort.scenePct)?Math.max(.65,Math.min(1,comfort.scenePct/100)):1;
+const lowPreset=(()=>{try{return storage?.getItem('eden-quality')==='low'}catch{return false}})();
+const lo=matchMedia('(pointer:coarse)').matches,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||pref.reduce===true||comfort.motion===true;
 const view=$('view'),minimap=$('map').getContext('2d'),jump=M.jumping(),bob=M.walkingView();
 let mode='menu',cam,renderer,art,dirty=true,last=0,now=0,yaw=0,pitch=0,paintAt=0,target=null,walked=0,lastReport=0;
 let ctx,wind,filt,ambience,dialog=null,sensor=null,tool,toolGlow,kick=0;
@@ -51,7 +54,7 @@ function emit(k,a){
  if(k==='pulse'){art?.pulse(a);kick=.072;chime(360,109,.18,.095,'triangle');}
 }
 function resize(){
- if(!renderer)return;cam.aspect=innerWidth/Math.max(1,innerHeight);cam.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,lo?1.07:1.34));
+ if(!renderer)return;cam.aspect=innerWidth/Math.max(1,innerHeight);cam.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,(lo||lowPreset)?1.07:1.34)*scale);
  renderer.setSize(innerWidth,innerHeight,false);dirty=true;
 }
 function instrument(){
@@ -77,9 +80,9 @@ function instrument(){
  return group;
 }
 function setup(){
- renderer=new T.WebGLRenderer({canvas:view,antialias:!lo,alpha:false});renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
+ renderer=new T.WebGLRenderer({canvas:view,antialias:!lo&&!comfort.skipMSAA,alpha:false});renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
  cam=new T.PerspectiveCamera(73,1,.05,159);cam.rotation.order='YXZ';
- art=host.EdenOrionExpeditionArt.mount(T,R,doc,{low:lo,reduced});art.scene.add(cam);tool=instrument();
+ art=host.EdenOrionExpeditionArt.mount(T,R,doc,{low:lo||lowPreset,reduced,comfort});art.scene.add(cam);tool=instrument();
  const state=g.snapshot(),p=state.gear?[0,-56.51]:state.entry?[0,-10.51]:R.spawn;
  cam.position.set(p[0],R.terrain(...p)+1.66,p[1]);resize();
  host.addEventListener('resize',resize);

@@ -1,31 +1,12 @@
 /* The other world: mineral basins, floating land masses, bioluminescent reed beds and silent animals. */
 (function(host){
 'use strict';
-function mount(T,R,{low=false,reduced=false}={}){
+function mount(T,R,{low=false,reduced=false,comfort={}}={}){
  const scene=new T.Scene(),fog=new T.FogExp2(0x30264b,.0096);scene.background=new T.Color(0x221b45);scene.fog=fog;
  const hemi=new T.HemisphereLight(0xb9c6f7,0x42304a,.79),key=new T.DirectionalLight(0xc9bbfa,.95);key.position.set(-38,49,-109);scene.add(hemi,key);
  const blue=new T.DirectionalLight(0x607ebe,.44);blue.position.set(45,12,25);scene.add(blue);
  const glow=(c,b=.42,r=.42)=>new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:b,roughness:r,metalness:.18});
  const dark=(c,r=.68)=>new T.MeshStandardMaterial({color:c,roughness:r});
- const shaderSky=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{time:{value:0}},vertexShader:`
-  varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
- `,fragmentShader:`
-  varying vec3 v;uniform float time;
-  float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-  float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
-  void main(){vec3 d=normalize(v);float h=clamp(.19+1.12*d.y,0.,1.);
-  vec3 c=mix(vec3(.24,.18,.36),vec3(.039,.032,.14),h);
-  vec2 q=vec2(atan(d.x,-d.z),d.y);float clouds=noise(vec2(q.x*2.7,q.y*8.)+vec2(time*.013,0.))*.66+noise(q*17.)*.34;
-  c+=mix(vec3(.21,.089,.29),vec3(.045,.15,.25),smoothstep(.15,.83,clouds))*clouds*(1.-h)*.60;
-  float band=exp(-abs(q.y-.29-.11*sin(q.x*1.6)-.028*sin(q.x*9.))*13.);
-  c=mix(c,vec3(.17,.34,.44),band*clouds*.51);vec2 st=q*180.;c+=step(.994,hash(floor(st)))*exp(-23.*distance(fract(st),vec2(.5)))*max(0.,h)*1.5;
-  float planet=acos(clamp(dot(normalize(vec3(-.44,.37,-.84)),d),-1.,1.));float disc=1.-smoothstep(.168,.171,planet);
-  vec3 sphere=mix(vec3(.089,.12,.31),vec3(.49,.49,.79),clamp(.5+(d.x+.44)*3.1+(d.y-.37)*1.62,0.,1.));
-  sphere+=.07*noise(q*42.)+.025*sin(q.y*245.+5.*noise(q*19.));c=mix(c,sphere,disc*.87);c+=exp(-abs(planet-.171)*73.)*.11;
-  gl_FragColor=vec4(c,1.);
-  #include <encodings_fragment>
- }`});
- const sky=new T.Mesh(new T.SphereGeometry(195,40,28),shaderSky);sky.renderOrder=-10;scene.add(sky);
  const ground=new T.PlaneGeometry(R.bounds.x1-R.bounds.x0+40,R.bounds.z1-R.bounds.z0+40,low?121:163,low?139:184);ground.rotateX(-Math.PI/2);
  ground.translate((R.bounds.x0+R.bounds.x1)*.5,0,(R.bounds.z0+R.bounds.z1)*.5);
  const pos=ground.getAttribute('position'),cols=new Float32Array(pos.count*3),c=new T.Color(),
@@ -48,10 +29,11 @@ function mount(T,R,{low=false,reduced=false}={}){
   diffuseColor.rgb*=(.86+grain+.11*abs(sin(w.x*.9+w.y*1.22+cos(w.y*.41)*3.1)));
   `);
  };
- scene.add(new T.Mesh(ground,terrainMat));
- const rockMat=dark(0x5c536f,.94),slate=dark(0x40394e,.88),mineral=glow(0x7f7cdc,.31,.31),waterline=glow(0x447f98,.38),indigo=glow(0x5470cf,.47),
+ const bed=new T.Mesh(ground,terrainMat);scene.add(bed);
+ const rockMat=dark(0x5c536f,.94),slate=dark(0x40394e,.88),mineral=glow(0xbd732f,.46,.31),waterline=glow(0x447f98,.38),indigo=glow(0xc9793a,.42),
   veins=glow(0x5aadbd,.43),stem=dark(0x315e6e,.77),scar=dark(0x50456d), leafDark=dark(0x426576,.73),leafGlow=glow(0x55a9a9,.12,.65);
  const strata=new T.MeshStandardMaterial({vertexColors:true,roughness:.86,metalness:.15,flatShading:false});
+ const weather=host.ProtocolArt.climate(T,scene,R,bed,[rockMat,slate,strata],{warm:true,low,reduced,comfort});
  const geos=[],floating=[],plants=[],fauna=new Map();let seq=742288;
  const random=()=>{seq=(Math.imul(seq,1664525)+1013904223)|0;return(seq>>>0)/4294967296};
  const cache=(g)=>(geos.push(g),g);
@@ -64,16 +46,17 @@ function mount(T,R,{low=false,reduced=false}={}){
   return mesh(p,g,mat);
  }
  function stoneProfile(floating=false){
-  const count=low?11:21,profile=floating?[[.04,-1.7],[.39,-1.02],[.68,-.58],[1,-.28],[1.02,.08],[.92,.17],[.66,.25],[.03,.22]]:[[.18,-.21],[.84,-.13],[1.04,.17],[.91,.54],[.74,.94],[.46,1.01],[.12,.96]];
-  const xyz=[],color=[],tris=[],pal=[0x302b46,0x8c7597,0x53476a,0x706192,0x4c446a];
+  const count=low?13:29,profile=floating?[[.04,-1.7],[.39,-1.02],[.68,-.58],[1,-.28],[1.02,.08],[.92,.17],[.66,.25],[.03,.22]]:[[.18,-.21],[.84,-.13],[1.04,.17],[.91,.54],[.74,.94],[.46,1.01],[.12,.96]];
+  const xyz=[],color=[],rockUV=[],tris=[],pal=[0x433434,0xd3ab85,0x886141,0x9b785e,0x594238];
   const phase=random()*9,a1=.17+random()*.18;
   for(let i=0;i<profile.length;i++)for(let j=0;j<=count;j++){
    const a=j/count*Math.PI*2,[r,h]=profile[i],f=1+a1*Math.sin(a*3+phase)+.093*Math.cos(a*7+i*.48);
+   rockUV.push(j/count*4,h*2.35);
    xyz.push(Math.cos(a)*r*f,h+(.12*Math.sin(a*4-.22*i)+.055*Math.cos(a*5+i))*r,Math.sin(a)*r*f);
    c.set(pal[(i+(j%8===0?1:0))%pal.length]).multiplyScalar(.89+.25*random()).toArray(color,color.length);
    if(i&&j<count){const k=i*(count+1)+j,l=k-(count+1);tris.push(l,k,l+1,l+1,k,k+1);}
   }
-  const g=cache(new T.BufferGeometry());g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));g.setAttribute('color',new T.Float32BufferAttribute(color,3));g.setIndex(tris);g.computeVertexNormals();return g;
+  const g=cache(new T.BufferGeometry());g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));g.setAttribute('uv',new T.Float32BufferAttribute(rockUV,2));g.setAttribute('color',new T.Float32BufferAttribute(color,3));g.setIndex(tris);g.computeVertexNormals();return g;
  }
  const rockShapes=Array.from({length:6},()=>stoneProfile()),islandShapes=Array.from({length:7},()=>stoneProfile(true));
  for(const [i,[x,z,w,stretch,h]] of R.boulders.entries()){
@@ -83,8 +66,8 @@ function mount(T,R,{low=false,reduced=false}={}){
  }
  for(const [i,q] of R.stones.entries()){
   const p=new T.Group();p.position.set(q.x,q.y,q.z);p.rotation.y=q.tilt;scene.add(p);
-  mesh(p,islandShapes[i%7],strata,0,0,0,q.size,q.size*.90,q.size*.77);
-  mesh(p,islandShapes[(i+2)%7],slate,q.size*.53,-q.size*.50,-q.size*.24,q.size*.41,q.size*.55,q.size*.41);
+  mesh(p,islandShapes[i%7],strata,0,0,0,q.size*.74,q.size*.70,q.size*.55);
+  mesh(p,islandShapes[(i+2)%7],slate,q.size*.34,-q.size*.50,-q.size*.24,q.size*.41,q.size*.55,q.size*.41);
   if(i%3===0)spine([[q.size*.51,q.size*.06,.3],[q.size*.58,-q.size*.27,.42],[q.size*.46,-q.size*.68,.55],[q.size*.22,-q.size*1.19,.67]],q.size*.026,veins,p);
   floating.push({p,q});
  }
@@ -97,8 +80,9 @@ function mount(T,R,{low=false,reduced=false}={}){
   const g=cache(new T.BufferGeometry());g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();return g;
  }
  const crystal=crystalGeo(),crystalMat=[mineral,indigo,waterline],reedShapes=[];
- for(let i=0;i<4;i++){
-  const g=cache(new T.PlaneGeometry(1,1,low?4:6,low?12:19)),p=g.getAttribute('position');
+ for(let i=0;i<5;i++){
+  // The fifth profile is only used for ground cover below ankle height.
+  const g=cache(new T.PlaneGeometry(1,1,i===4?2:low?4:6,i===4?(low?4:7):low?12:19)),p=g.getAttribute('position');
   for(let k=0;k<p.count;k++){
    const x=p.getX(k),t=p.getY(k)+.5,b=Math.pow(Math.max(.005,Math.sin(Math.PI*t)),.71);
    p.setXYZ(k,x*b*(1+.11*Math.cos(37*t+i)),t,Math.sin(t*1.3)*t*(.94+i*.11)+.24*(1-Math.abs(x)*2)*b);
@@ -117,7 +101,7 @@ function mount(T,R,{low=false,reduced=false}={}){
   return q;
  }
  // Tufts follow the flow of the ground, leaving the worn path legible.
- const tuftN=low?630:1210,tuft=new T.InstancedMesh(reedShapes[1],leafDark,tuftN),bolt=new T.Object3D();
+ const tuftN=low?630:1210,tuft=new T.InstancedMesh(reedShapes[4],leafDark,tuftN),bolt=new T.Object3D();
  for(let i=0;i<tuftN;i++){
   const g=Math.floor(i/16),a=g*2.39996,rr=2.7+Math.sin(g*1.63)*2.7+(g%5)*.49;
   const z=13-g/(tuftN/16)*126+Math.sin(g*1.28)*5.3,x=Math.sin(a)*31+Math.sin(z*.067)*10.4;
@@ -172,6 +156,7 @@ function mount(T,R,{low=false,reduced=false}={}){
  for(let i=0;i<dustSize;i++){pollen[i*3]=(random()-.5)*115;pollen[i*3+2]=20-random()*132;pollen[i*3+1]=R.height(pollen[i*3],pollen[i*3+2])+random()*23;}
  pollenBase.set(pollen);
  const dust=cache(new T.BufferGeometry()),dp=new T.BufferAttribute(pollen,3);dust.setAttribute('position',dp);
+ if(comfort.lessDust)dust.setDrawRange(0,Math.ceil(dustSize/4));
  const dots=new T.Points(dust,new T.PointsMaterial({color:0xb8c9ec,size:low?.068:.12,transparent:true,opacity:.38,depthWrite:false}));scene.add(dots);
  function buildAnimal(a){
   const m=a.kind==='glider',p=new T.Group(),body=new T.Group();scene.add(p);p.add(body);
@@ -215,7 +200,7 @@ function mount(T,R,{low=false,reduced=false}={}){
   return {p,body,parts,m};
  }
  function tick(cam,time,data){
-  sky.position.copy(cam.position);shaderSky.uniforms.time.value=reduced?0:time;
+  weather(time);
   for(const {p,q} of floating)if(!reduced){p.position.y=q.y+Math.sin(time*.23+q.tilt)*.58;p.rotation.z=Math.sin(time*.14+q.tilt)*.042;}
   if(!reduced){for(const {p,a} of plants)p.rotation.z=Math.sin(time*.93+a)*.036;
    const shift=time*.37;if(Math.floor(time*25)!==tick.last){
@@ -225,7 +210,8 @@ function mount(T,R,{low=false,reduced=false}={}){
   }
   for(const a of data.fauna){
    let p=fauna.get(a.id);if(!p){p=buildAnimal(a);fauna.set(a.id,p);}
-   p.p.position.set(a.x,a.y,a.z);p.p.rotation.y=a.direction;
+   const y=a.y??(R.height(a.x,a.z)+(p.m?1.7+.24*Math.sin(a.phase*2):0));
+   p.p.position.set(a.x,y,a.z);p.p.rotation.y=a.direction;
    const t=time*(p.m?3.5:6.4)+a.phase;
    p.body.rotation.x=p.m?Math.sin(t*.43)*.071:Math.cos(t*2)*a.pace*.049;
    p.body.position.y=p.m?0:(a.hidden*-.11+Math.sin(t*2)*.037*a.pace);
