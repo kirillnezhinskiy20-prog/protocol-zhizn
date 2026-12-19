@@ -11,6 +11,8 @@ function mount(T,R,doc,{low=false,reduced=false,base}={}){
   glass:new T.MeshPhysicalMaterial({color:0x9ac4d7,opacity:.27,transparent:true,roughness:.27,metalness:.25,depthWrite:false,clearcoat:.6}),
   light:new T.MeshPhysicalMaterial({color:0xb1b5d8,emissive:0x7d57a4,emissiveIntensity:.3,roughness:.48,metalness:.1,opacity:.81,transparent:true,depthWrite:false}),
   patient:standard(0xa8a8b8,.71,.04),skin:standard(0xb58978,.74,.03),ghost:new T.MeshBasicMaterial({color:0x2a233e,transparent:true,opacity:.0,depthWrite:false})};
+ const micro=host.Lumen?.surface(T,'alloy',low);
+ for(const layer of Object.values(m))if(layer.isMeshStandardMaterial&&!layer.transparent)micro?.apply(layer,.015);
  const unit=new T.BoxGeometry(1,1,1),cyl=new T.CylinderGeometry(.50,.50,1,low?12:22),ball=new T.SphereGeometry(1,low?10:17,low?7:13),
       coil=new T.TorusGeometry(1,.039,8,low?35:65),oct=new T.IcosahedronGeometry(1,0),temp=new T.Object3D(),bat=new Map(),dials=[];
  function mesh(p,key,g,x=0,y=0,z=0,w=1,h=1,d=1,rx=0,ry=0,rz=0){

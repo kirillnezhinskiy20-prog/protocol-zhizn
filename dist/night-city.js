@@ -106,9 +106,11 @@ function resize(){
  if(!renderer)return;cam.aspect=innerWidth/Math.max(1,innerHeight);cam.updateProjectionMatrix();
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,low?1.08:1.42));renderer.setSize(innerWidth,innerHeight,false);resizeFrame=true;
 }
+let finishPass;
 function setup(){
  renderer=new T.WebGLRenderer({canvas:view,antialias:!low,alpha:false,powerPreference:'high-performance'});
  renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;
+ finishPass=host.Lumen?.pipeline(T,renderer,low);
  const phase=E.clean(combatRecord?.data).phase;
  const prior=route.snapshot().checkpoint,moved=phase!=='quiet'&&phase!=='clear',fallback=host.EdenNightCityCombat.checkpoints[phase]||R.spawn;
  const [x,z]=moved||!R.canEnter(...prior,.32,phase==='clear',phase==='clear',route.snapshot().depotOpen)?fallback:prior;
@@ -342,6 +344,8 @@ function frame(stamp){
   cityPet?.tick(dt,{still:reduced,eva:!$('subtitle').hidden,quiet:pressure<=0,input:Math.hypot(ax.x,ax.z)>.1,playerJump:echoJump});
   echoJump=false;
  }
- const cityFlags=route.snapshot();art.tick(cam,now,dt,{...combat.access(),cacheOpen:cityFlags.cacheOpen,cacheTaken:cityFlags.cacheTaken});renderer.render(art.scene,cam);
+ const cityFlags=route.snapshot();art.tick(cam,now,dt,{...combat.access(),cacheOpen:cityFlags.cacheOpen,cacheTaken:cityFlags.cacheTaken});
+ if(finishPass)finishPass.draw(art.scene,cam,dt);
+ else renderer.render(art.scene,cam);
 }
 })(window,document);

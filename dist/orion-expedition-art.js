@@ -13,12 +13,14 @@ function mount(T,R,doc,{low=false,reduced=false,comfort={}}={}){
   rubber:sm(0x30363b,.84,.12),cam:sm(0x557683,.35,.55),warm:light(0xf6c288),azure:light(0x8eddf3),fuchsia:light(0xcda1f4),
   red:light(0xefa364),dim:light(0x563d93),clear:new T.MeshPhysicalMaterial({color:0x9dc6d8,transparent:true,opacity:.27,depthWrite:false,roughness:.27,metalness:.22,clearcoat:.65})};
  const unit=new T.BoxGeometry(1,1,1),bead=new T.SphereGeometry(1,low?10:17,low?8:13),cylinder=new T.CylinderGeometry(.5,.5,1,low?10:19),ring=new T.TorusGeometry(.37,.037,7,low?24:48);
+ const alloy=host.Lumen?.surface(T,'alloy',low||comfort.smallMaps);
+ for(const unit of [m.skin,m.cream,m.blue,m.ink,m.bronze,m.iron,m.frame])alloy?.apply(unit,.009);
  const batch=new Map(),monitors=[],glows=[],islands=[],bots=new Map();
  let seed=8141154;
  const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)|0;return(seed>>>0)/4294967296};
  const norm=(f,l,h)=>Math.max(l,Math.min(f,h));
  function mesh(p,key,geo,x=0,y=0,z=0,w=1,h=1,d=1,rx=0,ry=0,rz=0){
-  const n=new T.Mesh(geo,m[key]);p.add(n);n.position.set(x,y,z);n.scale.set(w,h,d);n.rotation.set(rx,ry,rz);return n;
+  const n=new T.Mesh(geo,m[key]);p.add(n);n.castShadow=n.receiveShadow=!low&&n.material.isMeshStandardMaterial===true;n.position.set(x,y,z);n.scale.set(w,h,d);n.rotation.set(rx,ry,rz);return n;
  }
  function fillBox(key,x,y,z,w,h,d,rx=0,ry=0,rz=0){
   if(w<=.005||h<=.005||d<=.005)return;
@@ -194,7 +196,7 @@ function mount(T,R,doc,{low=false,reduced=false,comfort={}}={}){
   return mesh(p,key,g,x,y,z,w,h,d,0,0,az);
  }
  function assemble(id,kind){
-  const bot=new T.Group(),pelvis=new T.Group(),torso=new T.Group();scene.add(bot);bot.add(pelvis);pelvis.add(torso);torso.position.y=.23;
+  const bot=new T.Group(),pelvis=new T.Bone(),torso=new T.Bone();scene.add(bot);bot.add(pelvis);pelvis.add(torso);torso.position.y=.23;
   const isLeader=kind==='leader',isGuard=kind==='guard',isRepair=kind==='repair';
   const base=isLeader?'cream':isGuard?'blue':'skin',vis=isRepair?'warm':'azure';
   mesh(pelvis,'ink',cylinder,0,0,0,.58,.23,.47,0,0,Math.PI*.5);
@@ -247,6 +249,10 @@ function mount(T,R,doc,{low=false,reduced=false,comfort={}}={}){
    plate(foot,'rubber',0,-.064,.097,.285,.051,.401);
    limbs.push({a,upper,hand,thigh,shin,foot});
   }
+  for(const s of [-1,1]){
+   for(let j=0;j<4;j++)mesh(torso,'bronze',cylinder,s*.195,.12+j*.049,-.292,.036,.032,.036,Math.PI*.5);
+   tube(torso,'rubber',[[s*.21,.19,-.25],[s*.34,.066,-.22],[s*.28,-.16,-.192],[s*.14,-.18,-.16]],.021);
+  }
   pelvis.position.y=1.079;
   bot.scale.setScalar(isLeader?1.14:isGuard?1.09:isRepair?.83:.79);
   return {bot,pelvis,torso,neck,limbs,phase:0,drive:0};
@@ -265,8 +271,8 @@ function mount(T,R,doc,{low=false,reduced=false,comfort={}}={}){
   trace.position.copy(origin).lerp(dest,.5);forward.copy(dest).sub(origin);trace.scale.set(.048,forward.length(),.048);trace.quaternion.setFromUnitVectors(up,forward.normalize());
   pulseEnd.position.copy(dest);pulseEnd.visible=trace.visible=true;pulseEnd.scale.setScalar(hit?.208:.083);traceMat.opacity=.88;fade=1;
  }
- function tick(dt,time,v,permission){
-  weather(time);accessLens.color.setHex(permission.entry?0x55ffe0:0xff4721);
+ function tick(dt,time,v,permission,cam){
+  weather(time,cam);accessLens.color.setHex(permission.entry?0x55ffe0:0xff4721);
   for(const light of beacons)light.color.copy(accessLens.color);
   if(!reduced){for(const {o,y,a} of islands){o.position.y=y+Math.sin(time*.19+a)*.61;o.rotation.z=Math.sin(time*.13+a)*.032;}}
   for(const [id,list] of Object.entries(doors))for(const {o,s,w} of list){const x=s*w*(permission[id]?.759:.249);o.position.x+=(x-o.position.x)*(1-Math.exp(-dt*5));}

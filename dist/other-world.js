@@ -52,7 +52,7 @@ function chime(base,end,span=.25,volume=.07,location=null,type='sine'){
  o.start();o.stop(t+span+.03);
 }
 function emit(k,a){
- if(k==='arrive')line('otherWorldCoordinates','otherWorldAtmosphere','otherWorldSuit');
+ if(k==='arrive'&&!host.EdenReel?.active)line('otherWorldCoordinates','otherWorldAtmosphere','otherWorldSuit');
  if(k==='scan')chime(286,612,.32,.045);
  if(k==='cancel')chime(327,167,.18,.044);
  if(k==='sample')chime(517,806,.28,.061);
@@ -63,8 +63,11 @@ function resize(){
  if(!renderer)return;cam.aspect=innerWidth/Math.max(1,innerHeight);cam.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,(lo||lowPreset)?1.06:1.35)*scale);
  renderer.setSize(innerWidth,innerHeight,false);dirty=true;
 }
+let finishPass;
 function setup(){
- renderer=new T.WebGLRenderer({canvas:view,antialias:!lo&&!comfort.skipMSAA,alpha:false});renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
+ renderer=new T.WebGLRenderer({canvas:view,antialias:!lo&&!comfort.skipMSAA,alpha:false});renderer.shadowMap.enabled=!lo&&!lowPreset&&!comfort.contactOnly;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
+ finishPass=host.Lumen?.pipeline(T,renderer,lo||lowPreset);
  cam=new T.PerspectiveCamera(73,1,.05,214);cam.rotation.order='YXZ';
  art=host.EdenOtherWorldArt.mount(T,R,{low:lo||lowPreset,reduced,comfort});
  const start=g.snapshot().phase==='signal'?[R.stops.beacon.x,R.stops.beacon.z+3.1]:R.spawn;
@@ -77,11 +80,16 @@ function begin(){
  if(!allowed)return;
  try{if(!renderer)setup();}catch(e){$('menuText').textContent='Не удалось запустить трёхмерную сцену.';console.error(e);return;}
  getSound();
- if(!g.snapshot().arrived){entry=reduced?.42:1.37;chime(120,450,1.34,.075,null,'sine');g.arrive();}
+ if(!g.snapshot().arrived){
+  entry=reduced?.42:1.37;chime(120,450,1.34,.075,null,'sine');
+  const played=host.EdenReel?.play('beyond',{renderer,ctx,pref,sound,low:lo||lowPreset,calm:reduced,done(){input.reset();last=0;dirty=true;}});
+  g.arrive();if(played){queue=[];expires=0;$('subtitle').hidden=true;}
+ }
  mode='play';input.reset();$('heads').hidden=false;$('menu').removeAttribute('open');$('cityLog').removeAttribute('open');map();mix(.18,425);
- if(!lo)input.lock();
+ if(!lo&&!host.EdenReel?.active)input.lock();
 }
 function pause(){
+ if(host.EdenReel?.active)return;
  if(mode!=='play')return;
  mode='pause';input.reset();doc.exitPointerLock?.();dirty=true;host.EdenVoices.stop();mix(0,320);
  $('pageTitle').textContent='Пауза';$('menuText').textContent='Все полученные наблюдения и исследования остаются в журнале.';
@@ -177,6 +185,7 @@ function move(dt,a){
 }
 let natureAt=0;
 function frame(stamp){
+ if(host.EdenReel?.active){last=0;requestAnimationFrame(frame);return}
  if(!renderer)return;
  requestAnimationFrame(frame);const wall=Math.max(0,(stamp-(last||stamp))/1000),dt=Math.min(.06,wall);last=stamp;
  if(!['play','log'].includes(mode)&&!dirty)return;dirty=false;
@@ -193,6 +202,8 @@ function frame(stamp){
   mix(.14+.046*Math.sin(now*.55)+.05*R.biome(p.x,p.z),536+106*R.biome(p.x,p.z));
   if(now>=paintAt){paintAt=now+.088;map();}
  }
- art.tick(cam,now,g.visual());renderer.render(art.scene,cam);
+ art.tick(cam,now,g.visual());
+ if(finishPass)finishPass.draw(art.scene,cam,dt);
+ else renderer.render(art.scene,cam);
 }
 })(window,document);

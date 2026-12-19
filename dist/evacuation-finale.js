@@ -113,8 +113,10 @@ function tracer(q){
 function restart(p){
  cam.position.set(p.x,p.y,p.z);yaw=pitch=0;cam.rotation.set(0,0,0,'YXZ');jump.reset();bob.reset();input.reset();dirty=true;
 }
+let finishPass;
 function setup(){
  renderer=new T.WebGLRenderer({canvas:view,antialias:!lo,alpha:false});renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.97;
+ finishPass=host.Lumen?.pipeline(T,renderer,lo);
  cam=new T.PerspectiveCamera(73,1,.05,129);cam.rotation.order='YXZ';
  art=host.EdenEvacuationArt.mount(T,R,doc,{low:lo,reduced,base:host.EdenEchoArt});art.scene.add(cam);boss=host.EdenEvacuationGuardian.mount(T,R,doc,{low:lo,reduced});art.scene.add(boss.root,boss.core);tool=makeTool();initTraces();
  restart(sim.reset());resize();host.addEventListener('resize',resize);
@@ -272,6 +274,8 @@ function frame(stamp){
   mix(combat?.13:.19,combat?459:563+Math.sin(now*.63)*95);
   if(now>=paintAt){paintAt=now+.088;map();}
  }
- const v=sim.visual();models(v,dt);const state=sim.snapshot();boss.pose({...v,dead:state.cleared===3},dt,v.wave>=0||state.cleared===3||cam.position.z<-16);art.tick(v,state);renderer.render(art.scene,cam);
+ const v=sim.visual();models(v,dt);const state=sim.snapshot();boss.pose({...v,dead:state.cleared===3},dt,v.wave>=0||state.cleared===3||cam.position.z<-16);art.tick(v,state);
+ if(finishPass)finishPass.draw(art.scene,cam,dt);
+ else renderer.render(art.scene,cam);
 }
 })(window,document);

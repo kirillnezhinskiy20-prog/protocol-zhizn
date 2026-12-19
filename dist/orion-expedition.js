@@ -79,8 +79,11 @@ function instrument(){
  put('under',box,0,-.089,-.023,.102,.136,.091).rotation.x=.20;
  return group;
 }
+let finishPass;
 function setup(){
- renderer=new T.WebGLRenderer({canvas:view,antialias:!lo&&!comfort.skipMSAA,alpha:false});renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
+ renderer=new T.WebGLRenderer({canvas:view,antialias:!lo&&!comfort.skipMSAA,alpha:false});renderer.shadowMap.enabled=!lo&&!lowPreset&&!comfort.contactOnly;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
+ finishPass=host.Lumen?.pipeline(T,renderer,lo||lowPreset);
  cam=new T.PerspectiveCamera(73,1,.05,159);cam.rotation.order='YXZ';
  art=host.EdenOrionExpeditionArt.mount(T,R,doc,{low:lo||lowPreset,reduced,comfort});art.scene.add(cam);tool=instrument();
  const state=g.snapshot(),p=state.gear?[0,-56.51]:state.entry?[0,-10.51]:R.spawn;
@@ -248,6 +251,8 @@ function frame(stamp){
   const inside=!!R.room(p.x,p.z)?.h;mix(inside?.13:.19,inside?422+Math.sin(now*.96)*42:590+Math.sin(now*.58)*72);
   if(now>=paintAt){paintAt=now+.088;map();}
  }
- art.tick(dt,now,g.visual(),g.permissions());renderer.render(art.scene,cam);
+ art.tick(dt,now,g.visual(),g.permissions(),cam);
+ if(finishPass)finishPass.draw(art.scene,cam,dt);
+ else renderer.render(art.scene,cam);
 }
 })(window,document);

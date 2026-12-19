@@ -34,20 +34,21 @@ function mount(T,R,{low=false,reduced=false,comfort={}}={}){
   veins=glow(0x5aadbd,.43),stem=dark(0x315e6e,.77),scar=dark(0x50456d), leafDark=dark(0x426576,.73),leafGlow=glow(0x55a9a9,.12,.65);
  const strata=new T.MeshStandardMaterial({vertexColors:true,roughness:.86,metalness:.15,flatShading:false});
  const weather=host.ProtocolArt.climate(T,scene,R,bed,[rockMat,slate,strata],{warm:true,low,reduced,comfort});
+ const starGate=host.StoryArt?.ring?.(T,scene,6,39,-123,32);
  const geos=[],floating=[],plants=[],fauna=new Map();let seq=742288;
  const random=()=>{seq=(Math.imul(seq,1664525)+1013904223)|0;return(seq>>>0)/4294967296};
  const cache=(g)=>(geos.push(g),g);
  const unit=cache(new T.BoxGeometry(1,1,1)),glyph=cache(new T.TorusGeometry(.35,.028,5,21)),oval=cache(new T.SphereGeometry(1,low?9:15,low?6:11));
  function mesh(p,g,m,x=0,y=0,z=0,sx=1,sy=sx,sz=sx){
-  const n=new T.Mesh(g,m);n.position.set(x,y,z);n.scale.set(sx,sy,sz);p.add(n);return n;
+  const n=new T.Mesh(g,m);n.position.set(x,y,z);n.scale.set(sx,sy,sz);n.castShadow=!low&&g!==unit&&m.isMeshStandardMaterial===true&&!m.emissive.getHex();n.receiveShadow=!low;p.add(n);return n;
  }
  function spine(points,size,mat,p){
   const g=cache(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(q=>new T.Vector3(...q))),low?9:15,size,low?5:7,false));
   return mesh(p,g,mat);
  }
  function stoneProfile(floating=false){
-  const count=low?13:29,profile=floating?[[.04,-1.7],[.39,-1.02],[.68,-.58],[1,-.28],[1.02,.08],[.92,.17],[.66,.25],[.03,.22]]:[[.18,-.21],[.84,-.13],[1.04,.17],[.91,.54],[.74,.94],[.46,1.01],[.12,.96]];
-  const xyz=[],color=[],rockUV=[],tris=[],pal=[0x433434,0xd3ab85,0x886141,0x9b785e,0x594238];
+  const count=low?24:60,profile=floating?[[.04,-1.7],[.39,-1.02],[.68,-.58],[1,-.28],[1.02,.08],[.92,.17],[.66,.25],[.03,.22]]:[[.18,-.21],[.84,-.13],[1.04,.17],[.91,.54],[.74,.94],[.46,1.01],[.12,.96]];
+  const xyz=[],color=[],rockUV=[],tris=[],pal=[0x1f272c,0x867b69,0x46484a,0x635855,0x332f2e];
   const phase=random()*9,a1=.17+random()*.18;
   for(let i=0;i<profile.length;i++)for(let j=0;j<=count;j++){
    const a=j/count*Math.PI*2,[r,h]=profile[i],f=1+a1*Math.sin(a*3+phase)+.093*Math.cos(a*7+i*.48);
@@ -65,8 +66,15 @@ function mount(T,R,{low=false,reduced=false,comfort={}}={}){
   const a=mesh(scene,rockShapes[(i+2)%6],rockMat,x+w*.63,y,z+w*.15,w*.51,h*.52,w*.60);a.rotation.y=i*1.5;
  }
  for(const [i,q] of R.stones.entries()){
-  const p=new T.Group();p.position.set(q.x,q.y,q.z);p.rotation.y=q.tilt;scene.add(p);
-  mesh(p,islandShapes[i%7],strata,0,0,0,q.size*.74,q.size*.70,q.size*.55);
+  const p=new T.Group();p.position.set(Math.abs(q.x-4)<6&&q.z<-12?q.x-21:q.x,q.y,q.z);p.rotation.y=q.tilt;scene.add(p);
+  const lod=new T.LOD();p.add(lod);
+  const close=new T.Group(),far=new T.Group();lod.addLevel(close,0);lod.addLevel(far,65);
+  mesh(close,islandShapes[i%7],strata,0,0,0,q.size*.74,q.size*.70,q.size*.55);
+  mesh(far,islandShapes[i%7],strata,0,0,0,q.size*.74,q.size*.70,q.size*.55);
+  for(let k=0;k<(low?4:11);k++){
+   const a=k*2.39,r=q.size*.22;
+   mesh(close,islandShapes[(i+k)%7],k%2?slate:rockMat,r*2.56*Math.sin(a),r*(k%3-1),r*2.14*Math.cos(a),r,r*(1.2+k%4*.32),r*.78);
+  }
   mesh(p,islandShapes[(i+2)%7],slate,q.size*.34,-q.size*.50,-q.size*.24,q.size*.41,q.size*.55,q.size*.41);
   if(i%3===0)spine([[q.size*.51,q.size*.06,.3],[q.size*.58,-q.size*.27,.42],[q.size*.46,-q.size*.68,.55],[q.size*.22,-q.size*1.19,.67]],q.size*.026,veins,p);
   floating.push({p,q});
@@ -161,13 +169,13 @@ function mount(T,R,{low=false,reduced=false,comfort={}}={}){
  function buildAnimal(a){
   const m=a.kind==='glider',p=new T.Group(),body=new T.Group();scene.add(p);p.add(body);
   const carapace=dark(m?0x655b89:0x435f74,.48), trim=glow(m?0xa287df:0x54bac1,.36),bodyMat=dark(0x302944,.61);
-  const parts=[];
+  const parts=[];host.Lumen?.surface(T,'stone',low).apply(carapace,.014);
   if(m){
    mesh(body,oval,bodyMat,0,-.09,0,.41,.19,.64);
    mesh(body,oval,carapace,0,.02,.28,.31,.16,.50);
    mesh(body,oval,trim,0,.054,.662,.135,.066,.088);
    for(const side of [-1,1]){
-    const f=new T.Group();f.position.x=side*.21;body.add(f);
+    const f=new T.Bone();f.position.x=side*.21;body.add(f);
     const v=[],uv=[],tri=[];
     for(let i=0;i<8;i++){
      const t=i/7,zz=.51*Math.sin(t*2.9)-.65*t,xx=side*t*1.35;
@@ -188,7 +196,7 @@ function mount(T,R,{low=false,reduced=false,comfort={}}={}){
     for(const a of [-1,1])mesh(body,oval,trim,a*(.33+.13*Math.sin(t*Math.PI)),.54+.11*Math.sin(t*Math.PI),z+.025,.053,.041,.086);
    }
    for(const side of [-1,1])for(let i=0;i<3;i++){
-    const f=new T.Group();f.position.set(side*.37,.34,.31-i*.37);body.add(f);
+    const f=new T.Bone();f.position.set(side*.37,.34,.31-i*.37);body.add(f);
     spine([[0,0,0],[side*.23,.025,.052],[side*.37,-.15,.10],[side*.47,-.32,.16]],.052,bodyMat,f);
     spine([[side*.39,-.27,.14],[side*.49,-.33,.16],[side*.57,-.35,.20]],.037,carapace,f);parts.push({f,side,i});
    }
@@ -200,7 +208,7 @@ function mount(T,R,{low=false,reduced=false,comfort={}}={}){
   return {p,body,parts,m};
  }
  function tick(cam,time,data){
-  weather(time);
+  weather(time,cam);starGate?.(reduced?0:time);
   for(const {p,q} of floating)if(!reduced){p.position.y=q.y+Math.sin(time*.23+q.tilt)*.58;p.rotation.z=Math.sin(time*.14+q.tilt)*.042;}
   if(!reduced){for(const {p,a} of plants)p.rotation.z=Math.sin(time*.93+a)*.036;
    const shift=time*.37;if(Math.floor(time*25)!==tick.last){

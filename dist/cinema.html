@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Киноархив · ПРОТОКОЛ: ЖИЗНЬ</title>
+<link rel="stylesheet" href="reel.css?v=201">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ebf4f3;background:#061014;font-family:Arial,sans-serif;min-height:100svh}
+body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#030c11 5%,#031117dc 46%,#07181b4d),url('art/eden-keyart.webp') 65% 50% / cover}
+main{width:min(650px,92vw);margin-inline:max(4vw,env(safe-area-inset-left));padding:6vh 0}
+a,small,em,time{font:600 12px monospace;letter-spacing:.13em;color:#93e5d6;text-decoration:none}
+h1{font-size:clamp(36px,6vw,72px);letter-spacing:-.04em;margin:.45em 0 .24em}p{color:#b4c6ca;line-height:1.55;margin:0 0 1.8rem;max-width:39ch}
+button,select{cursor:pointer;color:inherit;background:#05151dcc;border:1px solid #9edcd92e;font:inherit;outline-offset:3px}
+button{display:flex;align-items:center;text-align:left;width:100%;padding:clamp(12px,2.1vh,23px) 18px;font-size:clamp(16px,2vw,21px);margin-bottom:5px;border-left:2px solid #6ecabc}
+button:hover,button:focus,a:hover{color:#ffcb86;border-color:#ffb258;background:#1f272ccc}
+em{width:3.6em;color:#93b5bc}time{margin-left:auto;color:#adc2c7}b{color:#92efe0;padding-left:1.8em;font-size:13px}
+footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:1.6em;color:#bdd2d6;font-size:14px}
+select{padding:.49em}input{accent-color:#73e4d7}canvas{display:none}#error{color:#ffd799}
+</style></head>
+<body><main><a href="index.html">‹ &nbsp; К ИГРЕ</a>
+<h1>Киноархив</h1><p>«Эдем» &nbsp; / &nbsp; Акт I<br>Сцены раскрывают сюжет. Просмотр не меняет сохранения.</p>
+<section id="chapters"></section><footer>
+<label><input type="checkbox" id="sound" checked> Звук</label><label><input id="titles" type="checkbox" checked> Субтитры</label>
+<select id="quality" aria-label="Графика"><option value="medium">Детально</option><option value="low">Плавно</option></select>
+</footer><p id="error" role="status"></p></main>
+<script src="vendor/three.min.js"></script><script src="protocol-art.js?v=201"></script><script src="lumen.js?v=201"></script>
+<script src="other-world-route.js"></script><script src="other-world-art.js?v=201"></script>
+<script src="voice.js"></script><script src="story-art.js?v=201"></script><script src="seventh.js?v=201"></script>
+<script src="story-sets.js?v=201"></script><script src="reel.js?v=201"></script>
+<script>
+(()=>{
+ const by=id=>document.getElementById(id);
+ let r,ctx;
+ const coarse=matchMedia('(pointer:coarse)').matches;
+ by('quality').value=coarse?'low':'medium';
+ function resize(){
+  if(!r)return;
+  r.setPixelRatio(Math.min(devicePixelRatio||1,(by('quality').value==='low'?960:1920)/Math.max(innerWidth,innerHeight)));
+  r.setSize(innerWidth,innerHeight,false);
+ }
+ addEventListener('resize',resize);
+ for(const [i,[id,[name,sec]]] of Object.entries(EdenReel.cuts).entries()){
+  const b=document.createElement('button');
+  b.innerHTML='<em>0'+(i+1)+'</em>'+name+'<time>00:'+Math.ceil(sec)+'</time><b>▶</b>';
+  by('chapters').append(b);
+  b.onclick=()=>{
+   if(EdenReel.active)return;
+   try{
+    if(!r){r=new THREE.WebGLRenderer({antialias:!coarse});document.body.append(r.domElement)}
+    resize();const sound=by('sound').checked;
+    if(sound)try{ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch{}
+    document.querySelector('main').inert=true;
+    const done=()=>{document.querySelector('main').inert=false;b.focus()};
+    if(!EdenReel.play(id,{renderer:r,ctx,sound,pref:{subtitles:by('titles').checked},low:by('quality').value==='low',calm:matchMedia('(prefers-reduced-motion: reduce)').matches,done}))done();
+   }catch(e){document.querySelector('main').inert=false;by('error').textContent='Не удалось открыть 3D-сцену. Проверь поддержку WebGL.';console.error(e)}
+  };
+ }
+})();
+</script></body></html>

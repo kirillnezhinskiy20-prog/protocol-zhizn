@@ -46,15 +46,17 @@ function emit(k,a){
  if(k==='manifest')line('mayakEndAtlas','mayakEndIris');
  if(k==='seventh'){queue=[];lastReport=now;line('mayakEndSeven','mayakEndEvaSeven','mayakEndVector');}
  if(k==='signal'){if(a==='south')line('mayakEndUnknown');if(a==='relay')line('mayakEndChannel');if(a==='cuts')chime(475,237,.33,.041,'triangle');}
- if(k==='finale'){queue=[];lastReport=now;line('mayakEndSignal','mayakEndVectorSignal','mayakEndComplete');chime(288,530,1.3,.062);}
+ if(k==='finale'){queue=[];lastReport=now;if(!host.EdenReel?.play('signal',{renderer,ctx,pref,sound,low:lo,calm:reduced,done(){input.reset();last=0;dirty=true}}))line('mayakEndSignal','mayakEndVectorSignal','mayakEndComplete');chime(288,530,1.3,.062);}
  if(k==='award')chime(460,724,.33,.066);
 }
 function resize(){
  if(!renderer)return;cam.aspect=innerWidth/Math.max(1,innerHeight);cam.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,lo?1.06:1.26));
  renderer.setSize(innerWidth,innerHeight,false);dirty=true;
 }
+let finishPass;
 function setup(){
  renderer=new T.WebGLRenderer({canvas:view,antialias:!lo,alpha:false});renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
+ finishPass=host.Lumen?.pipeline(T,renderer,lo);
  cam=new T.PerspectiveCamera(73,1,.05,110);cam.rotation.order='YXZ';
  art=host.EdenMayakEpilogueArt.mount(T,R,E,doc,{low:lo,reduced,base:host.EdenCapsuleComplexArt,irisFactory:host.EdenIris04,vectorFactory:host.EdenMayakVectorArt,atlasFactory:host.EdenAtlas});art.scene.add(cam);
  const q=sim.snapshot(),p=q.done?R.free:R.spawn;
@@ -67,11 +69,12 @@ function begin(){
  if(!allowed)return;
  try{if(!renderer)setup();}catch(e){$('menuText').textContent='Не удалось запустить трёхмерную сцену.';console.error(e);return;}
  getSound();
- if(mode==='menu'&&!sim.snapshot().manifest)line('mayakEndWelcome');
+ if(mode==='menu'&&!sim.snapshot().manifest&&!host.EdenReel?.play('protocol',{renderer,ctx,pref,sound,low:lo,calm:reduced,done(){input.reset();last=0;dirty=true}}))line('mayakEndWelcome');
  mode='play';input.reset();$('heads').hidden=false;$('menu').removeAttribute('open');$('cityLog').removeAttribute('open');map();mix(.18,425);
- sensor=null;if(!lo)input.lock();
+ sensor=null;if(!lo&&!host.EdenReel?.active)input.lock();
 }
 function pause(){
+ if(host.EdenReel?.active)return;
  if(mode!=='play')return;mode='pause';input.reset();doc.exitPointerLock?.();dirty=true;host.EdenVoices.stop();mix(0,320);
  $('pageTitle').textContent='Пауза';$('menuText').textContent=sim.snapshot().done?'Акт I завершён. База и научные маршруты открыты.':'Ведомость, запись пациента и состояние приёмника сохранены.';
  $('start').textContent='ПРОДОЛЖИТЬ';$('menu').setAttribute('open','');
@@ -221,6 +224,7 @@ function move(dt,a){
 }
 let atmosAt=0;
 function frame(stamp){
+ if(host.EdenReel?.active){last=0;requestAnimationFrame(frame);return}
  if(!renderer)return;requestAnimationFrame(frame);
  const wall=Math.max(0,(stamp-(last||stamp))/1000),dt=Math.min(.06,wall);last=stamp;
  if(!['play','log'].includes(mode)&&!dirty)return;dirty=false;now+=Math.min(.13,wall);
@@ -233,6 +237,8 @@ function frame(stamp){
   mix(.14,404+Math.sin(now*.63)*48);
   if(now>=paintAt){paintAt=now+.088;map();}
  }
- art.tick(cam,now,sim.snapshot(),dt);renderer.render(art.scene,cam);
+ art.tick(cam,now,sim.snapshot(),dt);
+ if(finishPass)finishPass.draw(art.scene,cam,dt);
+ else renderer.render(art.scene,cam);
 }
 })(window,document);

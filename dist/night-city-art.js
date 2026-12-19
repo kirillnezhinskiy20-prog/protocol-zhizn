@@ -465,6 +465,9 @@ function mount(T,R,doc,{low=false,reduced=false}={}){
  function useMatrix([x,y,z,w,h,dep,rx,ry,rz]){
   d.position.set(x,y,z);d.scale.set(w,h,dep);d.rotation.set(rx,ry,rz);d.updateMatrix();return d.matrix;
  }
+ const ruins=host.Frontier?.ruins(T,scene,R,box,low);
+ const alloy=host.Lumen?.surface(T,'alloy',low);
+ for(const m of [palette.steel,palette.cargo,palette.frame,palette.dark,palette.slab,palette.asphalt,palette.paving])alloy?.apply(m,.036);
  const batches=[];
  for(const [key,{k,m}] of meshData){
   const bb=new T.Box3();
@@ -491,7 +494,7 @@ function mount(T,R,doc,{low=false,reduced=false}={}){
   camera.getWorldDirection(forward);future.copy(camera.position).addScaledVector(forward,13);
   let visible=0,cold=0;const queue=[];
   for(const b of batches){
-   const show=frustum.intersectsBox(b.bb);
+   const show=frustum.intersectsBox(b.bb)&&!host.Frontier?.obscured(camera,b.bb,R.buildings);
    if(show){
     if(!b.obj){attach(b);cold++;}
     b.hiddenSince=null;b.obj.visible=true;visible++;continue;
@@ -513,7 +516,7 @@ function mount(T,R,doc,{low=false,reduced=false}={}){
   gate.visible=access.depotOpen!==true;pod.visible=access.assayOpen!==true;assayTrace.visible=!!access.assay;barrier.visible=access.transitOpen!==true;lamp.visible=access.transitOpen===true;
   hatch.rotation.y=access.cacheOpen?-1.27:0;recovered.visible=access.cacheOpen===true&&access.cacheTaken!==true;
   gallery?.tick(dt,time,access.open,access.security,access.mineral);
-  sink(camera,time);
+  sink(camera,time);ruins?.(camera,reduced?0:time);
   let nearest=Number.POSITIVE_INFINITY;
   for(const p of lamps){const n=Math.hypot(p[0]-camera.position.x,p[2]-camera.position.z);if(n<nearest){nearest=n;fixtureLight.position.set(...p);}}
   fixtureLight.intensity=nearest<12?.98:0;

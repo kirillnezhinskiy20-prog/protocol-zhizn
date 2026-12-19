@@ -23,6 +23,8 @@ function mount(T,R,scene,cam,doc,{initial={},checkpoint,depotOpen=()=>false,tran
   const o=new T.Mesh(msh,m);o.position.set(x,y,z);o.scale.set(w,h,d);base.add(o);return o;
  };
  const weapon=new T.Group();pose.add(weapon);
+ const animateTool=host.Frontier?.emitter(T,weapon,low);
+ if(!animateTool){
  make(weapon,dark,0,.033,-.35,.174,.155,.60);
  const receiver=make(weapon,steel,0,.042,-.13,.205,.135,.041);
  receiver.rotation.x=-.19;
@@ -47,7 +49,8 @@ function mount(T,R,scene,cam,doc,{initial={},checkpoint,depotOpen=()=>false,tran
  for(let i=0;i<4;i++){const f=make(hand,offwhite,-.029-i*.002,-.021-i*.025,-.017+i*.029,.094,.035,.10,ov);f.rotation.y=-.23;}
  const hand2=new T.Group();hand2.position.set(-.087,-.083,-.53);weapon.add(hand2);
  make(hand2,dark,-.026,-.045,.014,.131,.099,.206,ov);make(hand2,steel,-.091,-.073,.098,.13,.101,.26,ov).rotation.y=-.43;
- const newCoil=make(weapon,violet,0,.112,-.526,.13,.032,.21);
+ }
+ const newCoil=make(weapon,violet,0,.158,-.526,.076,.012,.16);
  const caseBox=new T.Group();sceneFx.add(caseBox);caseBox.position.set(8.78,0,-43.27);
  make(caseBox,dark,0,.33,0,1.0,.62,.65);make(caseBox,offwhite,0,.674,0,1.03,.095,.66);
  make(caseBox,sky,0,.515,.337,.54,.035,.031);for(const s of [-1,1])make(caseBox,steel,s*.443,.37,0,.16,.68,.67);
@@ -164,6 +167,7 @@ function mount(T,R,scene,cam,doc,{initial={},checkpoint,depotOpen=()=>false,tran
   const aim=!!a?.aim,unsteady=!reduced&&active?(Math.sin(now*6.7)*.006+(Math.hypot(a.x,a.z)>.1?Math.sin(now*12.7)*.021:0)):0;
   pose.position.set(aim?.081:.31,-.27+unsteady-modechg*.18,-.54+recoil*.082);
   pose.rotation.set(reduced?0:-recoil*.16-modechg*.25,reduced?0:unsteady*.26,0);
+  animateTool?.(now,recoil,aim,reduced);
   glowLight.intensity*=Math.pow(.001,dt);
   caseBox.visible=stage==='resupply';
   shell.visible=stage==='clear'&&!prog.snapshot().items.includes('shell');

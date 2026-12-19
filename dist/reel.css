@@ -1,0 +1,8 @@
+.eden-cut{position:fixed;inset:0;z-index:2147483601;display:block;pointer-events:auto;background:linear-gradient(to bottom,#010406 0 6%,transparent 6.1% 93.9%,#010406 94%);font-family:Arial,sans-serif;touch-action:none}
+.eden-cut .cut-veil,.eden-cut .cut-movie{position:absolute;inset:0;width:100%;height:100%;background:black;pointer-events:none}
+.eden-cut .cut-movie{z-index:0;object-fit:contain}
+.eden-cut .cut-veil{z-index:1}
+.eden-cut .cut-skip{z-index:2;position:absolute;right:max(3vw,env(safe-area-inset-right));bottom:max(1.5vh,env(safe-area-inset-bottom));width:auto;min-height:36px;margin:0;padding:7px 14px;font:600 12px Arial;letter-spacing:.07em;color:#daeee9;background:#071219cf;border:1px solid #76968f75;border-radius:4px;cursor:pointer}
+.eden-cut .cut-line{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:13%;max-width:820px;width:max-content;box-sizing:border-box;padding:.45em 1em;text-align:center;line-height:1.43;font-size:clamp(14px,1.58vw,23px);color:#effffe;max-width:min(86vw,820px);background:#031019d9;text-shadow:0 1px 3px #000;border-inline-start:2px solid #67e6ce}
+.eden-cut .cut-line[hidden]{display:none}
+#heads #status,#heads #compass,#heads #scan{background:linear-gradient(103deg,#020e16ed,#081a23a3);border:0;border-left:2px solid #72efd9;box-shadow:0 4px 16px #02070d38;backdrop-filter:blur(6px);color:#daf6f5}

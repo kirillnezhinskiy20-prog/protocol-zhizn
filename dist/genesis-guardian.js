@@ -27,11 +27,13 @@ function mount(T,scene,R,{low=false,reduced=false,doc=null}={}){
    for(const m of [motley,tissue,shell,dark,vein,edge,tooth])m.map=map;
   }
  }
+ const scales=host.Lumen?.surface(T,'stone',low);
+ for(const m of [motley,tissue,shell,dark,vein,edge,tooth])scales?.apply(m,.038);
  const blob=(p,g,m,x,y,z,w=1,h=1,d=1)=>{
   const o=new T.Mesh(g,m);p.add(o);o.position.set(x,y,z);o.scale.set(w,h,d);return o;
  };
  const limb=(p,xyz)=>{
-  const a=new T.Group();a.position.set(...xyz);p.add(a);return a;
+  const a=new T.Bone();a.position.set(...xyz);p.add(a);return a;
  };
  function spine(p,lines,radius,mat,tail=.82,steps=34){
   const curve=new T.CatmullRomCurve3(lines.map(a=>new T.Vector3(...a))),n=low?Math.round(steps*.64):steps,k=low?7:11;

@@ -13,6 +13,8 @@ function mount(T,R,doc,{low=false,reduced=false,mayak=false}={}){
   glass:new T.MeshPhysicalMaterial({color:0x79afc9,transparent:true,opacity:.22,roughness:.27,metalness:.18,depthWrite:false,clearcoat:.70,side:T.DoubleSide}),
   fluid:new T.MeshPhysicalMaterial({color:0x8dbcd1,transparent:true,opacity:.115,roughness:.31,metalness:.08,depthWrite:false,side:T.FrontSide})};
  if(mayak){m.floor.color.setHex(0x637687);m.stone.color.setHex(0x526576);m.steel.color.setHex(0x7d8d9e);m.pale.color.setHex(0xaab8c6);m.blue.color.setHex(0xc0e1ed);m.mint.color.setHex(0xc0eac9);}
+ const micro=host.Lumen?.surface(T,'alloy',low);
+ for(const layer of Object.values(m))if(layer.isMeshStandardMaterial&&!layer.transparent)micro?.apply(layer,.015);
  const unit=new T.BoxGeometry(1,1,1),cyl=new T.CylinderGeometry(.50,.50,1,low?13:24),ball=new T.SphereGeometry(1,low?9:15,low?6:11),
   tubeRing=new T.TorusGeometry(1,.038,7,low?25:44),door=[],pods=[],screens=[],signals=[],batch=new Map();
  let seq=7072291;

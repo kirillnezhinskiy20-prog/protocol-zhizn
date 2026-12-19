@@ -108,8 +108,10 @@ function resize(){
  cam.aspect=innerWidth/Math.max(1,innerHeight);cam.updateProjectionMatrix();transit?.resize(innerWidth,innerHeight);
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,lo?1.06:1.39));renderer.setSize(innerWidth,innerHeight,false);dirty=true;
 }
+let finishPass;
 function setup(){
  renderer=new T.WebGLRenderer({canvas:view,antialias:!lo,alpha:false});renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.97;
+ finishPass=host.Lumen?.pipeline(T,renderer,lo);
  cam=new T.PerspectiveCamera(73,1,.05,89);cam.rotation.order='YXZ';
  resize();host.addEventListener('resize',resize);
  doc.addEventListener('visibilitychange',()=>{if(doc.hidden)pause();});
@@ -323,6 +325,8 @@ function frame(stamp){
   if(now>=paintAt){paintAt=now+.10;drawHud();}
  }
  if(fade>0){fade=Math.max(0,fade-dt*1.35);$('veil').style.opacity=String(fade);}
- const bs=science.snapshot();art.tick(cam,now,{gate:stage.gate(),scanning:aim,research:researchGate,finalDown:bs.cleared===3,sampleTaken:bs.sample,works:bs.done});renderer.render(art.scene,cam);
+ const bs=science.snapshot();art.tick(cam,now,{gate:stage.gate(),scanning:aim,research:researchGate,finalDown:bs.cleared===3,sampleTaken:bs.sample,works:bs.done});
+ if(finishPass)finishPass.draw(art.scene,cam,dt);
+ else renderer.render(art.scene,cam);
 }
 })(window,document);

@@ -18,6 +18,8 @@ function mount(T,R,doc,{low=false,reduced=false}={}){
   cyan:keep(new T.MeshBasicMaterial({color:0xb8e6e1})),violet:keep(new T.MeshBasicMaterial({color:0xf2aace})),
   light:keep(new T.MeshPhysicalMaterial({color:0xa8d8dd,emissive:0x9fe5ee,emissiveIntensity:.76,roughness:.27,metalness:.18,transparent:true,opacity:.85,clearcoat:.62})),
   shield:keep(new T.MeshBasicMaterial({color:0x9c98ec,transparent:true,opacity:.2,depthWrite:false,blending:T.AdditiveBlending,wireframe:true}))};
+ const micro=host.Lumen?.surface(T,'stone',low);
+ for(const layer of Object.values(m))if(layer.isMeshStandardMaterial&&!layer.transparent)micro?.apply(layer,.015);
  const ball=keep(new T.SphereGeometry(1,low?13:21,low?9:17)),ico=keep(new T.IcosahedronGeometry(1,1)),ring=keep(new T.TorusGeometry(1,.044,8,low?31:50));
  function obj(p,k,g,x=0,y=0,z=0,a=1,b=1,c=1){
   const n=new T.Mesh(g,m[k]);n.position.set(x,y,z);n.scale.set(a,b,c);p.add(n);return n;
@@ -56,7 +58,7 @@ function mount(T,R,doc,{low=false,reduced=false}={}){
    fins.push({sp,a,i});
   }
   for(const [i,y] of [2.91,4.44,6.1].entries()){
-   const arm=new T.Group(),fore=new T.Group(),claw=new T.Group();arm.position.set(a*2.20,y,-i*.79);body.add(arm);
+   const arm=new T.Bone(),fore=new T.Bone(),claw=new T.Bone();arm.position.set(a*2.20,y,-i*.79);body.add(arm);
    fore.position.set(a*(2.85-i*.24),-.80,.08);arm.add(fore);
    claw.position.set(a*(1.48-i*.12),-1.10,.76);fore.add(claw);
    pipe(arm,'armor',[[0,0,0],[a*1.09,.19,-.22],[a*2.10,.02,-.10],[a*(2.85-i*.24),-.80,.08]],.56+i*.10,28,.44);
@@ -80,7 +82,13 @@ function mount(T,R,doc,{low=false,reduced=false}={}){
  const core=new T.Group();obj(core,'light',ico,0,0,0,1.09,.93,.84);
  const field=obj(core,'shield',ball,0,0,0,1.48,1.18,1.05);
  const radius=obj(core,'violet',ring,0,0,.056,1.24,1.16,1);
- let fall=0;
+ const gills=[];
+ for(let i=0;i<18;i++){
+  const a=i/18*Math.PI*2;
+  const rib=obj(head,'armor',ball,1.08*Math.sin(a),.89*Math.cos(a),.42,.16,.47,.23);rib.rotation.z=-a;
+  obj(rib,'violet',ball,0,.41,.81,.24,.31,.25);gills.push(rib);
+ }
+ let fall=0,previous=0,impact=0;
  function pose(q,dt,visible){
   const time=q.clock,dead=q.dead===true,waiting=q.wave<0&&!dead,warn=q.strike.some(s=>!s.done);
   root.visible=visible;core.visible=visible&&q.wave>=0&&q.bossHp>0;
@@ -97,6 +105,12 @@ function mount(T,R,doc,{low=false,reduced=false}={}){
    fore.rotation.x=.06+Math.cos(f*1.83+a)*.13+(warn?.19:0);
    claw.rotation.z=a*(Math.sin(f*1.38)*.17+(warn?.30:.063));
   }
+  impact=reduced?0:Math.max(0,previous>q.bossHp&&q.bossHp>0?1:impact-dt*4);
+  previous=q.bossHp;
+  for(let i=0;i<gills.length;i++){
+   const k=gills[i];k.rotation.x=(q.exposed?.85:.19)+(reduced?0:.092*Math.sin(i+time*3.1))+.49*impact;
+  }
+  head.rotation.x+=impact*.21;
   radius.rotation.z=reduced?0:time*.39;
  }
  return {root,core,pose};

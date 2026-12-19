@@ -1798,6 +1798,8 @@ function build(T,scene,camera,{still=false}={}){
   new T.Vector3(e*.015,.002,.081),new T.Vector3(e*.008,.066,.070),new T.Vector3(0,.117,.045)
  ]),15,.006,8,false)));
  const fists05=[],flex15=[],turn15=new T.Matrix4(),pose15=new T.Matrix4();
+ const alloy=host.Lumen?.surface(T,'alloy');
+ for(const m of [suit,steelTurned,gloveFabric,cuffMetal,gunmetal,steel])alloy?.apply(m,.0016);
  const trim08=keep(new T.MeshStandardMaterial({color:0x899aa3,metalness:.52,roughness:.48,emissive:0x10181d,emissiveIntensity:.23}));
  host.EdenMachining?.finish(T,keep,trim08,2);
  const collar08=bevelArmor([[-.074,-.021],[.075,-.021],[.078,.011],[.045,.023],[-.054,.023]],.013,.003);

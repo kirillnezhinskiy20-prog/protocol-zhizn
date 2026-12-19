@@ -88,8 +88,10 @@ function restart(pos){
  const [x,z]=pos;cam.position.set(x,1.66+R.terrain(x,z),z);yaw=pitch=0;cam.rotation.set(0,0,0,'YXZ');
  jump.reset();bob.reset();input.reset();dirty=true;
 }
+let finishPass;
 function setup(){
  renderer=new T.WebGLRenderer({canvas:view,antialias:!lo,alpha:false});renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
+ finishPass=host.Lumen?.pipeline(T,renderer,lo);
  cam=new T.PerspectiveCamera(73,1,.05,110);cam.rotation.order='YXZ';
  art=host.EdenGenesisArchiveArt.mount(T,R,doc,{low:lo,reduced});
  guardian=host.EdenGenesisGuardian.mount(T,art.scene,R,{low:lo,reduced,doc});
@@ -113,6 +115,7 @@ function begin(){
  mode='play';input.reset();$('heads').hidden=false;$('menu').removeAttribute('open');input.lock();drawHud();
 }
 function pause(){
+ if(host.EdenReel?.active)return;
  if(!['play','film'].includes(mode))return;
  if(mode==='film')$('film').style.visibility='hidden';
  mode='pause';input.reset();doc.exitPointerLock?.();dirty=true;host.EdenVoices.stop();mix(0,380);
@@ -133,7 +136,11 @@ function text(title,message){
 }
 function filmMode(){
  if(!sim.record(cam.position))return;
- mode='film';input.reset();doc.exitPointerLock?.();$('film').style.visibility='';
+ mode='film';input.reset();doc.exitPointerLock?.();
+ if(host.EdenReel?.play('archive',{renderer,ctx:audio,pref,sound,low:lo,calm:reduced,done(){
+  sim.completeFilm();queue=[];voiceUntil=0;$('subtitle').hidden=true;last=0;dirty=true;begin();
+ }}))return;
+ $('film').style.visibility='';
  $('filmCaption').textContent='Запись восстановлена. Воспроизведение началось.';$('filmDone').disabled=false;
  $('film').setAttribute('open','');$('filmDone').disabled=true;
 }
@@ -228,6 +235,7 @@ function synchronize(dt,q){
 }
 const shot=new T.Vector3();
 function frame(stamp){
+ if(host.EdenReel?.active){last=0;requestAnimationFrame(frame);return}
  if(!renderer)return;requestAnimationFrame(frame);const wall=Math.max(0,(stamp-(last||stamp))/1000),dt=Math.min(.06,wall);last=stamp;
  const pressure=sim.pressure();score.tick(dt,.23+.77*pressure,pref.music??.62,mode==='play'&&sound&&pressure>0);
  if(!['play','film','log','crossing'].includes(mode)&&!dirty)return;dirty=false;
@@ -258,6 +266,8 @@ function frame(stamp){
   if(now>=paintAt){paintAt=now+.10;drawHud();}
   if(now>redAt)$('damage').style.opacity='0';
  }
- const v=sim.visual();synchronize(dt,v);art.tick(cam,dt,now,v);renderer.render(art.scene,cam);
+ const v=sim.visual();synchronize(dt,v);art.tick(cam,dt,now,v);
+ if(finishPass)finishPass.draw(art.scene,cam,dt);
+ else renderer.render(art.scene,cam);
 }
 })(window,document);

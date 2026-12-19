@@ -10,6 +10,8 @@ function mount(T,R,doc,{low=false,reduced=false}={}){
  const m={wall:std(0x50576a,.64,.19),floor:std(0x475568,.47,.29),black:std(0x1d2636),steel:std(0x707b91,.39,.61),slab:std(0x57617a,.63,.24),
   armor:std(0x959aac,.49,.38),deep:std(0x342e4d,.51,.26),wine:std(0x65516a,.57,.17),cyan:led(0x90d6f1),white:led(0xc9dcec),
   amber:led(0xfbc18d),violet:led(0xc3a3f2),rose:led(0xe292a0),glass:new T.MeshPhysicalMaterial({color:0x9ac4d7,opacity:.37,transparent:true,roughness:.22,metalness:.25,depthWrite:false,clearcoat:.73})};
+ const coating=host.Lumen?.surface(T,'alloy',low);
+ for(const layer of [m.wall,m.floor,m.slab,m.armor,m.steel])coating?.apply(layer,.035);
  assets.push(...Object.values(m));
  const groups=new Map(),screen=[],network=[],allVisible=[];
  let srand=4601791;

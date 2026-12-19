@@ -107,6 +107,8 @@ function build(T,scene,doc,{still=false,compact=false}={}){
  const frame=mat(0x788b91,.37,.53),shell=mat(0x91a7af,.53,.27),rubber=mat(0x172b32,.89),porcelain=mat(0xd1dde0,.44,.08);
  const rail=mat(0x233d44,.52,.33),copper=mat(0xb66a38,.49,.69),green=mat(0x6bbd92,.50,.1,.76),warm=mat(0x87c9f5,.45,.16,.73);
  enamel?.apply(copper,.42);enamel?.apply(rail,.23);
+ const microFinish=host.Lumen?.surface(T,'alloy');
+ for(const m of [rail,copper])microFinish?.apply(m,.005);
  const glass=mat(0x91cfcb,.24,.14);glass.transparent=true;glass.opacity=.16;glass.depthWrite=false;glass.side=T.DoubleSide;
  const batches=new Map(),tmp=new T.Object3D();
  const batch=(g,m,x,y,z,w,h,d,rx=0,ry=0,rz=0)=>{
@@ -464,7 +466,7 @@ function build(T,scene,doc,{still=false,compact=false}={}){
  host.EdenShipFinish?.panelUV(labWallField,2.32,1.90,.114);
  host.EdenShipFinish?.panelUV(labNicheField,.76,.32,.053);
  servicePanel.map=hullPhoto.color;servicePanel.normalMap=hullPhoto.normal;servicePanel.roughnessMap=hullPhoto.rough;
- servicePanel.normalScale.set(.66,.66);servicePanel.color.setHex(0x9eacb4);servicePanel.roughness=.67;
+ servicePanel.normalScale.set(.66,.66);servicePanel.color.setHex(0x9eacb4);servicePanel.roughness=.67;microFinish?.apply(servicePanel,.024);
  nichePanel.map=hullPhoto.color;nichePanel.normalMap=hullPhoto.normal;nichePanel.roughnessMap=hullPhoto.rough;nichePanel.normalScale.set(.45,.45);
  const sidemark=[
   ['Б-01','ХРАНЕНИЕ ОБРАЗЦОВ'],['Б-02','НАБЛЮДЕНИЕ РАСТЕНИЙ'],['Б-03','ПИТАНИЕ КАМЕР'],

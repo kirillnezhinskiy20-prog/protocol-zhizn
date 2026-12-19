@@ -59,8 +59,10 @@ function resize(){
  if(!renderer)return;cam.aspect=innerWidth/Math.max(1,innerHeight);cam.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,lo?1.06:1.26));
  renderer.setSize(innerWidth,innerHeight,false);dirty=true;
 }
+let finishPass;
 function setup(){
  renderer=new T.WebGLRenderer({canvas:view,antialias:!lo,alpha:false});renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
+ finishPass=host.Lumen?.pipeline(T,renderer,lo);
  cam=new T.PerspectiveCamera(73,1,.05,110);cam.rotation.order='YXZ';
  art=host.EdenCapsuleComplexArt.mount(T,R,doc,{low:lo,reduced});art.scene.add(cam);
  atlas=host.EdenAtlas.create(T);atlas.root.position.set(-2.87,R.terrain(-2.87,-1.23),-1.23);atlas.root.rotation.y=.28;art.scene.add(atlas.root);
@@ -241,6 +243,8 @@ function frame(stamp){
   if(now>=paintAt){paintAt=now+.088;map();}
  }
  const q=sim.visual();atlas.pose(dt,{time:now,reduced,scan:reduced?0:.18*Math.sin(now*.91),aim:0});
- art.tick(cam,dt,q);renderer.render(art.scene,cam);
+ art.tick(cam,dt,q);
+ if(finishPass)finishPass.draw(art.scene,cam,dt);
+ else renderer.render(art.scene,cam);
 }
 })(window,document);

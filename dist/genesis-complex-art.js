@@ -14,6 +14,8 @@ function mount(T,R,doc,{low=false,reduced=false}={}){
   amber:lit(0xe4a37e),cyan:lit(0x85e2ef),white:lit(0xc6deec),violet:lit(0xab92cb),rose:lit(0xdf889a),
   glass:keep(new T.MeshPhysicalMaterial({color:0x9eb8d4,transparent:true,opacity:.36,depthWrite:false,roughness:.26,metalness:.25,clearcoat:.71})),
   dirty:std(0x584754,.69,.15),rust:std(0x68505b,.56,.27)};
+ const coating=host.Lumen?.surface(T,'alloy',low);
+ for(const layer of [mat.steel,mat.rust,mat.slab,mat.wall,mat.concrete])coating?.apply(layer,.03);
  const geo=keep(new T.BoxGeometry(1,1,1)),pane=keep(new T.PlaneGeometry(1,1)),cy=keep(new T.CylinderGeometry(.50,.50,1,low?12:21)),
  faceted=keep(new T.CylinderGeometry(.48,.75,1,6)),sphere=keep(new T.SphereGeometry(1,low?12:19,low?7:13));
  const shapes={geo,cy,faceted,sphere};let seed=572142;

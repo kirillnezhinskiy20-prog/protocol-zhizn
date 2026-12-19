@@ -12,6 +12,8 @@ function mount(T,R,doc,{low=false,reduced=false,finale=false}={}){
   metal:std(0x404957,.49,.59),panel:std(0x818eaa,.54,.41),sand:std(0x625771,.87),
   ice:std(0x78b8cf,.38,.30),purple:std(0x7e72b8,.43,.27),amber:lit(0xf6c48f),pink:lit(0xc579d6),teal:lit(0xb7e9ef),dim:lit(0x879dbc),
   gate:lit(0x909ee8,.18),health:lit(0xa5ffcc),charge:lit(0xc8aae9),human:lit(0xefe9bc)};
+ const micro=host.Lumen?.surface(T,'stone',low);
+ for(const layer of Object.values(m))if(layer.isMeshStandardMaterial&&!layer.transparent)micro?.apply(layer,.015);
  const box=new T.BoxGeometry(1,1,1),sphere=new T.SphereGeometry(1,15,12),torus=new T.TorusGeometry(1,.038,7,40),
   oct=new T.OctahedronGeometry(1,0),geos=[],sparks=[],glows=[],barriers=[],batch=new Map();
  let seed=414528;

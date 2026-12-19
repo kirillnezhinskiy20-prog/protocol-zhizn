@@ -24,7 +24,7 @@ function mount(T,doc,kind,{low=false}={}){
   g.putImageData(a,0,0);const map=new T.CanvasTexture(c);map.encoding=T.sRGBEncoding;map.wrapS=T.RepeatWrapping;map.wrapT=T.RepeatWrapping;owned.push(map);return map;
  }
  const bodyMap=skinMap(tint,false),shellMap=skinMap(hard,true);
- function material(color,map=null,r=.63){const m=new T.MeshStandardMaterial({color,map,roughness:r,metalness:.06});owned.push(m);return m;}
+ function material(color,map=null,r=.63){const m=new T.MeshStandardMaterial({color,map,roughness:r,metalness:.06});owned.push(m);host.Lumen?.surface(T,'stone',low).apply(m,.012);return m;}
  const body=material(bodyMap?0xf9ece8:tint,bodyMap,.59),tendon=material(deep,bodyMap,.45),plate=material(shellMap?0xfaf8f0:hard,shellMap,.54),
        tooth=material(0xc3bb9c,null,.44),gullet=material(0x170910,null,.34),talon=material(0x292d2c,shellMap,.42);
  const eye=material(titan?0xca502c:0xe6a43d,null,.38);eye.emissive=new T.Color(titan?0xf36828:0xffae43);eye.emissiveIntensity=.9;
@@ -52,7 +52,7 @@ function mount(T,doc,kind,{low=false}={}){
    [bend*.5,-length*.45,width*.82,width*.63,.023],[bend*.79,-length*.74,width*.57,width*.47,.019],
    [bend,-length*.92,width*.33,width*.29,.007],[bend*1.12,-length,width*.07,width*.09,0]],mat,parent,{side:style||res});
  }
- const bodyRig=new T.Group();root.add(bodyRig);
+ const bodyRig=new T.Bone();root.add(bodyRig);
  if(titan){
   tube([[1.08,-1.49,.08,.08,0],[1.29,-1.28,.49,.34,.075],[1.47,-.92,.76,.62,.06],[1.57,-.41,.84,.73,.11],[1.70,.23,.98,.78,.105],[1.73,.76,.93,.69,.1],[1.66,1.15,.66,.54,.07],[1.57,1.4,.51,.42,.045],[1.51,1.61,.12,.17,0]],body,bodyRig);
   for(let i=0;i<5;i++){
@@ -75,11 +75,11 @@ function mount(T,doc,kind,{low=false}={}){
  }
  const tail=new T.Group();tail.position.set(0,titan?1.31:1.04,titan?-1.31:-1.07);bodyRig.add(tail);
  if(!titan)tube([[.01,.12,.16,.13,0],[.01,-.16,.145,.12,.025],[.04,-.5,.117,.105,.023],[.14,-.83,.083,.073,.02],[.29,-1.12,.050,.044,.013],[.49,-1.35,.033,.026,.004],[.64,-1.48,.004,.004,0]],tendon,tail);
- const head=new T.Group();head.position.set(0,titan?1.50:1.13,titan?1.34:1.12);bodyRig.add(head);
+ const head=new T.Bone();head.position.set(0,titan?1.50:1.13,titan?1.34:1.12);bodyRig.add(head);
  const H=titan?1.54:1;
  const ring=(y,z,w,h,a=0)=>[y*H,z*H,w*H,h*H,a*H];
  tube([ring(.01,-.20,.12,.09),ring(.09,-.09,.24,.17,.011),ring(.12,.07,.29,.245,.023),ring(.12,.24,.315,.29,.027),ring(.056,.41,.267,.22,.022),ring(.018,.58,.208,.148,.018),ring(.005,.68,.124,.092,.008),ring(0,.728,.04,.027)],body,head);
- const jaw=new T.Group();jaw.position.set(0,-.06*H,.05*H);head.add(jaw);
+ const jaw=new T.Bone();jaw.position.set(0,-.06*H,.05*H);head.add(jaw);
  tube([ring(-.035,-.005,.06,.053),ring(-.094,.12,.212,.12,.017),ring(-.098,.28,.237,.104,.012),ring(-.11,.48,.178,.068,.011),ring(-.095,.61,.112,.040,.007),ring(-.075,.65,.046,.026)],gullet,jaw);
  for(const side of [-1,1]){
   const horn=new T.Group();horn.position.set(side*.217*H,(titan?.205:.146)*H,.236*H);horn.rotation.set(titan?.94:.52,side*.37,side*(-.86));head.add(horn);
@@ -97,7 +97,7 @@ function mount(T,doc,kind,{low=false}={}){
  }
  const limbs=[];
  for(const side of [-1,1])for(const front of [true,false]){
-  const upper=new T.Group(),shin=new T.Group(),paw=new T.Group();root.add(upper,shin,paw);
+  const upper=new T.Bone(),shin=new T.Bone(),paw=new T.Bone();root.add(upper,shin,paw);
   const a=titan?(front?1.02:.93):(front?.76:.74),b=titan?(front?.96:.92):(front?.78:.66);
   const h=titan?1.47:front?1.22:1.14;
   const x=side*(titan?(front?.79:.69):front?.49:.38),z=titan?(front?.85:-.88):front?.61:-.66;

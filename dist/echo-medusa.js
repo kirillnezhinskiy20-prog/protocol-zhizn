@@ -10,6 +10,8 @@ function mount(T,kind,{low=false,reduced=false,doc}={}){
   transparent:opacity!==1,opacity,depthWrite:opacity===1,side:T.DoubleSide
  }));
  const m={skin:n(colors[0],colors[1],.38,.69),mantle:n(colors[1],colors[1],.51,.80),ridge:n(colors[0],colors[2],.32),cord:n(colors[2],colors[1],.51),pulse:n(colors[2],colors[2],.26,.77),heart:n(colors[3],colors[3],.24,.77)};
+ const micro=host.Lumen?.surface(T,'stone',low);
+ for(const layer of Object.values(m))if(layer.isMeshStandardMaterial&&!layer.transparent)micro?.apply(layer,.015);
  const u=keep(new T.SphereGeometry(1,low?10:17,low?8:12)),seed=71;
  if(doc){
   const c=doc.createElement('canvas');c.width=128;c.height=128;const p=c.getContext('2d');
@@ -62,8 +64,8 @@ function mount(T,kind,{low=false,reduced=false,doc}={}){
  }
  const tendrils=[];
  for(let i=0;i<(crown?11:9);i++){
-  const a=i/(crown?11:9)*Math.PI*2,P=new T.Group();P.position.set(Math.sin(a)*1.12,-.46,Math.cos(a)*1.12);P.rotation.y=a;body.add(P);
-  const Q=new T.Group(),U=new T.Group();Q.position.set(.13,-.7,.148);P.add(Q);U.position.set(.045,-.69,-.02);Q.add(U);
+  const a=i/(crown?11:9)*Math.PI*2,P=new T.Bone();P.position.set(Math.sin(a)*1.12,-.46,Math.cos(a)*1.12);P.rotation.y=a;body.add(P);
+  const Q=new T.Bone(),U=new T.Bone();Q.position.set(.13,-.7,.148);P.add(Q);U.position.set(.045,-.69,-.02);Q.add(U);
   const d=i%3*.173;
   tube(P,[[0,0,0],[.123,-.223,.13],[.165,-.47,.201],[.13,-.70,.148]],.11,m.cord,.36);
   tube(Q,[[0,0,0],[.055,-.24,.071],[.10,-.44,.08],[.045,-.69,-.02]],.078,m.ridge,.57);

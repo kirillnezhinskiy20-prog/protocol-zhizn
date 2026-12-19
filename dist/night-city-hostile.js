@@ -32,6 +32,19 @@ function make(kind,start,R,nav,{event=()=>{},difficulty=1,wallRun=null}={}){
   if(dist(p,path[0]||[Infinity,Infinity])<.24)path.shift();
   if(path.length&&!moveTo(path[0],dt))pathTime=0;
  }
+ // A pursuing hunter steers across a moving target's path. Only use
+ // visible positions and a traversable side route, never see through cover.
+ let tracked=null,shift=0;
+ function approach(player,dt,gap){
+  const previous=tracked;tracked=player.slice();
+  if(kind!=='hunter'||gap<q.range+1||!previous||!dt)return player;
+  const dx=player[0]-previous[0],dz=player[1]-previous[1];
+  const lateral=((player[1]-p[1])*dx-(player[0]-p[0])*dz)/(dt*gap);
+  shift+=(clamp(lateral*.67,-2.1,2.1)-shift)*(1-Math.exp(-dt*5));
+  if(Math.abs(shift)<.27)return player;
+  const flank=[player[0]+shift*(player[1]-p[1])/gap,player[1]-shift*(player[0]-p[0])/gap];
+  return R.pass(...flank,q.radius)&&nav.segment(p,flank,q.radius)?flank:player;
+ }
  function strike(player){
   if(acted)return;acted=true;
   const inRange=dist(p,player)<=q.close&&Math.abs(R.terrain(...p)-R.terrain(...player))<.64&&nav.segment(p,player,.085);
@@ -43,7 +56,7 @@ function make(kind,start,R,nav,{event=()=>{},difficulty=1,wallRun=null}={}){
   if(!Array.isArray(player)||player.length!==2||!player.every(Number.isFinite))return view();
   t+=dt;wake=Math.max(0,wake-dt);
   const sees=detect(player),gap=dist(p,player);
-  if(sees){lost=0;goal=player.slice();}else lost+=dt;
+  if(sees){lost=0;goal=player.slice();}else{lost+=dt;tracked=null;shift=0;}
   if(mode==='wall'){
    const k=clamp(t/.94,0,1),v=[old[0]+(intent[0]-old[0])*k,old[1]+(intent[1]-old[1])*k];
    if(!R.walk(...p,...v,q.radius)){height=0;set('seek');return view();}
@@ -87,7 +100,7 @@ function make(kind,start,R,nav,{event=()=>{},difficulty=1,wallRun=null}={}){
     intent=l>1.45?[player[0]+(p[0]-player[0])*back/l,player[1]+(p[1]-player[1])*back/l]:player.slice();
     if(gap<=q.close||kind==='hunter'&&gap>1.92&&nav.segment(p,intent,q.radius)){set('tell');return view();}
    }
-   set('chase');walk(player,dt);
+   set('chase');walk(approach(player,dt,gap),dt);
   }else if(goal&&lost<5.4&&dist(p,goal)>.42){set('seek');walk(goal,dt);}
   else {goal=null;set(lost<1.6?'idle':'watch');}
   return view();

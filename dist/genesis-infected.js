@@ -9,6 +9,8 @@ function mount(T,scene,{low=false,reduced=false}={}){
  const mat={plate:steel(0x7d7b79),rust:steel(0x795650,.66,.43),deep:steel(0x27323a,.5,.5),claw:steel(0x354648,.37,.45),
   tissue:steel(0x967297,.40,.12,0x632347,.55),purge:steel(0xa982aa,.39,.11,0x5b2b65,.40),wire:steel(0x57415b,.61,.41),
   orange:own(new T.MeshBasicMaterial({color:0xffa07f})),blue:own(new T.MeshBasicMaterial({color:0x89d7ee}))};
+ const micro=host.Lumen?.surface(T,'alloy',low);
+ for(const layer of Object.values(mat))if(layer.isMeshStandardMaterial&&!layer.transparent)micro?.apply(layer,.015);
  function armor(p,depth=.084){
   const n=new T.Shape();p.forEach(([x,y],i)=>i?n.lineTo(x,y):n.moveTo(x,y));n.closePath();
   const g=own(new T.ExtrudeGeometry(n,{depth,bevelEnabled:true,bevelSegments:low?1:3,bevelSize:.034,bevelThickness:.018,curveSegments:2}));
@@ -17,7 +19,7 @@ function mount(T,scene,{low=false,reduced=false}={}){
  const ta=armor([[-.31,-.23],[-.41,-.083],[-.365,.179],[-.266,.214],[-.03,.256],[.078,.103],[.204,.134],[.386,.014],[.344,-.212],[.214,-.283],[-.076,-.294]],.13);
  const plate=armor([[-.09,-.182],[-.13,-.057],[-.108,.163],[.067,.169],[.127,.106],[.105,-.143],[.064,-.19]],.099);
  const skull=armor([[-.163,-.137],[-.211,-.058],[-.187,.096],[-.111,.176],[.088,.183],[.172,.104],[.205,.012],[.167,-.121],[.061,-.171]],.15);
- const j=(p,x,y,z)=>{const a=new T.Group();a.position.set(x,y,z);p.add(a);return a;};
+ const j=(p,x,y,z)=>{const a=new T.Bone();a.position.set(x,y,z);p.add(a);return a;};
  const part=(o,id,g,x,y,z,w=1,h=1,d=1,rx=0,ry=0,rz=0)=>{
   const a=new T.Mesh(g,mat[id]);a.position.set(x,y,z);a.scale.set(w,h,d);a.rotation.set(rx,ry,rz);o.add(a);return a;
  };

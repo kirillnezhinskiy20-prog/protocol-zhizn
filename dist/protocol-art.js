@@ -41,13 +41,13 @@ function maps(T,keep,stone=false,n=256){
 // Geological layers share the existing height function and collision envelopes.
 function climate(T,scene,R,ground,stone,{warm,low,reduced,comfort={}}){
  const field=maps(T,x=>x,true,low||comfort.smallMaps?128:256),clock={value:0},height=R.height||R.terrain;
- const fog=warm?0xe5a25e:0x556c87;
- scene.fog=new T.FogExp2(fog,warm?.0101:.012);scene.background=new T.Color(fog);
+ const fog=warm?0xb7ae9f:0x556c87;
+ scene.fog=new T.FogExp2(fog,warm?.0056:.012);scene.background=new T.Color(fog);
  if(comfort.thinFog)scene.fog.density*=.68;
  const sun=scene.children.find(o=>o.isDirectionalLight),ambient=scene.children.find(o=>o.isHemisphereLight);
- sun.color.setHex(warm?0xffcc89:0xaccfff);sun.intensity=warm?1.56:1.04;
+ sun.color.setHex(warm?0xffdeac:0xaccfff);sun.intensity=warm?1.56:1.04;
  sun.position.set(warm?32:-24,warm?23:33,-65);
- ambient.color.setHex(warm?0xffe6c6:0x92aecb);ambient.groundColor.setHex(warm?0x59362a:0x282433);ambient.intensity=warm?.49:.47;
+ ambient.color.setHex(warm?0xbbd8ed:0x92aecb);ambient.groundColor.setHex(warm?0x423930:0x282433);ambient.intensity=warm?.49:.47;
  const edge=scene.children.filter(o=>o.isDirectionalLight)[1];
  edge.color.setHex(warm?0xacb7c8:0x8c879c);edge.intensity=.23;
  const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{clock},defines:{DAY:warm?1:0,OCT:low?3:5},
@@ -70,13 +70,17 @@ function climate(T,scene,R,ground,stone,{warm,low,reduced,comfort={}}){
   float n=layer(p*1.56+layer(p*.66)),h=exp(-y*4.8);
   #if DAY==1
    float sun=length(d-normalize(vec3(.48,.36,-1.)));
-   vec3 c=mix(vec3(.37,.19,.09),vec3(.99,.647,.283),h);
-   c+=vec3(1.,.72,.35)*(.44*smoothstep(.22,.86,n)+1.2*exp(-sun*4.6)*(1.-n)+2.4*exp(-sun*36.));
+   vec3 c=mix(vec3(.038,.105,.18),vec3(.79,.71,.58),h);
+   float cloud=smoothstep(.22,.71,n);
+   c=mix(c,mix(vec3(.085,.12,.17),vec3(.36,.43,.48),n),cloud*.86);
+   float beam=layer(vec2(d.x*14.+d.y*9.,d.y*.32)+clock*.006);
+   c+=vec3(.51,.32,.13)*pow(beam,2.)*exp(-sun*4.);
+   c+=vec3(1.,.72,.35)*(.06*smoothstep(.22,.86,n)+1.84*exp(-sun*4.6)*(1.-n)+2.7*exp(-sun*36.));
    float orbit=length(d-normalize(vec3(-.44,.37,-.84)));
-   vec3 planet=vec3(.88,.52,.245)*(.85+.13*sin(d.y*197.+n*9.));
+   vec3 planet=vec3(.56,.59,.63)*(.85+.13*sin(d.y*197.+n*9.));
    c=mix(c,planet,(1.-smoothstep(.163,.168,orbit))*.56);
    c+=vec3(.39,.21,.08)*exp(-abs(orbit-.166)*158.);
-   c=mix(c,vec3(.832,.37,.11),.6*exp(-y*12.));
+   c=mix(c,vec3(.64,.59,.53),.53*exp(-y*12.));
   #else
    float sun=length(d-normalize(vec3(-.29,.49,-1.)));
    vec3 c=mix(vec3(.015,.029,.063),vec3(.121,.174,.26),h);
@@ -98,9 +102,19 @@ function climate(T,scene,R,ground,stone,{warm,low,reduced,comfort={}}){
   }
   uv.setXY(i,x*.185,z*.185);
   const t=(.42*cl.getX(i)+.58*cl.getZ(i))*shadow;
-  cl.setXYZ(i,t*(warm?.72:.181),t*(warm?.425:.198),t*(warm?.253:.246));
+  cl.setXYZ(i,t*(warm?.48:.181),t*(warm?.38:.198),t*(warm?.31:.246));
  }
  const m=ground.material;
+ const strataMap=host.Lumen?.surface(T,'stone',low||comfort.smallMaps);
+ ground.receiveShadow=true;
+ if(!low&&!comfort.contactOnly){
+  sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);
+  Object.assign(sun.shadow.camera,{left:-45,right:45,bottom:-45,top:45,near:.5,far:190});
+  sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.068;sun.shadow.bias=-.00038;
+  scene.add(sun.target);
+ }
+ for(const material of stone)strataMap?.apply(material,.15);
+
  field.apply(m,warm?.86:1.12);m.roughness=warm?.89:.74;m.metalness=warm?.13:.26;
  const prev=m.onBeforeCompile;
  m.customProgramCacheKey=()=>warm?'valley-1':'ridge-1';
@@ -131,7 +145,7 @@ function climate(T,scene,R,ground,stone,{warm,low,reduced,comfort={}}){
  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  const basalt=field.apply(new T.MeshStandardMaterial({roughness:.89,metalness:.09,vertexColors:true,side:T.DoubleSide}),.94);
  const rockTint=warm?new T.Color(.171,.109,.074):new T.Color(.062,.075,.105);
- for(const mat of stone){field.apply(mat,.89);mat.color.copy(rockTint);mat.roughness=warm?.86:.72}
+ for(const mat of stone){field.apply(mat,.89);if(strataMap)mat.roughnessMap=strataMap.texture;mat.color.copy(rockTint);mat.roughness=warm?.86:.72}
  // Uneven bedding planes and longitudinal fractures, in one mesh per ridge.
  function ridge(name,build){
   const xyz=[],index=[],uv=[],rgb=[];
@@ -161,7 +175,7 @@ function climate(T,scene,R,ground,stone,{warm,low,reduced,comfort={}}){
   const geo=new T.BufferGeometry();
   for(const [k,a,d] of [['position',xyz,3],['uv',uv,2],['color',rgb,3]])geo.setAttribute(k,new T.Float32BufferAttribute(a,d));
   geo.setIndex(index);geo.computeVertexNormals();
-  const o=new T.Mesh(geo,basalt);o.name=name;scene.add(o);
+  const o=new T.Mesh(geo,basalt);o.name=name;o.castShadow=o.receiveShadow=!low;scene.add(o);
  }
  for(const sign of [-1,1])ridge('protocol-escarpment',peak=>{
   for(let i=0;i<(low?20:35);i++){
@@ -209,6 +223,7 @@ function climate(T,scene,R,ground,stone,{warm,low,reduced,comfort={}}){
   const seam=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points),32,.12,5),ember);scene.add(seam);
  }
  // Instanced debris hugs terrain. No boulders or walls added in navigable space.
+ strataMap?.apply(basalt,.22);
  const chip=new T.DodecahedronGeometry(1,0),count=low?420:1400;
  const chips=new T.InstancedMesh(chip,new T.MeshStandardMaterial({color:warm?0x493525:0x242830,roughness:.74}),count);
  const ob=new T.Object3D();
@@ -231,7 +246,15 @@ function climate(T,scene,R,ground,stone,{warm,low,reduced,comfort={}}){
  fragmentShader:`varying float alpha;void main(){gl_FragColor=vec4(${warm?'1.,.71,.32':'.82,.90,1.'},.54*alpha*(1.-smoothstep(.08,.51,length(gl_PointCoord-.5))));}`}));
  if(comfort.lessDust)dustG.setDrawRange(0,low?28:105);
  dust.name='protocol-drift';scene.add(dust);
- return t=>{clock.value=reduced?0:t};
+ const origin=sun.position.clone();
+ return (t,camera)=>{
+  clock.value=reduced?0:t;
+  if(sun.castShadow&&camera){
+   const p=camera.position;
+   sun.target.position.set(Math.round(p.x/3)*3,0,Math.round(p.z/3)*3-12);
+   sun.position.copy(origin).add(sun.target.position);
+  }
+ };
 }
 host.ProtocolArt={maps,climate};
 })(typeof window==='undefined'?globalThis:window);
